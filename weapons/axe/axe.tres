@@ -12,4 +12,6 @@ kind = 1
 damage = 3
 melee_range = 4.0
 fire_sound = ExtResource("1_mnguu")
+cost = 700
+refill_cost = 300
 metadata/_custom_type_script = "uid://yhsqcd421qy0"

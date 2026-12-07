@@ -57,7 +57,7 @@ static func apply(id: String, player) -> void:
 			for hand in [player.hand_left, player.hand_right]:
 				if hand.weapon and hand.weapon.kind == WeaponData.Kind.GUN:
 					hand.weapon.current_ammo += 4
-					hand.ammo_changed.emit(hand.weapon.current_ammo, hand.magazine_size())
+					hand.emit_ammo()
 		"health":
 			player.max_health += 20
 			player.heal(20)

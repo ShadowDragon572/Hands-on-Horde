@@ -40,7 +40,7 @@ func _ready() -> void:
 	add_to_group("gates")
 
 func get_prompt() -> String:
-	var display: String = "%s - %d souls" % [display_name, cost]
+	var display: String = "[%s] %s - %d souls" % [UIKit.key_text("interact"), display_name, cost]
 	return display
 
 func _on_door_unlocked(opened_id: StringName):

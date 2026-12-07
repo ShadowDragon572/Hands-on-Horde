@@ -7,8 +7,8 @@ var can_interact: bool = true
 func get_prompt() -> String:
 	return ""
 	
-func interact(player : Player) -> void:
+func interact(_player : Player) -> void:
 	pass
 
-func interact_alt(player : Player) -> void:
+func interact_alt(_player : Player) -> void:
 	pass

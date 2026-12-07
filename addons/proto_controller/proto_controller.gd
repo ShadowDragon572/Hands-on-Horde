@@ -253,8 +253,11 @@ func _physics_process(delta: float) -> void:
 	if current_target != null:
 		if Input.is_action_just_pressed("interact"):
 			current_target.interact(self)
+			interact_target_changed.emit(current_target)
+			
 		elif Input.is_action_just_pressed("interact_alt"):
 			current_target.interact_alt(self)
+			interact_target_changed.emit(current_target)
 			
 		if current_target.is_queued_for_deletion():
 				current_target = null

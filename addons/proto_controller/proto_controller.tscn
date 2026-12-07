@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://ccywghujjt584" path="res://scripts/hand.gd" id="3_h60nn"]
 [ext_resource type="Script" uid="uid://us70p5km5brg" path="res://scripts/camera_shake.gd" id="4_ue3g7"]
 [ext_resource type="Script" uid="uid://bgslkivcg87ld" path="res://scripts/loadout.gd" id="5_1tksx"]
-[ext_resource type="Resource" uid="uid://pkqevebipfty" path="res://weapons/rifle/rifle.tres" id="6_ths8c"]
 [ext_resource type="AudioStream" uid="uid://b51feee50wq2e" path="res://assets/audio/Hit1.mp3" id="10_q1ipm"]
 [ext_resource type="AudioStream" uid="uid://bj2sd1gyt8q73" path="res://assets/audio/Hit2.mp3" id="11_ue3g7"]
 
@@ -138,7 +137,6 @@ script = ExtResource("4_ue3g7")
 [node name="Loadout" type="Node" parent="." unique_id=255853924]
 unique_name_in_owner = true
 script = ExtResource("5_1tksx")
-starting_right = ExtResource("6_ths8c")
 
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=495262943]
 unique_name_in_owner = true

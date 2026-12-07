@@ -19,6 +19,8 @@ enum Kind { GUN, MELEE }
 @export_group("Gun")
 ## Bullets per magazine.
 @export var magazine_size : int = 12
+## Spare bullets you can carry on top of the magazine.
+@export var max_reserve : int = 48
 ## Seconds a reload takes.
 @export var reload_time : float = 1.5
 ## Shots per second.
@@ -57,5 +59,12 @@ enum Kind { GUN, MELEE }
 @export var fire_sound : AudioStream
 @export var reload_sound : AudioStream
 
+@export_group("Shop")
+@export var cost : int
+@export var refill_cost : int
+
+# The .tres this copy was made from.
+var source : WeaponData
 # Not exported: this changes while you play. -1 means "full, fill me up on first equip".
 var current_ammo : int = -1
+var reserve_ammo : int = -1

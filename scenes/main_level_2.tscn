@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" uid="uid://cjamklm4ivipc" path="res://scenes/weapon_buy.tscn" id="40_2kr1m"]
 [ext_resource type="Resource" uid="uid://xjk4frjmdg1x" path="res://weapons/pistol/pistol.tres" id="41_lacsb"]
 [ext_resource type="Resource" uid="uid://pkqevebipfty" path="res://weapons/rifle/rifle.tres" id="42_f7xj8"]
+[ext_resource type="Resource" uid="uid://dnwqq2w738pvn" path="res://weapons/axe/axe.tres" id="43_lacsb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg8a4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -4718,6 +4719,10 @@ weapon = ExtResource("41_lacsb")
 [node name="WeaponBuy2" parent="NavigationRegion3D/WeaponBuys" unique_id=1135733050 instance=ExtResource("40_2kr1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.77027, 3.4079323, 53.56252)
 weapon = ExtResource("42_f7xj8")
+
+[node name="WeaponBuy3" parent="NavigationRegion3D/WeaponBuys" unique_id=1849829482 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.77027, 3.4079323, 49.137665)
+weapon = ExtResource("43_lacsb")
 
 [node name="Gates" type="Node3D" parent="." unique_id=1233974365]
 

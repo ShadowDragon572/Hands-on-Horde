@@ -40,7 +40,7 @@ func bind(hand: Hand, loadout: Loadout) -> void:
 	# The hand may already be holding something by the time we connect.
 	_on_weapon_changed(hand.weapon)
 	if hand.weapon:
-		_on_ammo_changed(hand.weapon.current_ammo, hand.magazine_size())
+		_on_ammo_changed(hand.weapon.current_ammo, hand.magazine_size(), hand.weapon.reserve_ammo)
 	_on_loadout_changed(loadout.is_two_handed())
 
 
@@ -61,10 +61,15 @@ func _on_weapon_changed(weapon: WeaponData) -> void:
 		ammo_label.text = " "
 
 
-func _on_ammo_changed(current: int, max_ammo: int) -> void:
+func _on_ammo_changed(current: int, max_ammo: int, reserve: int) -> void:
 	if max_ammo < 0:
 		return
-	ammo_label.text = "%d / %d" % [current, max_ammo]
+		
+	# When all ammo runs out show special text
+	if current == 0 and reserve == 0:
+		ammo_label.text = "EMPTY"
+	else:
+		ammo_label.text = "%d / %d" % [current, reserve]
 	# Turn red when the magazine is nearly empty.
 	ammo_label.modulate = LOW_AMMO_COLOR if current * 4 <= max_ammo else Color.WHITE
 

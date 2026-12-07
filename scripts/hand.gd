@@ -6,7 +6,7 @@ class_name Hand
 extends Node3D
 
 signal weapon_changed(weapon: WeaponData)
-signal ammo_changed(current: int, max_ammo: int)
+signal ammo_changed(current: int, max_ammo: int, reserve: int)
 signal reload_started(duration: float)
 signal reload_finished
 
@@ -89,12 +89,15 @@ func equip(new_weapon: WeaponData) -> void:
 		# Always overwrite, so a weapon with no sound doesn't keep the last weapon's.
 		fire_sound.stream = weapon.fire_sound
 		reload_sound.stream = weapon.reload_sound
+		
+		if weapon.reserve_ammo < 0:
+			weapon.reserve_ammo = weapon.max_reserve
 		if weapon.current_ammo < 0:
 			weapon.current_ammo = magazine_size()
 		_play_draw()
 
 	weapon_changed.emit(weapon)
-	_emit_ammo()
+	emit_ammo()
 
 
 ## Call with the right hand to make this (left) hand help hold its two-handed weapon.
@@ -142,7 +145,7 @@ func try_fire(just_pressed: bool) -> void:
 
 	_cooldown = 1.0 / maxf(weapon.fire_rate, 0.01)
 	weapon.current_ammo -= 1
-	_emit_ammo()
+	emit_ammo()
 
 	var from := _muzzle.global_position if _muzzle else global_position
 	player.fire_hitscan(weapon, from)
@@ -179,7 +182,9 @@ func reload() -> void:
 		return
 	if is_reloading or weapon.current_ammo >= magazine_size():
 		return
-
+	if weapon.reserve_ammo <= 0: # Weapon's reserve ammo is empty so can't reload
+		return
+	
 	is_reloading = true
 	var token := _reload_token
 	var time : float = weapon.reload_time * player.reload_time_multiplier
@@ -190,19 +195,32 @@ func reload() -> void:
 	await get_tree().create_timer(time, false).timeout
 	if token != _reload_token:
 		return # Weapon was swapped out mid-reload. The old one keeps its old ammo.
-
-	weapon.current_ammo = magazine_size()
+	
+	var ammo_missing := magazine_size() - weapon.current_ammo
+	# Either give amount to fill magazine or if not enough reserve, use what is left of it
+	var reload_amount = mini(ammo_missing, weapon.reserve_ammo)
+	weapon.current_ammo += reload_amount
+	weapon.reserve_ammo -= reload_amount
 	is_reloading = false
-	_emit_ammo()
+	emit_ammo()
 	reload_finished.emit()
+	
 
-
-func _emit_ammo() -> void:
+func emit_ammo() -> void:
 	if weapon and weapon.kind == WeaponData.Kind.GUN:
-		ammo_changed.emit(weapon.current_ammo, magazine_size())
+		ammo_changed.emit(weapon.current_ammo, magazine_size(), weapon.reserve_ammo)
 	else:
-		ammo_changed.emit(-1, -1)
+		ammo_changed.emit(-1, -1, -1)
 
+
+func refill() -> void:
+	weapon.current_ammo = magazine_size()
+	weapon.reserve_ammo = weapon.max_reserve
+	emit_ammo()
+
+# Returns if the magazine and reserve are maxed out
+func is_full() -> bool:
+	return weapon.current_ammo >= magazine_size() and weapon.reserve_ammo >= weapon.max_reserve
 
 # Animation (tweens move the whole hand; arm clips play on top if you have them)
 

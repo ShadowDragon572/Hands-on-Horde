@@ -20,6 +20,7 @@ func equip(side: Hand.Slot, base: WeaponData):
 	if base == null:
 		return null
 	var copy := base.duplicate() as WeaponData
+	copy.source = base
 	
 	if copy.two_handed: # Weapon we are equipping is two handed
 		_right.equip(copy)
@@ -35,6 +36,21 @@ func equip(side: Hand.Slot, base: WeaponData):
 		else:
 			_right.equip(copy)
 	changed.emit(is_two_handed())
+
+# Function checks if the player already owns the gun in one of their hands
+func held_in(side: Hand.Slot, base: WeaponData) -> Hand:
+	var hand: Hand
+	if base.two_handed == true: # Two handed weapons always exist in the right hand
+		hand = _right
+	else:
+		if side == Hand.Slot.LEFT:
+			hand = _left
+		else:
+			hand = _right
+	
+	if hand.weapon == null: return null # Hand is empty
+	if hand.weapon.source == base: return hand # Hand owns the same weapon as being checked
+	return null # Hand owns a different weapon
 	
 func is_two_handed() -> bool:
 	# Two Handed weapons only get equipped to the right hand
