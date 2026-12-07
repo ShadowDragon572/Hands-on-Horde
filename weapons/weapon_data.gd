@@ -6,6 +6,7 @@ class_name WeaponData
 extends Resource
 
 enum Kind { GUN, MELEE }
+enum MeleeStyle { SWING, JAB }
 
 @export var display_name : String = "Weapon"
 @export var icon : Texture2D
@@ -38,6 +39,8 @@ enum Kind { GUN, MELEE }
 @export var melee_radius : float = 0.7
 ## Seconds for one full swing.
 @export var swing_time : float = 0.45
+## Which placeholder tween this melee weapon uses.
+@export var melee_style : MeleeStyle = MeleeStyle.SWING
 
 @export_group("Recoil")
 ## How far the hand is pushed back, in meters (local X, Y, Z).

@@ -5,6 +5,7 @@ signal changed(two_handed: bool)
 
 @export var starting_left: WeaponData
 @export var starting_right: WeaponData
+@export var fists: WeaponData
 
 var _left : Hand
 var _right : Hand
@@ -15,12 +16,16 @@ func setup(left_hand, right_hand):
 	
 	equip(_left.side, starting_left)
 	equip(_right.side, starting_right)
-	
-func equip(side: Hand.Slot, base: WeaponData):
+
+func _make_copy(base: WeaponData) -> WeaponData:
 	if base == null:
-		return null
+		base = fists
 	var copy := base.duplicate() as WeaponData
 	copy.source = base
+	return copy
+	
+func equip(side: Hand.Slot, base: WeaponData):
+	var copy := _make_copy(base)
 	
 	if copy.two_handed: # Weapon we are equipping is two handed
 		_right.equip(copy)
@@ -28,8 +33,9 @@ func equip(side: Hand.Slot, base: WeaponData):
 		_left.support(_right)
 	else: # Weapon is one handed
 		if is_two_handed():
-			_right.equip(null)
 			_left.support(null)
+			_right.equip(_make_copy(null))
+			_left.equip(_make_copy(null))
 		
 		if side == Hand.Slot.LEFT:
 			_left.equip(copy)

@@ -89,11 +89,11 @@ func equip(new_weapon: WeaponData) -> void:
 		# Always overwrite, so a weapon with no sound doesn't keep the last weapon's.
 		fire_sound.stream = weapon.fire_sound
 		reload_sound.stream = weapon.reload_sound
-		
-		if weapon.reserve_ammo < 0:
-			weapon.reserve_ammo = weapon.max_reserve
-		if weapon.current_ammo < 0:
-			weapon.current_ammo = magazine_size()
+		if weapon.kind == WeaponData.Kind.GUN:
+			if weapon.reserve_ammo < 0:
+				weapon.reserve_ammo = weapon.max_reserve
+			if weapon.current_ammo < 0:
+				weapon.current_ammo = magazine_size()
 		_play_draw()
 
 	weapon_changed.emit(weapon)
@@ -159,7 +159,13 @@ func try_fire(just_pressed: bool) -> void:
 
 func _swing() -> void:
 	_cooldown = weapon.swing_time
-	_play_swing()
+	
+	match weapon.melee_style:
+		WeaponData.MeleeStyle.JAB:
+			_play_jab()
+		_:
+			_play_swing()
+	
 	fire_sound.play() # A melee weapon's fire_sound is its swing sound.
 	var token := _reload_token
 	# The hit lands partway through the swing, not the moment you click.
@@ -290,6 +296,26 @@ func _play_swing() -> void:
 	_step(_rest_position, _rest_rotation, t * 0.5, Tween.TRANS_CUBIC, Tween.EASE_OUT)
 	_play_clip(anim_swing)
 
+func _play_jab() -> void:
+	if _tween:
+		_tween.kill()
+
+	var t := weapon.swing_time
+	_tween = create_tween()
+
+	# 1. Pull back: a little toward you (+Z) and down (-Y), gently.
+	_step(_rest_position + Vector3(0.0, -0.03, 0.08), _rest_rotation,
+		t * 0.3, Tween.TRANS_QUAD, Tween.EASE_OUT)
+
+	# 2. Punch: far forward (-Z), fast, snapping at the end.
+	_step(_rest_position + Vector3(0.0, 0.0, -0.35), _rest_rotation,
+		t * 0.2, Tween.TRANS_EXPO, Tween.EASE_IN)
+
+	# 3. Return to rest, slowing down as it arrives.
+	_step(_rest_position, _rest_rotation,
+		t * 0.5, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+
+	_play_clip(anim_swing)
 
 func _step(pos: Vector3, rot: Vector3, time: float,
 		trans: Tween.TransitionType, ease_type: Tween.EaseType) -> void:

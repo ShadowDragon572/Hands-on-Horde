@@ -40,7 +40,7 @@ func bind(hand: Hand, loadout: Loadout) -> void:
 	# The hand may already be holding something by the time we connect.
 	_on_weapon_changed(hand.weapon)
 	if hand.weapon:
-		_on_ammo_changed(hand.weapon.current_ammo, hand.magazine_size(), hand.weapon.reserve_ammo)
+		hand.emit_ammo()
 	_on_loadout_changed(loadout.is_two_handed())
 
 
