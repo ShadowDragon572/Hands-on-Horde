@@ -61,6 +61,8 @@ enum MeleeStyle { SWING, JAB }
 @export_group("Audio")
 @export var fire_sound : AudioStream
 @export var reload_sound : AudioStream
+## Makes this weapon's sounds louder or quieter. +6 dB is about twice as loud.
+@export_range(-24.0, 24.0, 0.5, "suffix:dB") var volume_db : float = 0.0
 
 @export_group("Shop")
 @export var cost : int

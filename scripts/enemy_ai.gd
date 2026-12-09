@@ -43,6 +43,9 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 @export var windup_blinks : int = 1
  
 @export_group("Sounds")
+@export var footstep_sound : AudioStream
+@export var step_length : float = 1.6
+@export var footstep_volume_db : float = -10.0
 ## Plays once when the windup starts (a growl or charge-up). Optional.
 @export var windup_sound : AudioStream
 ## Plays on every blink of the windup (the drone's beeps). Optional.
@@ -137,6 +140,9 @@ var target : Node3D
 var flash_material : StandardMaterial3D
 var flash_tween : Tween
 var lean_tween : Tween
+
+var step_distance : float = 0.0
+var step_sfx : AudioStreamPlayer3D
 ## Plays this enemy's sounds from its position. Made in code, so no scene changes are needed.
 var sfx : AudioStreamPlayer3D
  
@@ -155,7 +161,14 @@ func _ready() -> void:
 	sfx.max_polyphony = 2  # A beep can start before the previous one ends.
 	sfx.bus = &"SFX"  # Runs through the lo-fi filter. Falls back to Master if there's no SFX bus.
 	add_child(sfx)
- 
+ 	
+	step_sfx = AudioStreamPlayer3D.new()
+	step_sfx.max_polyphony = 2  # A beep can start before the previous one ends.
+	step_sfx.bus = &"SFX"  # Runs through the lo-fi filter. Falls back to Master if there's no SFX bus.
+	step_sfx.volume_db = footstep_volume_db
+	step_sfx.pitch_scale = sound_pitch
+	step_sfx.stream = footstep_sound
+	add_child(step_sfx)
  
 func _physics_process(delta: float) -> void:
 	if global_position.y < kill_height and not is_dead:
@@ -191,8 +204,17 @@ func _physics_process(delta: float) -> void:
 		_try_ledge_jump(move_dir)
 		_check_stuck(move_dir, delta)
 	move_and_slide()
+	_update_footsteps(delta)
  
- 
+func _update_footsteps(delta: float) -> void:
+	if footstep_sound == null or not is_on_floor(): return
+	var walking_speed := Vector2(velocity.x, velocity.z).length()
+	step_distance += walking_speed * delta
+	
+	if step_distance >= step_length:
+		step_distance -= step_length
+		step_sfx.play()
+
 # States
  
 func _update_chase(delta: float) -> Vector3:

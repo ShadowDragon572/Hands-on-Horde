@@ -34,16 +34,16 @@ stencil_outline_thickness = 0.1
 material = SubResource("StandardMaterial3D_tnyut")
 
 [node name="EnemyTank" unique_id=124476408 instance=ExtResource("1_shm6i")]
-max_health = 10
+max_health = 100
 soul_value = 250
 hit_range = 1.9
 stop_distance = 1.7
 attack_damage = 20
 windup_time = 0.7
 lunge_speed = 12.0
-recover_time = 0.9
+recover_time = 1.5
 windup_color = Color(0.9610122, 0, 0.05014059, 1)
-speed = 4.0
+sound_pitch = 0.8
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=2062021234]
 shape = SubResource("CapsuleShape3D_shm6i")

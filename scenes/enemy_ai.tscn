@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bjukbfwqiy1q3" path="res://scripts/enemy_ai.gd" id="1_wq6tc"]
 [ext_resource type="Texture2D" uid="uid://b0sgbergqwkl4" path="res://assets/PSX Textures/512x512/Elements/PTP-Elements_12-512x512.png" id="2_1buyy"]
+[ext_resource type="AudioStream" uid="uid://b012t5qt72of1" path="res://assets/audio/footsteps/footstep_concrete_000.ogg" id="2_3x0uu"]
+[ext_resource type="AudioStream" uid="uid://dhxpka84ne16x" path="res://assets/audio/footsteps/footstep_concrete_001.ogg" id="3_e7up3"]
+[ext_resource type="AudioStream" uid="uid://u7noksb2fnfv" path="res://assets/audio/footsteps/footstep_concrete_002.ogg" id="4_s87hv"]
+[ext_resource type="AudioStream" uid="uid://bdeneg81bkutj" path="res://assets/audio/footsteps/footstep_concrete_003.ogg" id="5_t2nwf"]
+[ext_resource type="AudioStream" uid="uid://dat670vg3i1vp" path="res://assets/audio/footsteps/footstep_concrete_004.ogg" id="6_shbdv"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ajfuj"]
+random_pitch = 1.0643702
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("2_3x0uu")
+stream_1/stream = ExtResource("3_e7up3")
+stream_2/stream = ExtResource("4_s87hv")
+stream_3/stream = ExtResource("5_t2nwf")
+stream_4/stream = ExtResource("6_shbdv")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ro2l"]
 
@@ -34,6 +49,10 @@ material = SubResource("StandardMaterial3D_bq26l")
 [node name="EnemyAI" type="CharacterBody3D" unique_id=124476408]
 slide_on_ceiling = false
 script = ExtResource("1_wq6tc")
+max_health = 30
+recover_time = 1.0
+footstep_sound = SubResource("AudioStreamRandomizer_ajfuj")
+speed = 4.0
 shortcut_ratio = 1.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2062021234]

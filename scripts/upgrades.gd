@@ -48,7 +48,7 @@ static func apply(id: String, player) -> void:
 		"pierce":
 			player.pierce += 1
 		"damage":
-			player.damage += 1
+			player.damage += 10
 		"reload":
 			player.reload_time_multiplier *= 0.85
 		"magazine":

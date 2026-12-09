@@ -89,6 +89,7 @@ func equip(new_weapon: WeaponData) -> void:
 		# Always overwrite, so a weapon with no sound doesn't keep the last weapon's.
 		fire_sound.stream = weapon.fire_sound
 		reload_sound.stream = weapon.reload_sound
+		fire_sound.volume_db = weapon.volume_db
 		if weapon.kind == WeaponData.Kind.GUN:
 			if weapon.reserve_ammo < 0:
 				weapon.reserve_ammo = weapon.max_reserve

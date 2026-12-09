@@ -34,16 +34,17 @@ stencil_outline_thickness = 0.1
 material = SubResource("StandardMaterial3D_pufb0")
 
 [node name="EnemyFast" unique_id=124476408 instance=ExtResource("1_na3cw")]
-max_health = 2
+max_health = 20
 soul_value = 150
 hit_range = 1.2
 stop_distance = 1.2
 attack_damage = 6
 windup_time = 0.3
 lunge_speed = 16.0
-recover_time = 0.4
+recover_time = 0.6
 windup_color = Color(0.95, 0.72833335, 0, 1)
-speed = 9.0
+sound_pitch = 1.2
+speed = 7.0
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=2062021234]
 shape = SubResource("CapsuleShape3D_na3cw")

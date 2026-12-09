@@ -4720,82 +4720,82 @@ weapon = ExtResource("43_lacsb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399548, 4.9517317, 45.01446)
 door_id = &"spawn_center"
 connects = Array[StringName]([&"spawn", &"center"])
-cost = 600
+cost = 750
 
 [node name="Gate2" parent="Gates" unique_id=444498351 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.752331, 4.9517317, 20.179592)
 door_id = &"center_fire"
 connects = Array[StringName]([&"center", &"fire"])
-cost = 600
+cost = 1250
 
 [node name="Gate3" parent="Gates" unique_id=1027586179 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58.56234, 20.13365, 20.536524)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
-cost = 600
+cost = 1250
 
 [node name="Gate4" parent="Gates" unique_id=846445737 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.797586, 20.13365, 57.673286)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
-cost = 600
+cost = 1250
 
 [node name="Gate5" parent="Gates" unique_id=1161897209 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.00349, 4.962596, -24.720146)
 door_id = &"center_water"
 connects = Array[StringName]([&"center", &"water"])
-cost = 600
+cost = 1250
 
 [node name="Gate6" parent="Gates" unique_id=1838171581 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.29553, 4.962596, -2.7902904)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
-cost = 600
+cost = 1250
 
 [node name="Gate7" parent="Gates" unique_id=1483707073 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.531593, 10.559862, -8.6003)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
-cost = 600
+cost = 1250
 size = Vector3(3.2, 3, 0.8)
 
 [node name="Gate8" parent="Gates" unique_id=519855042 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.638025, 4.9462, -57.44687)
 door_id = &"center_electro"
 connects = Array[StringName]([&"center", &"electro"])
-cost = 600
+cost = 1250
 
 [node name="Gate9" parent="Gates" unique_id=1060243267 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.50729, 3.7804866, -92.63384)
 door_id = &"electro_water"
 connects = Array[StringName]([&"electro", &"tunnel"])
-cost = 600
+cost = 1250
 
 [node name="Gate10" parent="Gates" unique_id=203161403 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.58252, 3.7804866, -32.133034)
 door_id = &"electro_water"
 connects = Array[StringName]([&"water", &"tunnel"])
-cost = 600
+cost = 1250
 
 [node name="Gate11" parent="Gates" unique_id=602097702 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.094576, 4.1239324, -69.66209)
 door_id = &"center_air"
 connects = Array[StringName]([&"center", &"air"])
-cost = 600
+cost = 1250
 size = Vector3(10, 6.55, 1)
 
 [node name="Gate12" parent="Gates" unique_id=509657111 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -52.61378, 21.459646, -18.66152)
 door_id = &"air_bridge"
 connects = Array[StringName]([&"bridge", &"balcony"])
-cost = 600
+cost = 1250
 size = Vector3(10, 6.55, 1)
 
 [node name="Gate13" parent="Gates" unique_id=10931433 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47.119106, 34.133656, -78.32857)
 door_id = &"air_bridge"
 connects = Array[StringName]([&"air", &"balcony"])
-cost = 600
+cost = 1250
 size = Vector3(6, 6.55, 1)
 
 [node name="ProtoController" parent="." unique_id=515350423 instance=ExtResource("1_rg8a4")]
@@ -4809,7 +4809,6 @@ transform = Transform3D(8.904736, 0, 4.5503507, 0, 10, 0, -4.5503507, 0, 8.90473
 script = ExtResource("47_o4msi")
 world_environment = NodePath("../WorldEnvironment")
 target_fog_light_color = Color(1, 1, 1, 0)
-min_spawn_distance = 15.0
 waves = Array[ExtResource("48_h5b3v")]([ExtResource("49_3um6q"), ExtResource("50_s1tf6"), ExtResource("51_hek0w"), ExtResource("52_3t8vd"), ExtResource("53_ax0od"), ExtResource("54_gfodc"), ExtResource("55_6ldyo"), ExtResource("56_6b0qn")])
 wave_health_scaling = Dictionary[int, float]({
 1: 1.0,

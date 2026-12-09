@@ -27,6 +27,15 @@ extends Enemy
 ## How fast the wheel animation plays per m/s of rolling speed.
 @export var wheel_spin : float = 3.0
 
+@export_group("Motor")
+@export var motor_sound : AudioStream
+@export var motor_volume_db : float = -6.0
+## Pitch when crawling, and when sprinting flat out.
+@export var motor_min_pitch : float = 0.7
+@export var motor_max_pitch : float = 1.5
+
+var motor_sfx : AudioStreamPlayer3D
+
 var wheels : AnimationPlayer
 ## The way we're sprinting. Turns toward the player at most sprint_turn_rate per second.
 var sprint_dir : Vector3 = Vector3.ZERO
@@ -34,6 +43,17 @@ var sprint_dir : Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	super()  # Run Enemy's _ready() first (health, target, hit flash...).
+	
+	if motor_sound:
+		motor_sfx = AudioStreamPlayer3D.new()
+		motor_sfx.max_polyphony = 1
+		motor_sfx.bus = &"SFX"  # Runs through the lo-fi filter. Falls back to Master if there's no SFX bus.
+		motor_sfx.volume_db = motor_volume_db
+		motor_sfx.pitch_scale = sound_pitch
+		motor_sfx.stream = motor_sound
+		add_child(motor_sfx)
+		motor_sfx.play()
+	
 	# Smooth outline directions for the low-poly model, so the outline doesn't split.
 	OutlineNormals.apply(visual)
 	# The AnimationPlayer lives inside the instanced drone model, so a % unique name
@@ -51,12 +71,16 @@ func _physics_process(delta: float) -> void:
 	if state == State.WINDUP and global_position.distance_to(target.global_position) <= contact_range:
 		_explode()
 		return
-
+		
+	# Spin the wheels as fast as we're actually rolling, so they stop when we stop.
+	var rolling_speed := Vector2(velocity.x, velocity.z).length()
 	if wheels:
-		# Spin the wheels as fast as we're actually rolling, so they stop when we stop.
-		var rolling_speed := Vector2(velocity.x, velocity.z).length()
 		wheels.speed_scale = rolling_speed * wheel_spin
-
+	
+	# Current speed divided by its top speed (regular speed times the sprint multiplier)
+	var drive = clampf(rolling_speed / (speed * sprint_multiplier), 0.0, 1.0)
+	if motor_sfx:
+		motor_sfx.pitch_scale = lerpf(motor_min_pitch, motor_max_pitch, drive)
 
 ## Enemy calls this when the player gets within lunge_range. We light the fuse and start sprinting.
 func _start_windup() -> void:

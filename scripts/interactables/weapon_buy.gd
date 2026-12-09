@@ -6,7 +6,9 @@ class_name WeaponBuy
 @export var weapon: WeaponData: set = _set_weapon
 
 @onready var weapon_holder: Marker3D = %WeaponHolder
-
+@onready var buy_sound: AudioStreamPlayer = %BuySound
+@onready var ammo_sound: AudioStreamPlayer = %AmmoSound
+@onready var fail_sound: AudioStreamPlayer = %FailSound
 
 
 var display_model: Node3D
@@ -78,10 +80,14 @@ func _buy(player : Player, side : Hand.Slot):
 		else:
 			if player.spend_souls(weapon.refill_cost):
 				hand.refill()
+				ammo_sound.play()
 			else:
+				fail_sound.play()
 				print("Not Enough Souls")
 	else:
 		if player.spend_souls(weapon.cost):
 			player.loadout.equip(side, weapon)
+			buy_sound.play()
 		else:
+			fail_sound.play()
 			print("Not Enough Souls")
