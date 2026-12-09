@@ -74,7 +74,7 @@ func _on_upgrade_offered(choices: Array) -> void:
 
 
 func _show_cards(choices: Array) -> void:
-	title_label.text = "Level %d" % player.level
+	title_label.text = "Choose an upgrade"
 
 	for old in cards_box.get_children():
 		cards_box.remove_child(old)

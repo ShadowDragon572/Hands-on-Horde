@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dh06jaqtgwm13"]
+
+[ext_resource type="Script" uid="uid://du4mctpvskagr" path="res://scripts/soul_orb.gd" id="1_u4d5q"]
+
+[node name="SoulOrb" type="Node3D" unique_id=1622862123]
+script = ExtResource("1_u4d5q")
+soul_value = 100

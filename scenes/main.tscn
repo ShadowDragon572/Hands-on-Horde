@@ -7,13 +7,12 @@
 [ext_resource type="Script" uid="uid://db87ra3nimnw2" path="res://scripts/gui/hud.gd" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://cqwcw8pitw2bg" path="res://scripts/gui/wave_hud.gd" id="4_choun"]
 [ext_resource type="Script" uid="uid://dfi2nl225qujr" path="res://scripts/gui/health_hud.gd" id="6_eb6dy"]
-[ext_resource type="Script" uid="uid://c6ihg0hlg3km8" path="res://scripts/gui/xphud.gd" id="7_trceg"]
 [ext_resource type="Script" uid="uid://882xtsg2umcf" path="res://scripts/gui/upgrade_menu.gd" id="8_a8y0u"]
 [ext_resource type="AudioStream" uid="uid://bw5ivek70bqto" path="res://assets/audio/ChurchBell1.mp3" id="11_dp3eg"]
 [ext_resource type="AudioStream" uid="uid://bg8sw2qcsp7y8" path="res://assets/audio/ChurchBell2.mp3" id="12_0ld40"]
 [ext_resource type="PackedScene" uid="uid://d37gyyijlf1ax" path="res://scenes/hand_panel.tscn" id="12_eb6dy"]
 [ext_resource type="Script" uid="uid://d0b4aun46i87" path="res://scripts/gui/stamina_bar.gd" id="16_stamina"]
-[ext_resource type="PackedScene" path="res://scenes/wave_banner.tscn" id="17_banner"]
+[ext_resource type="PackedScene" uid="uid://b1o76h1ow8eiv" path="res://scenes/wave_banner.tscn" id="17_banner"]
 [ext_resource type="Script" uid="uid://dmgkufwsy6i1w" path="res://scripts/gui/interact_popup.gd" id="18_dp3eg"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="18_pause"]
 [ext_resource type="Script" uid="uid://c5l8ppsp2no8i" path="res://scripts/gui/soul_hud.gd" id="19_0ld40"]
@@ -286,13 +285,6 @@ text = "Quit game"
 
 [node name="WaveBanner" parent="HUD" unique_id=910118211 instance=ExtResource("17_banner")]
 wave_complete_sound = SubResource("AudioStreamRandomizer_0e4v7")
-
-[node name="XPHUD" type="Control" parent="HUD" unique_id=2145706541]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("7_trceg")
 
 [node name="UpgradeMenu" type="Control" parent="HUD" unique_id=813398659]
 layout_mode = 3

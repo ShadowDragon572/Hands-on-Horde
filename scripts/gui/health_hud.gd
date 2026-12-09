@@ -45,7 +45,7 @@ var _box_rest_position : Vector2
 @onready var summary_label : Label = %SummaryLabel
 @onready var stamina_bar : Control = %StaminaBar
 
-var _player
+var _player : Player
 
 
 func _ready() -> void:
@@ -161,7 +161,7 @@ func _on_player_died() -> void:
 			parts.append("Reached wave %d" % wave_manager.current_wave)
 		else:
 			parts.append("Fell before the first wave")
-	parts.append("Level %d" % _player.level)
+	parts.append("Total Souls earned %d" % _player.total_souls_earned)
 	if wave_manager:
 		var count : int = wave_manager.enemies_defeated
 		parts.append("%d %s defeated" % [count, "enemy" if count == 1 else "enemies"])

@@ -4,8 +4,8 @@ extends CharacterBody3D
 signal died
  
 const DAMAGE_NUMBER = preload("uid://dyfqlxl0uljbb")
-const XP_ORB = preload("res://scenes/xp_orb.tscn")
- 
+const SOUL_ORB = preload("uid://dh06jaqtgwm13")
+
 ## What the enemy is doing right now. Each state has its own rules for moving and attacking.
 enum State { CHASE, WINDUP, LUNGE, RECOVER }
  
@@ -13,7 +13,7 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 @export var max_health : int = 3
  
 @export_group("Rewards")
-@export var xp_value : int = 2
+@export var soul_value : int = 100
  
 @export_group("Attack")
 ## Start winding up once the player is this close (flat distance, ignoring height).
@@ -533,14 +533,15 @@ func _on_link_reached(details: Dictionary) -> void:
  
 # Health
  
-func take_damage(amount: int = 1) -> void:
+func take_damage(amount: int = 1, rewarded: bool = true) -> void:
 	if is_dead:
 		return
 	_spawn_damage_number(amount)
 	health -= amount
 	if health <= 0:
 		is_dead = true
-		_drop_xp()
+		if rewarded:
+			_drop_souls()
 		died.emit()
 		queue_free()
 	else:
@@ -571,9 +572,9 @@ func _play_hit_flash() -> void:
 	flash_tween = create_tween()
 	flash_tween.tween_property(flash_material, "albedo_color:a", 0.0, 0.12)
  
-func _drop_xp() -> void:
-	var orb = XP_ORB.instantiate()
-	orb.xp_value = xp_value
+func _drop_souls() -> void:
+	var orb = SOUL_ORB.instantiate()
+	orb.soul_value = soul_value
 	get_tree().current_scene.add_child(orb)
 	orb.drop_from(global_position)
  

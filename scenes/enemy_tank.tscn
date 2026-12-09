@@ -35,7 +35,7 @@ material = SubResource("StandardMaterial3D_tnyut")
 
 [node name="EnemyTank" unique_id=124476408 instance=ExtResource("1_shm6i")]
 max_health = 10
-xp_value = 6
+soul_value = 250
 hit_range = 1.9
 stop_distance = 1.7
 attack_damage = 20

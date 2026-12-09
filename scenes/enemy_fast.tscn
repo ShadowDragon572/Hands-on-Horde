@@ -35,6 +35,7 @@ material = SubResource("StandardMaterial3D_pufb0")
 
 [node name="EnemyFast" unique_id=124476408 instance=ExtResource("1_na3cw")]
 max_health = 2
+soul_value = 150
 hit_range = 1.2
 stop_distance = 1.2
 attack_damage = 6

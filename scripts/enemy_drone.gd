@@ -18,7 +18,7 @@ extends Enemy
 @export var explosion_damage : int = 25
 ## Damage to other enemies caught in the blast.
 @export var enemy_damage : int = 5
-## Also explode when shot to death. The player gets the XP as usual.
+## Also explode when shot to death. The player gets the Souls as usual.
 @export var explode_when_shot : bool = true
 ## The effect spawned where it blew up.
 @export var explosion_effect : PackedScene
@@ -80,32 +80,32 @@ func _update_windup(delta: float) -> Vector3:
 	return sprint_dir
 
 
-func take_damage(amount: int = 1) -> void:
+func take_damage(amount: int = 1, rewarded: bool = true) -> void:
 	var was_dead := is_dead
-	super(amount)  # Handles health, XP, `died` and queue_free().
+	super(amount, rewarded)  # Handles health, Souls, `died` and queue_free().
 	if is_dead and not was_dead and explode_when_shot:
-		_blast()
+		_blast(rewarded)
 
 
 ## Fuse ran out or we touched the player: blow up.
-## No XP: the player only gets rewarded for shooting it before it goes off.
+## No Souls: the player only gets rewarded for shooting it before it goes off.
 func _explode() -> void:
 	if is_dead:
 		return
 	is_dead = true
-	_blast()
+	_blast(false)
 	died.emit()
 	queue_free()
 
 
 ## Damage and effect only. Whoever calls this takes care of dying.
-func _blast() -> void:
+func _blast(rewarded: bool) -> void:
 	if global_position.distance_to(target.global_position) <= explosion_radius:
 		target.call("take_damage", explosion_damage)
 
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy != self and global_position.distance_to(enemy.global_position) <= explosion_radius:
-			enemy.take_damage(enemy_damage)
+			enemy.take_damage(enemy_damage, rewarded)
 
 	if explosion_effect:
 		var effect = explosion_effect.instantiate()

@@ -2,8 +2,8 @@ extends Node3D
 
 enum State { DROPPING, IDLE, ATTRACTING, COLLECTED }
 
-@export var xp_value : int = 2
-@export var color : Color = Color(0.4, 0.9, 1.0)
+@export var soul_value : int = 2
+@export var color : Color = Color(0.393, 0.95, 0.574, 1.0)
 @export var radius : float = 0.14
 
 @export_group("Drop")
@@ -27,7 +27,7 @@ var speed : float = 0.0
 var rest_y : float = 0.0
 var bob_time : float = 0.0
 
-var player : Node3D
+var player : Player
 var orb_mesh : MeshInstance3D
 var orb_material : StandardMaterial3D
 var glow_light : OmniLight3D
@@ -120,7 +120,7 @@ func _attract(delta: float, target: Vector3) -> void:
 func _collect() -> void:
 	state = State.COLLECTED
 	trail.emitting = false
-	player.collect_xp(xp_value)
+	player.collect_souls(soul_value)
 
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(orb_mesh, "scale", Vector3.ONE * 2.5, 0.15).set_ease(Tween.EASE_OUT)

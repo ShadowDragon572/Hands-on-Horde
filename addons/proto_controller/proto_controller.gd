@@ -14,7 +14,6 @@ signal stamina_changed(current: float, maximum: float)
 ## Sent when you run out (true) and when you've recovered enough to sprint again (false).
 signal exhausted_changed(is_exhausted: bool)
 signal died
-signal xp_changed(current: int, needed: int, level: int)
 signal souls_changed(current: int)
 signal upgrade_offered(choices: Array)
 signal enemy_hit
@@ -124,21 +123,17 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 ## After running out, you can't sprint again until stamina is back above this.
 @export var exhausted_threshold : float = 30.0
 
-@export_group("Progression")
-## XP needed for level 2. Every level after needs more.
-@export var xp_base : int = 10
-## Multiplier applied to the XP requirement each level.
-@export var xp_growth : float = 1.25
-## How many upgrades are offered per level.
+@export_group("Upgrades")
+## How many upgrades are offered.
 @export var upgrade_choices : int = 3
+
+@export_group("Currency")
+## Soul Currency tracker
+@export var souls: int = 1000
 ## Played when an orb is collected (optional, any short blip).
 @export var pickup_sound : AudioStream
 ## Pickups within this many seconds chain into a rising pitch.
 @export var pickup_chain_window : float = 0.8
-
-@export_group("Currency")
-
-@export var souls: int = 1000
 
 var mouse_captured : bool = false
 var look_rotation : Vector2
@@ -161,16 +156,14 @@ var stamina : float = 0.0
 var is_exhausted : bool = false
 var _regen_wait : float = 0.0 # Counts down after sprinting stops. Regen starts at 0.
 
-var level : int = 1
-var xp : int = 0
-var xp_needed : int = 0
+
 var pending_upgrades : int = 0
 var upgrade_stacks : Dictionary = {}
 var current_choices : Array = []
 var pickup_chain : int = 0
 var last_pickup_time : float = -100.0
 
-
+var total_souls_earned : int = 0
 
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
@@ -199,8 +192,6 @@ func _ready() -> void:
 	health_changed.emit(health, max_health)
 	stamina = max_stamina
 	stamina_changed.emit(stamina, max_stamina)
-	xp_needed = _xp_for_level(level)
-	xp_changed.emit(xp, xp_needed, level)
 	_setup_crouch()
 	# Grab the mouse right away, so the first click fires instead of just capturing it.
 	capture_mouse()
@@ -265,7 +256,7 @@ func _physics_process(delta: float) -> void:
 	
 # Souls
 
-func spend_souls(amount) -> bool:
+func spend_souls(amount : int) -> bool:
 	# Player has enough souls to spend
 	if amount <= souls:
 		souls -= amount
@@ -273,8 +264,22 @@ func spend_souls(amount) -> bool:
 		return true
 	return false
 
-func add_souls(amount):
-	pass
+func add_souls(amount : int):
+	if amount <= 0: return
+	
+	total_souls_earned += amount
+	souls += amount
+	souls_changed.emit(souls)
+
+func collect_souls(amount: int) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - last_pickup_time > pickup_chain_window:
+		pickup_chain = 0
+	last_pickup_time = now
+
+	_play_pickup_sound()
+	pickup_chain += 1
+	add_souls(amount)
 
 # Weapons
 
@@ -427,37 +432,6 @@ func _die() -> void:
 
 # Progression
 
-func collect_xp(amount: int) -> void:
-	var now := Time.get_ticks_msec() / 1000.0
-	if now - last_pickup_time > pickup_chain_window:
-		pickup_chain = 0
-	last_pickup_time = now
-
-	_play_pickup_sound()
-	pickup_chain += 1
-	add_xp(amount)
-
-
-func add_xp(amount: int) -> void:
-	if is_dead:
-		return
-
-	xp += amount
-	var leveled_up := false
-
-	while xp >= xp_needed:
-		xp -= xp_needed
-		level += 1
-		xp_needed = _xp_for_level(level)
-		pending_upgrades += 1
-		leveled_up = true
-
-	xp_changed.emit(xp, xp_needed, level)
-
-	if leveled_up and current_choices.is_empty():
-		_offer_upgrades()
-
-
 func choose_upgrade(index: int) -> void:
 	if index < 0 or index >= current_choices.size():
 		return
@@ -470,7 +444,7 @@ func choose_upgrade(index: int) -> void:
 	pending_upgrades -= 1
 	if pending_upgrades > 0:
 		_offer_upgrades()
-
+		
 
 func _offer_upgrades() -> void:
 	var available := Upgrades.POOL.filter(_is_available)
@@ -487,10 +461,6 @@ func _offer_upgrades() -> void:
 func _is_available(upgrade: Dictionary) -> bool:
 	var max_stacks: int = upgrade.get("max_stacks", 0)
 	return max_stacks == 0 or upgrade_stacks.get(upgrade["id"], 0) < max_stacks
-
-
-func _xp_for_level(for_level: int) -> int:
-	return maxi(1, roundi(xp_base * pow(xp_growth, for_level - 1)))
 
 
 func _play_pickup_sound() -> void:
