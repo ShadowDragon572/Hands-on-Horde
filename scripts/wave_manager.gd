@@ -14,6 +14,9 @@ signal countdown_changed(seconds_left: float)  # Sent every frame during the bre
 
 @export_group("Spawn Area")
 @export var min_spawn_distance := 20.0
+## Points further than this are skipped, so enemies don't spawn across the map and take forever to reach you.
+##  If no point is in range, the farthest one is used anyway.
+@export var max_spawn_distance := 60.0
 ## Layers that block the player's view (walls, terrain).
 @export_flags_3d_physics var line_of_sight_mask := 1
 ## Keeps enemies from spawning inside the floor.
@@ -113,7 +116,9 @@ func _start_next_wave() -> void:
  
 	current_wave += 1
 	if wave_health_scaling.has(current_wave):
-		_tween_fog(target_fog_density, target_fog_light_color)
+		pass
+		# REMEMBER ME
+		#_tween_fog(target_fog_density, target_fog_light_color)
 	
 	# Hand-made waves in order, then keep repeating the last one.
 	var wave: WaveData = waves[mini(current_wave, waves.size()) - 1]
@@ -200,22 +205,32 @@ func _get_spawn_position() -> Vector3:
 	var visible_far: Array[Marker3D] = []
 	var farthest: Marker3D = null  # Fallback when every point is too close.
  
-	# Skip points that are recent or too close, then sort by visibility.
+	# Skip points that are locked, recent, too close or too far, then sort by visibility.
 	for p in points:
-		var marker := p as Marker3D
-		if marker == null: continue
+		var marker := p as SpawnPoint
+		if marker == null or not Areas.is_unlocked(marker.area_id): continue
 		if farthest == null or marker.global_position.distance_to(player.global_position) \
 				> farthest.global_position.distance_to(player.global_position):
 			farthest = marker
+		
+		# A path is never shorter than a straight line, so skip obvious far points before pathfinding.
+		if marker.global_position.distance_to(player.global_position) > max_spawn_distance: continue
+			
 		if marker in _recent_points: continue
-		if marker.global_position.distance_to(player.global_position) < min_spawn_distance:
-			continue
+		#var dist := marker.global_position.distance_to(player.global_position)
+		var dist := _path_length(marker.global_position, player.global_position)
+		if dist < min_spawn_distance or dist > max_spawn_distance: continue
  
 		if _is_hidden_from_player(eye, marker.global_position + Vector3(0, 1.0, 0)):
 			hidden.append(marker)
 		else:
 			visible_far.append(marker)
- 
+ 	
+	
+	if farthest == null:
+		push_error("WaveManager: no spawn points in unlocked areas")
+		return Vector3.INF
+	
 	# Use visible points only if no hidden ones exist.
 	var pool := hidden if not hidden.is_empty() else visible_far
 	if pool.is_empty():
@@ -243,7 +258,20 @@ func _is_hidden_from_player(from: Vector3, to: Vector3) -> bool:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty()
  
- 
+## How far an enemy would actually walk from `from` to `to` along the navmesh.
+## Used instead of distance_to() in enemy spawning calculations
+func _path_length(from: Vector3, to: Vector3) -> float:
+	var map := get_world_3d().navigation_map
+	var path := NavigationServer3D.map_get_path(map, from, to, true)
+	
+	if path.is_empty(): return INF
+ 	
+	var total := 0.0
+	for i in range(1, path.size()): # Start at one because otherwise index - 1 from 0 would loop back to the end
+		total += path[i - 1].distance_to(path[i])
+	return total
+		
+	
 # --- SPAWNING AND DEATHS ---
  
 func _spawn_enemy(scene: PackedScene, pos: Vector3, health_multiplier: float) -> void:

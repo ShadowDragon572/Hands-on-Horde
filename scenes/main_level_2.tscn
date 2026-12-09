@@ -46,6 +46,17 @@
 [ext_resource type="Resource" uid="uid://xjk4frjmdg1x" path="res://weapons/pistol/pistol.tres" id="41_lacsb"]
 [ext_resource type="Resource" uid="uid://pkqevebipfty" path="res://weapons/rifle/rifle.tres" id="42_f7xj8"]
 [ext_resource type="Resource" uid="uid://dnwqq2w738pvn" path="res://weapons/axe/axe.tres" id="43_lacsb"]
+[ext_resource type="Script" uid="uid://cxr7rbc7amqde" path="res://scripts/wave_manager.gd" id="47_o4msi"]
+[ext_resource type="Script" uid="uid://chodr5iisn8oc" path="res://waves/wave_data.gd" id="48_h5b3v"]
+[ext_resource type="Resource" uid="uid://cj1m67rkxotr" path="res://waves/wave_01.tres" id="49_3um6q"]
+[ext_resource type="Resource" uid="uid://cf0civ27as1am" path="res://waves/wave_02.tres" id="50_s1tf6"]
+[ext_resource type="Resource" uid="uid://b46ia3g5kwjfp" path="res://waves/wave_03.tres" id="51_hek0w"]
+[ext_resource type="Resource" uid="uid://chfyy33l4shwu" path="res://waves/wave_04.tres" id="52_3t8vd"]
+[ext_resource type="Resource" uid="uid://dhi0lopkhcdp4" path="res://waves/wave_05_drone.tres" id="53_ax0od"]
+[ext_resource type="Resource" uid="uid://c5pp75qpr0mhf" path="res://waves/wave_06.tres" id="54_gfodc"]
+[ext_resource type="Resource" uid="uid://srphhogmdlmu" path="res://waves/wave_07.tres" id="55_6ldyo"]
+[ext_resource type="Resource" uid="uid://cniuh4maqcjsf" path="res://waves/wave_08.tres" id="56_6b0qn"]
+[ext_resource type="Script" uid="uid://lwp0aqv2eims" path="res://scripts/spawn_point.gd" id="57_h5b3v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rg8a4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -523,6 +534,11 @@ material = ExtResource("3_w4vbw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6165295, 6.303814, 63.777756)
 size = Vector3(21.04712, 10.607628, 10.241699)
 material = ExtResource("3_w4vbw")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="NavigationRegion3D/Main" unique_id=508953829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6165295, 12.26974, 63.777756)
+size = Vector3(23.047, 1.2995498, 12.242)
+material = ExtResource("2_3bncu")
 
 [node name="CSGBox3D29" type="CSGBox3D" parent="NavigationRegion3D/Main" unique_id=884165729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.755882, 1.9062026, 63.777756)
@@ -4778,13 +4794,13 @@ cost = 600
 [node name="Gate9" parent="Gates" unique_id=1060243267 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.50729, 3.7804866, -92.63384)
 door_id = &"electro_water"
-connects = Array[StringName]([&"electro", &"water"])
+connects = Array[StringName]([&"electro", &"tunnel"])
 cost = 600
 
 [node name="Gate10" parent="Gates" unique_id=203161403 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.58252, 3.7804866, -32.133034)
 door_id = &"electro_water"
-connects = Array[StringName]([&"electro", &"water"])
+connects = Array[StringName]([&"water", &"tunnel"])
 cost = 600
 
 [node name="Gate11" parent="Gates" unique_id=602097702 instance=ExtResource("38_jlw8n")]
@@ -4797,14 +4813,14 @@ size = Vector3(10, 6.55, 1)
 [node name="Gate12" parent="Gates" unique_id=509657111 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -52.61378, 21.459646, -18.66152)
 door_id = &"air_bridge"
-connects = Array[StringName]([&"air", &"bridge"])
+connects = Array[StringName]([&"bridge", &"balcony"])
 cost = 600
 size = Vector3(10, 6.55, 1)
 
 [node name="Gate13" parent="Gates" unique_id=10931433 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47.119106, 34.133656, -78.32857)
 door_id = &"air_bridge"
-connects = Array[StringName]([&"air", &"bridge"])
+connects = Array[StringName]([&"air", &"balcony"])
 cost = 600
 size = Vector3(6, 6.55, 1)
 
@@ -4814,3 +4830,2051 @@ can_freefly = true
 
 [node name="CoolingTowers" parent="." unique_id=1609681356 instance=ExtResource("33_oxhq1")]
 transform = Transform3D(8.904736, 0, 4.5503507, 0, 10, 0, -4.5503507, 0, 8.904736, 159.34679, -2.409871, -141.74242)
+
+[node name="WaveManager" type="Node3D" parent="." unique_id=1794857802 node_paths=PackedStringArray("world_environment")]
+script = ExtResource("47_o4msi")
+world_environment = NodePath("../WorldEnvironment")
+target_fog_light_color = Color(1, 1, 1, 0)
+min_spawn_distance = 15.0
+waves = Array[ExtResource("48_h5b3v")]([ExtResource("49_3um6q"), ExtResource("50_s1tf6"), ExtResource("51_hek0w"), ExtResource("52_3t8vd"), ExtResource("53_ax0od"), ExtResource("54_gfodc"), ExtResource("55_6ldyo"), ExtResource("56_6b0qn")])
+wave_health_scaling = Dictionary[int, float]({
+1: 1.0,
+5: 1.33,
+10: 1.5,
+15: 2.0
+})
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=373395309]
+
+[node name="SpawnArea" type="Node3D" parent="SpawnPoints" unique_id=1815693119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.594471, 0, 62.018936)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=666683089 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.565714, 1.4693683, 29.104988)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1662619568 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.003124, 1.4693683, 21.960945)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=453319426 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.470823, 1.4693683, 9.496769)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1541725890 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.934188, 1.4693683, 16.277645)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1677424955 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3157806, 1.4693683, 2.2851448)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1893160235 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.927734, 3.838008, 16.621738)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1264655880 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.750824, 3.838008, 12.381695)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1526761765 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.162422, 3.838008, 1.1946678)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=524676449 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.789433, 3.838008, -13.642231)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=969379231 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.719574, 3.838008, -13.642231)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1756010975 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.388094, 3.838008, -12.437965)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1277469795 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.162277, 3.838008, -12.437965)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1788143022 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.702624, 3.838008, -6.415661)
+script = ExtResource("57_h5b3v")
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/SpawnArea" unique_id=1098662592 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.862656, 3.838008, -11.25729)
+script = ExtResource("57_h5b3v")
+
+[node name="Center" type="Node3D" parent="SpawnPoints" unique_id=1808457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.40107, 0, -20.265242)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/Center" unique_id=244434861 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.470042, 1.4693683, 60.42522)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/Center" unique_id=1381479323 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8640833, 1.4693683, 48.20788)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/Center" unique_id=17643872 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.772743, 1.4693683, 42.719612)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/Center" unique_id=101069297 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.465914, 1.4693683, 29.018784)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/Center" unique_id=1869258492 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.096219, 1.4693683, 16.667603)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/Center" unique_id=1342562619 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9404402, 1.4693683, 21.730303)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/Center" unique_id=244531631 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8515024, 1.4693683, 9.861404)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/Center" unique_id=1836826947 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5532932, 1.4693683, -0.33146667)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/Center" unique_id=1017019436 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.930794, 1.4693683, 24.018312)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/Center" unique_id=81699839 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.36625, 1.4693683, 15.322986)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/Center" unique_id=830973426 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.036633, 1.4693683, 2.6191444)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/Center" unique_id=589819516 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.502731, 1.4693683, -8.841579)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/Center" unique_id=1917096998 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.716022, 1.4693683, -29.501373)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/Center" unique_id=443493536 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.381357, 1.4693683, -33.628365)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/Center" unique_id=2002522083 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.417635, 1.4693683, -28.022491)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/Center" unique_id=543213499 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5776005, 1.4693683, -22.003754)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/Center" unique_id=1391819734 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.606121, 1.4693683, -16.404667)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/Center" unique_id=1726290250 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.020512, 1.4693683, -17.731956)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/Center" unique_id=125272307 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.525045, 1.4693683, -21.186237)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/Center" unique_id=325838734 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.051998, 1.4693683, -16.779854)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/Center" unique_id=1843367036 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.051998, 1.4693683, -28.361057)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/Center" unique_id=83564650 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.071618, 6.4433293, -32.719593)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/Center" unique_id=2098012342 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.800293, 1.4693683, -38.23481)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/Center" unique_id=1730497010 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.446548, 1.4693683, -44.34475)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/Center" unique_id=295367409 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.32175, 1.4693683, -58.010273)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/Center" unique_id=177492240 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.525043, 1.4693683, -64.86368)
+script = ExtResource("57_h5b3v")
+area_id = &"center"
+
+[node name="FireArea" type="Node3D" parent="SpawnPoints" unique_id=1189321399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.495407, 3.7602708, 52.909096)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1620347331 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.64328, -1.6427145, -30.001232)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1056625300 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.576637, -1.6427145, -36.105827)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=2137723714 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.609268, -1.6427145, -30.475073)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=537204402 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.22746, -1.6427145, -26.765385)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=881623436 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.820019, -1.6427145, -18.650267)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1095006437 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.428585, -1.6427145, -8.981661)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=221416078 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.52874, -1.6427145, -32.980324)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=270578535 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.951223, -1.6427145, -35.795994)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=972879990 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8637295, -1.6427145, -29.179497)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1377306154 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8293285, -1.6427145, -31.346792)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1499418768 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.140734, -1.6427145, -36.073578)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=882105420 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.239779, -1.6427145, -32.012722)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=702767136 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.671339, -0.5065503, -13.0043545)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1565139253 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.452715, -0.5065503, -23.466784)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1281268758 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7230396, -0.5065503, -18.208654)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=421014853 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7230396, -0.5065503, -6.3814487)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=2007864583 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.038721, -0.5065503, -6.3814487)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1737641766 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.804464, -0.5065503, 0.38785744)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=474057360 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.344328, -0.5065503, 5.697176)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=386808043 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87903, -0.5065503, 5.2450237)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=198636308 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87903, -0.5065503, -0.18764687)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=31498070 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6907673, -0.5065503, -0.62571144)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=231318739 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.172201, -0.5065503, 1.3815937)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=321599734 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.294004, -0.5065503, -8.972578)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1027313662 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.173151, -0.5065503, -9.551912)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=174564242 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.410204, -0.5065503, -19.286055)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D27" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1029238328 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.337328, -0.5065503, -22.928164)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D28" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1876115709 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.337328, -0.5065503, -13.680124)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D29" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1417105666 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.525644, -0.5065503, -6.4520397)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D30" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1898472697 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.735033, -0.5065503, -15.28097)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D31" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=550427524 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.67206, -0.5065503, -19.508814)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D32" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=641998468 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038885117, 6.3606977, -14.662077)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D33" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=953904803 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17601204, 6.3606977, -23.93205)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D34" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1270957747 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.92872, 10.379622, -20.56367)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D35" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=484181649 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.856043, 10.379622, -24.023338)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D36" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=995242321 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.129465, 10.379622, -29.020613)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D37" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=805190340 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.244738, 10.379622, -36.100132)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D38" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1764443085 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.535311, 10.379622, -30.147991)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D39" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=163248765 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.820208, 5.5034275, -2.2797165)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D40" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=702489123 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.64522, 5.5034275, 3.5628433)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D41" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=111467734 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.88148, 5.5034275, 6.820965)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D42" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1739418498 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.305208, 5.5034275, 10.1751175)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D43" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=134340930 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.746683, 5.5034275, 9.040916)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D44" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1090279179 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.018003, 10.649265, 9.629322)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D45" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1031706480 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.598314, 15.400711, 9.629322)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D46" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=597712385 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.67292, 15.400711, 9.629322)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D47" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=1393241103 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.178827, 15.400711, 11.564171)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="Marker3D48" type="Marker3D" parent="SpawnPoints/FireArea" unique_id=891424500 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.60283, 15.400711, 7.8284416)
+script = ExtResource("57_h5b3v")
+area_id = &"fire"
+
+[node name="WaterArea" type="Node3D" parent="SpawnPoints" unique_id=1436630719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.661736, 4.1391344, -30.239769)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1513369885 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.982407, -0.14224434, 5.687065)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=292183813 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.76392, -0.14224434, 13.576111)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=605306781 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.091705, -0.14224434, 17.024412)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1603555014 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6719055, -0.14224434, 13.406753)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1585239662 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7537842, -0.14224434, 12.219991)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1055413988 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2382431, -0.14224434, 6.736989)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=30887838 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.51313, -0.14224434, 1.8585196)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1243521806 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1482468, -0.14224434, -2.2935495)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1665225267 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.12693, -0.14224434, -4.4404078)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1349084316 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.235336, -0.14224434, -2.5919561)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1668380271 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.311077, -0.14224434, -6.1351385)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1196979121 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.649864, -0.14224434, -10.717383)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1586360953 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.606247, -0.14224434, -21.068348)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=2142839439 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.256798, -0.14224434, -28.47974)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1843429147 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.054462, -0.14224434, -34.175056)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=171849361 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.105919, -0.14224434, -38.69502)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1005980574 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.094368, -0.14224434, -37.391506)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1113428139 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2595673, -0.14224434, -38.07797)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=930929586 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.419876, -0.14224434, -32.66388)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1072319376 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.419876, -0.14224434, -21.875832)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1329589219 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.461014, -0.14224434, -19.24007)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1701692448 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.316864, -0.14224434, -10.969074)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=336899795 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.798042, 4.125152, -9.081299)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1594526805 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.798042, 6.909, -1.6383572)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=648464097 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.764534, 6.909, 5.950037)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1692519558 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.355515, 6.909, 12.588894)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D27" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=903067446 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.765434, 3.4208436, 21.11566)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D28" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=752961163 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.312798, 6.9089994, 5.1414776)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D29" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=508384134 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.952545, 2.5111923, 5.1414776)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D30" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=843669659 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.677963, -2.947158, 5.1414776)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D31" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=803148960 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.459763, -2.947158, 3.25737)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D32" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1942536059 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.45807, -2.947158, -0.98856354)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D33" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1089129424 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.295364, -2.947158, 0.46928024)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D34" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1615346089 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.770386, -2.947158, -0.47973442)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D35" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1926802736 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.02644, -2.947158, 6.045931)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D36" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1942402368 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.40718, -2.947158, 10.07305)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D37" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1087772684 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.05777, -2.947158, 11.880737)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D38" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1791017544 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.98489, -2.947158, 10.496134)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D39" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=2128425866 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.98247, -2.947158, 4.61504)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D40" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1611070208 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.15317, -2.947158, 7.1119385)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D41" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=548741167 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.57268, -2.947158, 11.678556)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D42" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=533190314 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.011703, -2.947158, 12.551159)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D43" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1252640165 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.611008, -2.947158, 8.1231575)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D44" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=480904358 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.872063, -2.947158, 11.101231)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D45" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1697819335 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.872063, -2.947158, 0.44680023)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="Marker3D46" type="Marker3D" parent="SpawnPoints/WaterArea" unique_id=1521271562 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.173767, -2.947158, -2.0591698)
+script = ExtResource("57_h5b3v")
+area_id = &"water"
+
+[node name="ElectroArea" type="Node3D" parent="SpawnPoints" unique_id=2085613028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.111298, 1.8510494, -117.414955)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1317489508 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.754251, -0.14224434, 57.144146)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1166327066 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.726767, -0.14224434, 51.390602)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1386041017 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.01772, -0.14224434, 44.7825)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=844190571 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.18235, -0.14224434, 38.006767)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1754470550 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.080528, -0.14224434, 40.8182)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=316016211 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.599915, -0.14224434, 39.737144)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=809221335 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.201214, -0.14224434, 34.934402)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1934086733 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.215048, -0.14224434, 29.875206)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1840851901 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.925964, -0.14224434, 25.067856)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=631760669 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.039806, -0.14224434, 20.719215)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=609048815 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.2344, -0.14224434, 15.717079)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1271879717 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.658684, -0.14224434, 8.699371)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1553650826 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.454903, -0.14224434, 7.200264)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1334743481 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.02979, -0.14224434, 10.746315)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=660953324 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.064857, -0.14224434, 17.519943)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=815948959 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.39418, -0.14224434, 22.348366)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1686647679 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.39418, -0.14224434, 15.012497)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=401207138 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.74153, -0.14224434, 5.9487915)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=344441965 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.919962, -0.14224434, 16.377213)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1675533135 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.173143, -0.14224434, 10.995514)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=670121593 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.171518, -0.14224434, 3.1283722)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1813772491 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.640888, -0.14224434, -1.7653961)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1504429127 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5969887, -0.14224434, -10.026848)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=261896664 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8466263, -0.14224434, -15.838058)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=287656793 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19470215, -0.14224434, -7.382103)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1805783744 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7700844, -0.14224434, 0.69387054)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D27" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=2092167128 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.065968, -0.14224434, 6.101204)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D28" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1268937340 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.065968, -0.14224434, 17.213135)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D29" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1225658170 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8518333, -0.14224434, 17.213135)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D30" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1500166801 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.014812, 1.86169, 19.794823)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D31" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=375411492 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.076946, 1.86169, 5.783287)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D32" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1851633095 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.076946, 1.86169, -14.268951)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D33" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=80463520 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.295292, 1.86169, 0.64121246)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D34" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=658464578 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.351563, 1.86169, -15.383713)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D35" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=517902866 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.351563, 1.86169, 20.789154)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D36" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=779194608 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.560951, 0.40951848, 12.758781)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D37" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=15004616 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.25214, -0.22376847, -0.41786957)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D38" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=207601356 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.878109, 0.9910276, -10.119087)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D39" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1110954113 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.578152, 2.1382973, -13.580727)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D40" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=104495934 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.578152, 2.1382973, 1.7728882)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D41" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=814287964 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.11124, 0.79560494, 10.607346)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D42" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=262924379 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.29655, 0.79560494, 15.437866)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D43" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1208783739 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.188854, 2.1789582, 21.652)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D44" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=867310537 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.199825, 2.2738245, 3.3406982)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D45" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1082253226 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.199825, 1.9640219, -9.996841)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D46" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1932786481 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.036243, 0.12118554, -5.3823776)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D47" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=545183355 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.774487, 0.12118554, 1.1656113)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D48" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1352856681 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.34306, 2.1726305, -11.280937)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D49" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=319099021 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.580914, 2.1726305, -14.705902)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D50" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1814517621 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.22485, 0.31330895, -13.700424)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D51" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=190391904 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.71138, 0.31330895, -4.658226)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D52" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=303337329 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.465034, 1.5921447, 3.3639603)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D53" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=690591921 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.62524, 1.5921447, 11.994896)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D54" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1167344342 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.1292, 0.49214387, 19.841652)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D55" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=281391973 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.20791, 2.1550887, 19.841652)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D56" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1048390150 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.52955, 2.1550887, 18.796143)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D57" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=233629413 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.278122, 0.7848389, 12.460251)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D58" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1095549543 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.902893, 0.7848389, 12.460251)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="Marker3D59" type="Marker3D" parent="SpawnPoints/ElectroArea" unique_id=1254126984 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.18431, -0.3893087, 21.258186)
+script = ExtResource("57_h5b3v")
+area_id = &"electro"
+
+[node name="AirArea" type="Node3D" parent="SpawnPoints" unique_id=1127733848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.68571, 11.118307, -69.68522)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1963920683 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.50547, -8.834093, -2.7695045)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1555798084 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.34444, -8.834093, -9.521084)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=887765400 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.400497, -8.834093, -16.778942)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=185857158 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.05313, -8.834093, -21.473812)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=77747305 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.250496, -8.834093, -18.075031)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1991728663 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.216356, -8.834093, -18.075031)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1388584022 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.034288, -8.834093, -12.575565)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=2019624776 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.488672, -8.834093, -8.35886)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1688171017 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.217413, -8.834093, -7.4060173)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1030918941 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.47531, -8.834093, -0.29151535)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1397585830 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.45767, -8.834093, 4.1465797)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1357063125 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.98101, -8.834093, 9.738567)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=263021554 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.325764, -8.834093, 12.619122)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1801751347 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.647947, -8.834093, 15.685703)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=954345346 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.987341, -8.834093, 18.58538)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=541549569 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.789076, -8.834093, 22.893456)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1483280598 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.246428, -8.834093, 8.053768)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=331120352 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.69772, -8.151154, 1.6660843)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=630187847 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.186594, -7.0836124, -2.84095)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=2082157969 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.598362, -5.142997, 1.3288956)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=196689187 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.056053, -4.689839, -2.9946518)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1436101519 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.784557, -1.035317, 1.8758698)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=2036834788 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3732185, -0.4241662, -1.2112198)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1376809908 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11714172, -0.4241662, -2.700798)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1843633521 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0065422, -0.4241662, 1.9380722)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=796263434 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46603394, -0.4241662, 5.0279503)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D27" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=692569001 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901283, -0.4241662, 8.884033)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D28" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1117828544 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5781174, -0.4241662, 10.417999)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D29" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1384630141 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5611877, -0.4241662, 8.00045)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D30" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1196834022 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.074371, -0.4241662, 6.8971214)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D31" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=248133990 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.581932, -0.4241662, 0.9125595)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D32" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1182460817 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.581932, -0.4241662, -4.554886)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D33" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=111258104 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13416672, -0.4241662, -7.666336)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D34" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=744954623 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5496521, -0.4241662, -12.696579)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D35" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1361542876 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1121483, -0.4241662, -16.028305)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D36" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1241040797 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.662891, -0.4241662, -14.052582)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D37" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=832930600 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.278591, -0.4241662, -10.513123)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D38" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=439026452 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.430706, -0.4241662, -14.742851)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D39" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=484376494 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.695461, -0.4241662, -12.501205)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D40" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=593119853 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.17796, -0.4241662, -15.7148285)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D41" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=862869700 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.939396, -0.4241662, -11.578644)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D42" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=387767271 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.286648, -0.4241662, -9.051262)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D43" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=795956426 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.388737, -0.4241662, -5.4938354)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D44" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1612101664 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.733402, -0.4241662, -7.020279)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D45" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1553778393 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.329533, -0.4241662, 0.08719635)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D46" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=2041401785 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.713093, -0.4241662, 3.569481)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D47" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=2120868125 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.200344, -0.4241662, 6.8950005)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D48" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=307711710 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.369625, -0.4241662, 9.057159)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D49" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=713224665 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.943668, -0.4241662, 11.217392)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D50" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=172915702 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.39629, -0.4241662, 12.256485)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D51" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1601053315 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.782558, -0.4241662, 15.53878)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D52" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1317063434 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.443111, 4.4014783, 15.53878)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D53" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1212662710 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1475487, 10.819256, 15.53878)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D54" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1837051848 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3782845, 11.80447, 13.301048)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D55" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=933509966 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4575272, 11.80447, 10.276108)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D56" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=509183714 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2479706, 11.80447, 11.172813)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D57" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=75365917 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.613754, 11.80447, 7.9122276)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D58" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=936123772 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0029907, 11.80447, 3.3330498)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D59" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=578263766 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5015717, 11.80447, 5.550503)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D60" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1102328453 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28512955, 11.80447, 2.3302345)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D61" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1850945340 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4528732, 11.80447, 0.09746933)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D62" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=359015519 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2480927, 11.804468, -3.5832787)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D63" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=212998035 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8780136, 11.804468, -5.5752525)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D64" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1456786997 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34778976, 11.804468, -2.4979515)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D65" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1909946131 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6462593, 11.804468, -7.8281364)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D66" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1476113421 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.064991, 11.804468, -10.286457)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D67" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=764871364 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3935356, 11.804468, -15.669888)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D68" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1079057085 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8303947, 11.804468, -16.036762)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D69" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1189410668 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.477108, 11.804468, -14.000401)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D70" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=906169266 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9566765, 11.804468, -8.911839)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D71" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1906560711 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.991322, 11.804468, -13.280827)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D72" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=820574004 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.616268, 11.804468, -15.769619)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D73" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=507426598 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.823383, 11.804468, -9.403942)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D74" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1312450521 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.83308, 11.804468, -12.145992)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D75" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1286900758 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.360867, 11.804468, -4.0582314)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D76" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1093015990 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.586094, 11.804468, -7.5045815)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D77" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=751977327 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.730953, 11.804468, -1.825283)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D78" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=752522716 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.691906, 11.804468, 2.9040108)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D79" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=648703610 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.67464, 11.804468, 7.466442)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D80" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=613459981 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.146389, 11.804468, 10.260723)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D81" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=989269273 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.198742, 11.804468, 9.0899315)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D82" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=873258621 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.932476, 11.804468, 14.287495)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D83" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=260000325 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.30901, 11.804468, 16.0453)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D84" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1357702017 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.83511, 11.804468, 14.248829)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D85" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=914304695 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.671124, 11.804468, 15.8983345)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D86" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1560181583 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.049961, 11.804468, 11.9049)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D87" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=322567884 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.049961, 15.798075, 2.2056313)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D88" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=106863772 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.049961, 20.49211, -7.8910103)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D89" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=971752765 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.624691, 21.615812, -13.813656)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D90" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1220074829 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.979824, 21.615812, -15.770969)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D91" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1927025716 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.611904, 21.615812, -12.793682)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D92" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=315654117 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.716862, 21.615812, -15.851162)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D93" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=35495145 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.508503, 21.615812, -12.489513)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D94" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1525400315 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.763775, 21.615812, -15.718365)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D95" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=858441095 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.927303, 21.615812, -15.872158)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D96" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1034784825 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.496868, 21.615812, -12.530842)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D97" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1159644296 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1188583, 21.615812, -14.358685)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D98" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1668543229 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18066025, 21.615812, -15.340931)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D99" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=603063457 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5846786, 21.615812, -11.180134)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D100" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1313036111 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3295135, 21.615812, -10.600887)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D101" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1938031184 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1762886, 21.615812, -6.8925896)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Marker3D102" type="Marker3D" parent="SpawnPoints/AirArea" unique_id=1343140890 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.835125, 21.615812, -8.800907)
+script = ExtResource("57_h5b3v")
+area_id = &"air"
+
+[node name="Bridge" type="Node3D" parent="SpawnPoints" unique_id=667051218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.705408, 19.026905, 49.094395)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=339312106 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.901567, 0, 3.9010773)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1664353891 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.641483, 0, 5.728569)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1213049894 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.862041, 0, 3.2220192)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=296350270 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.293373, 0, 3.7394676)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1588043394 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.131073, 0, 5.821869)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=2011423226 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.666946, 0, -2.3579216)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1131859423 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.02011, 3.8498955, -13.036396)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1253358749 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.84996, 1.688591, -21.037443)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1068109785 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.075424, 0.00340271, -26.357136)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1380496140 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.816772, 0.00340271, -25.56402)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=725803874 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.43275, 0.00340271, -26.672909)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=371633788 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.106766, 0.00340271, -32.48794)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=229939781 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.01433, 0.00340271, -41.622314)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1234499027 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.02352, 0.00340271, -50.687126)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=411091082 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.049866, 0.00340271, -57.806137)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1367361464 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.11738, 0.00340271, -64.464264)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=923640417 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.63145, 0.00340271, -30.211098)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=542361436 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.767673, 0.00340271, -31.831425)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=808847980 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.2114, 0.00340271, -29.732832)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1864392593 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.210888, 0.00340271, -32.234367)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1286883777 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.17963, 0.00340271, -25.15888)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D22" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=286528273 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.978852, 3.4501438, -16.402124)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D23" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1641185061 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3294735, 3.4501438, -9.30974)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D24" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1671281356 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.309629, 0.34049034, -4.182764)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D25" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=2090120747 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7755685, 0.34049034, 0.2784977)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D26" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=2045392495 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8834071, 0.34049034, -1.3688717)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D27" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=620033239 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.384087, 0.34049034, 1.1265965)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D28" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1470936147 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.818886, 0.34049034, -0.06367302)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D29" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=674546444 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.852959, 0.34049034, -1.5623684)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D30" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=2020319157 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.361416, 0.34049034, 0.65530205)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D31" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=669283943 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.550545, 0.34049034, -1.8054295)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D32" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=640772824 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.015247, 0.34049034, 0.26460838)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D33" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1849717138 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.4264, 0.34049034, -4.3635807)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D34" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1746958261 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.856995, 0.34049034, -7.7158375)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D35" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=461414419 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.85207, -0.65060425, -13.039614)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D36" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=2040595109 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.557323, -2.674055, -15.653833)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D37" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1071094982 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.84855, -4.505892, -21.070562)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D38" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1817861180 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.345383, -6.524871, -23.326883)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D39" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1755700223 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.93837, -6.524871, -20.94281)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D40" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=694138370 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.90944, -6.524872, -24.562237)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D41" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1278289714 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.917694, -6.524872, -28.354856)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D42" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=786778134 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.659767, -6.524872, -31.782618)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D43" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=581618906 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.880478, -6.524872, -35.54557)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D44" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=449718445 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.52977, -6.524872, -33.84826)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D45" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1058294223 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.621376, -6.524872, -28.9733)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D46" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1017014000 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.75357, -7.20518, -33.945877)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D47" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=285524703 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.873962, -9.156347, -38.577747)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D48" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=673044637 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.671616, -9.156347, -39.040028)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D49" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=730641160 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.12824, -9.156347, -42.918682)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D50" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=750213975 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.08343, -9.706109, -45.677986)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D51" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1196041280 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.752144, -10.682557, -45.722416)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D52" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=107166099 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.961124, -11.49819, -48.284367)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D53" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1066759537 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.652386, -11.49819, -45.52966)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D54" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1738919531 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.870174, -11.49819, -43.983456)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D55" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1626125329 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.852924, -12.116285, -44.664997)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D56" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1838727690 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.359722, -14.586387, -43.75467)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D57" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=507282393 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.657307, -9.156347, -43.22628)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D58" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1827979685 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.49207, -9.156347, -46.854374)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D59" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1146749023 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.27151, -9.156347, -48.319584)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D60" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1595676004 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.332905, -9.156347, -52.026035)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D61" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1971666270 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.035492, -9.156347, -55.929546)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D62" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1415791109 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.737965, -10.171044, -55.631287)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D63" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=599333845 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.957348, -11.835999, -55.05651)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D64" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1624718974 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.57133, -15.097609, -55.342407)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D65" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1141439995 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.88811, -15.097609, -54.77078)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D66" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1910648690 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.995525, -15.097609, -51.127434)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D67" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1357105294 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.005627, -15.097609, -52.08312)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D68" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=314279804 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.043682, -15.097609, -47.45131)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D69" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=791566768 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.614727, -15.097609, -49.82734)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D70" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=353139074 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.57887, -15.097609, -47.392162)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D71" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=727718094 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.927227, -15.097609, -49.79814)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D72" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1481421165 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.942814, -15.097609, -44.200417)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D73" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1547154914 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67.66368, -15.097609, -45.859222)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Marker3D74" type="Marker3D" parent="SpawnPoints/Bridge" unique_id=1681250137 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.78968, -15.097609, -48.38117)
+script = ExtResource("57_h5b3v")
+area_id = &"bridge"
+
+[node name="Tunnel" type="Node3D" parent="SpawnPoints" unique_id=1946397139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.111298, 1.8510494, -117.414955)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1923360704 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.015038, -0.21923494, 27.57145)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=953570660 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.967316, -0.21923494, 31.286652)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1383111646 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.067307, -0.21923494, 34.525963)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=2011216964 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.93582, -0.21923494, 34.525963)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1182127971 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.382217, -0.21923494, 35.499756)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=922163355 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.56887, -0.21923494, 34.348473)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1743418252 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.44952, -0.21923494, 34.348473)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=138823174 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.10883, -0.21923494, 42.172737)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=453949421 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.804794, -0.21923494, 50.778343)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1245364363 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.681946, -0.21923494, 58.68624)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=410846590 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.43318, -0.21923542, 65.90674)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1058254011 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.01122, -0.21923542, 71.46156)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1789122276 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.76411, -0.21923542, 75.79444)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/Tunnel" unique_id=1031045280 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.79571, -0.7927468, 81.873795)
+script = ExtResource("57_h5b3v")
+area_id = &"tunnel"
+
+[node name="Balconey" type="Node3D" parent="SpawnPoints" unique_id=1678553413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.29435, 32.67873, -69.68522)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1321760027 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72999954, 0, -14.568085)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1155826305 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1965332, 0, -8.690758)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2031384312 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9538727, 0, -11.544891)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1347177746 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6093712, 0, -5.965454)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2133674906 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28214264, 0, -3.3642273)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=478285426 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0975838, 0, 0.09459686)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2052180341 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4927559, 0, 3.5916061)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D8" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=406976792 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8609352, 0, 5.4543343)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D9" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=473009389 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8609352, 0, 9.801441)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D10" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=257655921 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8131523, 0, 11.823116)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D11" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1261215550 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0781059, 0, 16.364174)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D12" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2146064757 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9161835, -0.90740585, 19.741337)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D13" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1280324982 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9050827, -2.4174519, 23.367252)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D14" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1864366334 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2472267, -3.708622, 24.91043)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D15" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1837485875 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7243004, -5.100092, 28.055145)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D16" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1309064983 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6522408, -6.27866, 30.267841)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D17" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1809161909 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.168167, -8.302225, 34.301624)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D18" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1507367269 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.108307, -9.680088, 36.553783)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D19" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2109512140 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.747494, -11.825148, 41.11641)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D20" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=1364544381 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.558643, -13.634487, 44.882256)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"
+
+[node name="Marker3D21" type="Marker3D" parent="SpawnPoints/Balconey" unique_id=2075151206 groups=["enemy_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.486969, -13.72122, 49.381927)
+script = ExtResource("57_h5b3v")
+area_id = &"balcony"

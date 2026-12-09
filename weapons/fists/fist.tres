@@ -6,8 +6,8 @@
 script = ExtResource("1_kjdhr")
 display_name = "Fists"
 kind = 1
-melee_range = 1.5
-melee_radius = 0.5
-swing_time = 0.35
+damage = 2
+melee_radius = 0.6
+swing_time = 0.3
 melee_style = 1
 metadata/_custom_type_script = "uid://yhsqcd421qy0"
