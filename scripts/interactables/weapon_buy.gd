@@ -5,6 +5,11 @@ class_name WeaponBuy
 
 @export var weapon: WeaponData: set = _set_weapon
 
+@export_group("Floating Animation")
+@export var bob_height: float = 0.1
+@export var bob_speed: float = 2.0
+@export var spin_speed: float = 1.0
+
 @onready var weapon_holder: Marker3D = %WeaponHolder
 @onready var buy_sound: AudioStreamPlayer = %BuySound
 @onready var ammo_sound: AudioStreamPlayer = %AmmoSound
@@ -12,6 +17,8 @@ class_name WeaponBuy
 
 
 var display_model: Node3D
+var _time: float
+var start_y: float
 
 func _set_weapon(value: WeaponData) -> void:
 	weapon = value
@@ -25,10 +32,24 @@ func _show_weapon():
 	if weapon and weapon.viewmodel != null:
 		display_model = weapon.viewmodel.instantiate()
 		weapon_holder.add_child(display_model)
-	
+		display_model.scale *= weapon.pedestal_scale
+		var meshes := display_model.find_children("*", "GeometryInstance3D")
+		if display_model is GeometryInstance3D:
+			meshes.append(display_model)
+		for mesh in meshes:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	
 func _ready() -> void:
 	_show_weapon()
+	start_y = weapon_holder.position.y
+	if weapon:
+		start_y += weapon.pedestal_height
+
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
+	_time += delta
+	weapon_holder.position.y  = start_y + sin(_time * bob_speed) * bob_height
+	weapon_holder.rotate_y(spin_speed * delta)
 
 func _hand_text(player: Player, side: Hand.Slot, action: String) -> String:
 	var hand_text : String
@@ -76,6 +97,7 @@ func _buy(player : Player, side : Hand.Slot):
 	
 	if hand:
 		if hand.is_full():
+			fail_sound.play()
 			print("Ammo full")
 		else:
 			if player.spend_souls(weapon.refill_cost):

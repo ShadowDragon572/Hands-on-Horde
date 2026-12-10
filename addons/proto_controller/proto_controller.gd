@@ -50,7 +50,7 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 ## How fast do we move while crouched?
 @export var crouch_speed : float = 3.5
 ## How fast do we freefly?
-@export var freefly_speed : float = 25.0
+@export var freefly_speed : float = 50.0
 
 @export_group("Gravity")
 ## Multiplies the project's gravity. Higher feels heavier.

@@ -67,6 +67,10 @@ enum MeleeStyle { SWING, JAB }
 @export_group("Shop")
 @export var cost : int
 @export var refill_cost : int
+## Size of the model on a weapon buy pedestal (1 = same as in your hand).
+@export var pedestal_scale : float = 0.5
+## Extra height on a weapon buy pedestal, in meters, for models that clip into it.
+@export var pedestal_height : float = 0.0
 
 # The .tres this copy was made from.
 var source : WeaponData

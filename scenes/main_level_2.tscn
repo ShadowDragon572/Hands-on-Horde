@@ -46,8 +46,13 @@
 [ext_resource type="Resource" uid="uid://xjk4frjmdg1x" path="res://weapons/pistol/pistol.tres" id="41_lacsb"]
 [ext_resource type="Resource" uid="uid://pkqevebipfty" path="res://weapons/rifle/rifle.tres" id="42_f7xj8"]
 [ext_resource type="Resource" uid="uid://dnwqq2w738pvn" path="res://weapons/axe/axe.tres" id="43_lacsb"]
+[ext_resource type="Resource" uid="uid://i38efesw35ba" path="res://weapons/cudgel/cudgel.tres" id="44_ax0od"]
+[ext_resource type="Resource" uid="uid://c723b6h7vqxwf" path="res://weapons/knife/knife.tres" id="45_gfodc"]
+[ext_resource type="Resource" uid="uid://dcrvb6asr2nar" path="res://weapons/smg/smg.tres" id="46_6ldyo"]
+[ext_resource type="Resource" uid="uid://ddovdyt66t8g2" path="res://weapons/sniper/sniper.tres" id="47_6b0qn"]
 [ext_resource type="Script" uid="uid://cxr7rbc7amqde" path="res://scripts/wave_manager.gd" id="47_o4msi"]
 [ext_resource type="Script" uid="uid://chodr5iisn8oc" path="res://waves/wave_data.gd" id="48_h5b3v"]
+[ext_resource type="Resource" uid="uid://ec6fltl6amla" path="res://weapons/spear/spear.tres" id="48_ijxut"]
 [ext_resource type="Resource" uid="uid://cj1m67rkxotr" path="res://waves/wave_01.tres" id="49_3um6q"]
 [ext_resource type="Resource" uid="uid://cf0civ27as1am" path="res://waves/wave_02.tres" id="50_s1tf6"]
 [ext_resource type="Resource" uid="uid://b46ia3g5kwjfp" path="res://waves/wave_03.tres" id="51_hek0w"]
@@ -4713,6 +4718,26 @@ weapon = ExtResource("42_f7xj8")
 [node name="WeaponBuy3" parent="NavigationRegion3D/WeaponBuys" unique_id=1849829482 instance=ExtResource("40_2kr1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.85065, 10.771249, -84.251656)
 weapon = ExtResource("43_lacsb")
+
+[node name="WeaponBuy4" parent="NavigationRegion3D/WeaponBuys" unique_id=1380788704 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.00976, 1.5914915, -3.0765915)
+weapon = ExtResource("44_ax0od")
+
+[node name="WeaponBuy5" parent="NavigationRegion3D/WeaponBuys" unique_id=1724627333 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.285979, 1.5914915, 4.504578)
+weapon = ExtResource("45_gfodc")
+
+[node name="WeaponBuy6" parent="NavigationRegion3D/WeaponBuys" unique_id=317295156 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.817635, 3.71388, -24.03752)
+weapon = ExtResource("46_6ldyo")
+
+[node name="WeaponBuy7" parent="NavigationRegion3D/WeaponBuys" unique_id=638120428 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.432274, 1.5890696, -130.30212)
+weapon = ExtResource("47_6b0qn")
+
+[node name="WeaponBuy8" parent="NavigationRegion3D/WeaponBuys" unique_id=1811674382 instance=ExtResource("40_2kr1m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1639194, 22.427269, 35.93627)
+weapon = ExtResource("48_ijxut")
 
 [node name="Gates" type="Node3D" parent="." unique_id=1233974365]
 

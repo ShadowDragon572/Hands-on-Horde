@@ -14,4 +14,5 @@ melee_range = 4.0
 fire_sound = ExtResource("1_mnguu")
 cost = 700
 refill_cost = 300
+pedestal_height = 0.2
 metadata/_custom_type_script = "uid://yhsqcd421qy0"

@@ -68,4 +68,3 @@ mesh = SubResource("CapsuleMesh_5ro2l")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=810022373]
 unique_name_in_owner = true
-debug_enabled = true

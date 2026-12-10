@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://7cn7cus57bvs"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgv2lnu5owyhw" path="res://assets/meshes/Sketchfab_Scene_SNIPER1_Grey_0.res" id="1_eg51q"]
+
+[node name="SniperView" type="Node3D" unique_id=1894505625]
+
+[node name="SketchfabSceneSniper1Grey0" type="MeshInstance3D" parent="." unique_id=1444627591]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -0.06235996, -0.6087005, 0)
+mesh = ExtResource("1_eg51q")
+
+[node name="LeftGrip" type="Marker3D" parent="." unique_id=1596912795]
+transform = Transform3D(0.39999995, 0, 0, 0, 0.39999995, 0, 0, 0, 0.39999995, 0.06865171, -0.94125473, 0)
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1820078678]
+unique_name_in_owner = true
+transform = Transform3D(0.19999996, 0, 0, 0, 0.19999996, 0, 0, 0, 0.19999996, -0.1730172, -1.8891132, 0)
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="Muzzle" unique_id=1030527934]
+unique_name_in_owner = true
+light_color = Color(1, 0.62, 0.050000012, 1)
+light_energy = 0.0
+omni_range = 4.0

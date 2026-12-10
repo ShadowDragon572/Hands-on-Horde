@@ -58,7 +58,8 @@ func _process(delta: float) -> void:
 	if _supporting:
 		var grip := _supporting.get_grip()
 		if grip:
-			global_transform = grip.global_transform
+			global_transform = grip.global_transform.orthonormalized()
+			scale = _rest_scale
 
 
 # Equipping

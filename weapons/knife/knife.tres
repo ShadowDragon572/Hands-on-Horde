@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c723b6h7vqxwf"]
+
+[ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/axe_swing.mp3" id="1_v8kp6"]
+[ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_5pdr4"]
+[ext_resource type="PackedScene" uid="uid://dagkqf86urcx5" path="res://weapons/knife/knife_view.tscn" id="3_l4wg4"]
+
+[resource]
+script = ExtResource("2_5pdr4")
+display_name = "Knife"
+viewmodel = ExtResource("3_l4wg4")
+kind = 1
+damage = 20
+swing_time = 0.25
+melee_style = 1
+fire_sound = ExtResource("1_v8kp6")
+cost = 400
+pedestal_scale = 0.8
+pedestal_height = 0.2
+metadata/_custom_type_script = "uid://yhsqcd421qy0"

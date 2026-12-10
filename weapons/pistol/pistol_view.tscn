@@ -3,7 +3,7 @@
 [ext_resource type="ArrayMesh" uid="uid://4xp3skmvum43" path="res://assets/meshes/Sketchfab_Scene_MSR_Grey_0.res" id="1_f5wln"]
 
 [node name="PistolMesh" type="MeshInstance3D" unique_id=1897763549]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.04602012, -0.15097713, 0)
 mesh = ExtResource("1_f5wln")
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=224789622]

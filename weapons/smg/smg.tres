@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dcrvb6asr2nar"]
+
+[ext_resource type="AudioStream" uid="uid://byfrujcexuxjq" path="res://assets/audio/single-pistol-gunshot.mp3" id="1_rap7n"]
+[ext_resource type="AudioStream" uid="uid://dg6widn5qfdbd" path="res://assets/audio/pistol_reload.mp3" id="2_1l33o"]
+[ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="3_4r6eq"]
+[ext_resource type="PackedScene" uid="uid://c2xib2e2ufy7f" path="res://weapons/smg/smg_view.tscn" id="4_81dic"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tsb7k"]
+random_pitch = 1.0656005
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_rap7n")
+
+[resource]
+script = ExtResource("3_4r6eq")
+display_name = "Smg"
+viewmodel = ExtResource("4_81dic")
+magazine_size = 25
+max_reserve = 100
+fire_rate = 12.0
+automatic = true
+damage = 8
+fire_sound = SubResource("AudioStreamRandomizer_tsb7k")
+reload_sound = ExtResource("2_1l33o")
+volume_db = -4.0
+cost = 900
+refill_cost = 450
+pedestal_scale = 0.9
+metadata/_custom_type_script = "uid://yhsqcd421qy0"

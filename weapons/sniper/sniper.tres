@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ddovdyt66t8g2"]
+
+[ext_resource type="AudioStream" uid="uid://byfrujcexuxjq" path="res://assets/audio/single-pistol-gunshot.mp3" id="1_3yta7"]
+[ext_resource type="AudioStream" uid="uid://dg6widn5qfdbd" path="res://assets/audio/pistol_reload.mp3" id="2_t0kbg"]
+[ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="3_773es"]
+[ext_resource type="PackedScene" uid="uid://7cn7cus57bvs" path="res://weapons/sniper/sniper_view.tscn" id="4_rg1vy"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tsb7k"]
+random_pitch = 1.0656005
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("1_3yta7")
+
+[resource]
+script = ExtResource("3_773es")
+display_name = "Sniper"
+viewmodel = ExtResource("4_rg1vy")
+two_handed = true
+magazine_size = 5
+max_reserve = 25
+fire_rate = 1.0
+damage = 60
+pierce = 2
+fire_sound = SubResource("AudioStreamRandomizer_tsb7k")
+reload_sound = ExtResource("2_t0kbg")
+cost = 1500
+refill_cost = 850
+pedestal_scale = 0.8
+pedestal_height = 0.02
+metadata/_custom_type_script = "uid://yhsqcd421qy0"

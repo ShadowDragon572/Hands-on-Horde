@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ec6fltl6amla"]
+
+[ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/axe_swing.mp3" id="1_voh54"]
+[ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_bph71"]
+[ext_resource type="PackedScene" uid="uid://baklo7ooqb05d" path="res://weapons/spear/spear_view.tscn" id="3_icyn1"]
+
+[resource]
+script = ExtResource("2_bph71")
+display_name = "Spear"
+viewmodel = ExtResource("3_icyn1")
+kind = 1
+damage = 25
+melee_range = 4.5
+swing_time = 0.5
+melee_style = 1
+fire_sound = ExtResource("1_voh54")
+cost = 900
+pedestal_scale = 0.8
+pedestal_height = 0.2
+metadata/_custom_type_script = "uid://yhsqcd421qy0"

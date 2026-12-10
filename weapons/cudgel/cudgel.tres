@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://i38efesw35ba"]
+
+[ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/axe_swing.mp3" id="1_6expk"]
+[ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_soxcf"]
+[ext_resource type="PackedScene" uid="uid://c8utu4m2fxs41" path="res://weapons/cudgel/cudgel_view.tscn" id="3_kg16l"]
+
+[resource]
+script = ExtResource("2_soxcf")
+display_name = "Cudgel"
+viewmodel = ExtResource("3_kg16l")
+kind = 1
+damage = 45
+melee_range = 3.0
+melee_radius = 1.0
+swing_time = 0.7
+fire_sound = ExtResource("1_6expk")
+cost = 1100
+pedestal_scale = 1.0
+pedestal_height = 0.2
+metadata/_custom_type_script = "uid://yhsqcd421qy0"
