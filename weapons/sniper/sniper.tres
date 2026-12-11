@@ -23,6 +23,7 @@ damage = 60
 pierce = 2
 fire_sound = SubResource("AudioStreamRandomizer_tsb7k")
 reload_sound = ExtResource("2_t0kbg")
+volume_db = -18.0
 cost = 1500
 refill_cost = 850
 pedestal_scale = 0.8

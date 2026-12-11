@@ -6,7 +6,7 @@ class_name WeaponData
 extends Resource
 
 enum Kind { GUN, MELEE }
-enum MeleeStyle { SWING, JAB }
+enum MeleeStyle { SWING, JAB, SLAM }
 
 @export var display_name : String = "Weapon"
 @export var icon : Texture2D
@@ -52,6 +52,12 @@ enum MeleeStyle { SWING, JAB }
 ## Seconds for the hand to return to rest.
 @export var recoil_recover_time : float = 0.12
 
+@export_group("Impact")
+## Camera shake when this weapon hits something (0 = none, 0.5 = explosion).
+@export_range(0.0, 1.0, 0.01) var hit_shake : float = 0.15
+## Seconds the game freezes on a hit. Keep it tiny.
+@export_range(0.0, 0.2, 0.01, "suffix:s") var hit_stop : float = 0.05
+
 @export_group("Reload Animation")
 ## How far the hand drops, in meters.
 @export var reload_dip : float = 0.3
@@ -61,8 +67,11 @@ enum MeleeStyle { SWING, JAB }
 @export_group("Audio")
 @export var fire_sound : AudioStream
 @export var reload_sound : AudioStream
-## Makes this weapon's sounds louder or quieter. +6 dB is about twice as loud.
-@export_range(-24.0, 24.0, 0.5, "suffix:dB") var volume_db : float = 0.0
+@export var hit_sound : AudioStream
+## Makes this weapon's fire sounds louder or quieter. +6 dB is about twice as loud.
+@export_range(-24.0, 24.0, 0.5, "suffix:dB") var fire_volume_db : float = 0.0
+## Makes this weapon's hit sounds louder or quieter. +6 dB is about twice as loud.
+@export_range(-24.0, 24.0, 0.5, "suffix:dB") var hit_volume_db : float = 0.0
 
 @export_group("Shop")
 @export var cost : int

@@ -4582,6 +4582,7 @@ size = Vector3(11.026239, 28.31952, 0.99438477)
 material = SubResource("StandardMaterial3D_xn734")
 
 [node name="Node3D" type="Node3D" parent="NavigationRegion3D" unique_id=1303432371]
+visible = false
 
 [node name="Label3D" type="Label3D" parent="NavigationRegion3D/Node3D" unique_id=94694592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.706272, 27.76403, -20.753748)
@@ -4720,7 +4721,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.85065, 10.771249, -84.251
 weapon = ExtResource("43_lacsb")
 
 [node name="WeaponBuy4" parent="NavigationRegion3D/WeaponBuys" unique_id=1380788704 instance=ExtResource("40_2kr1m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.00976, 1.5914915, -3.0765915)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.896935, 1.5914915, -65.870605)
 weapon = ExtResource("44_ax0od")
 
 [node name="WeaponBuy5" parent="NavigationRegion3D/WeaponBuys" unique_id=1724627333 instance=ExtResource("40_2kr1m")]

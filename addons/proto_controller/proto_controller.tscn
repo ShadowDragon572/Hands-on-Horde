@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://us70p5km5brg" path="res://scripts/camera_shake.gd" id="4_ue3g7"]
 [ext_resource type="Script" uid="uid://bgslkivcg87ld" path="res://scripts/loadout.gd" id="5_1tksx"]
 [ext_resource type="Resource" uid="uid://dii3j05aunsf8" path="res://weapons/fists/fist.tres" id="6_1tksx"]
-[ext_resource type="Resource" uid="uid://ddovdyt66t8g2" path="res://weapons/sniper/sniper.tres" id="6_ths8c"]
+[ext_resource type="Resource" uid="uid://c723b6h7vqxwf" path="res://weapons/knife/knife.tres" id="6_ths8c"]
 [ext_resource type="AudioStream" uid="uid://b51feee50wq2e" path="res://assets/audio/Hit1.mp3" id="10_q1ipm"]
 [ext_resource type="AudioStream" uid="uid://bj2sd1gyt8q73" path="res://assets/audio/Hit2.mp3" id="11_ue3g7"]
 
@@ -37,7 +37,7 @@ stream_1/stream = ExtResource("11_ue3g7")
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=515350423 groups=["player"]]
 script = ExtResource("1_ucva2")
-souls = 10000
+souls = 0
 pickup_sound = ExtResource("2_ue3g7")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1620022647]
@@ -72,21 +72,25 @@ collision_mask = 3
 
 [node name="HandLeft" type="Node3D" parent="Head/Camera3D/ViewModel" unique_id=1662396805]
 unique_name_in_owner = true
-transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -0.397, -0.504, -0.938)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.397, -0.504, -0.938)
 script = ExtResource("3_h60nn")
 side = 0
 
-[node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=582954753]
+[node name="Pivot" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=1709886057]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -0.08801255, 0.0008409023, 0.34365183)
 
-[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=2119018798]
-transform = Transform3D(1, 1.489429e-09, 1.131334e-08, 1.489429e-09, 0.9659258, -0.25881904, -1.131334e-08, 0.25881904, 0.9659258, 0, 0.17500001, 0.046985954)
+[node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=582954753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.340972, -0.08897275)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/ArmModel" unique_id=1944824182]
+[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=2119018798]
+transform = Transform3D(1, 1.48943e-09, 1.1313339e-08, 1.4894289e-09, 0.96592575, -0.25881904, -1.131334e-08, 0.25881904, 0.96592575, 0, -0.165972, -0.041986793)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot/ArmModel" unique_id=1944824182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05811155, 0)
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_5ro2l")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/ArmModel" unique_id=123677123]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot/ArmModel" unique_id=123677123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17853957, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_5ro2l")
@@ -99,22 +103,28 @@ max_polyphony = 4
 volume_db = -4.0
 max_polyphony = 4
 
+[node name="ImpactSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=42194355]
+
 [node name="HandRight" type="Node3D" parent="Head/Camera3D/ViewModel" unique_id=365886893]
 unique_name_in_owner = true
-transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.397, -0.504, -0.938)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.397, -0.504, -0.938)
 script = ExtResource("3_h60nn")
 
-[node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight" unique_id=1609705678]
+[node name="Pivot" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight" unique_id=265907189]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.088, 0.001, 0.344)
 
-[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight" unique_id=1364607890]
-transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, 0.17500001, -0.04981914)
+[node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=1609705678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34100002, 0.08899999)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/ArmModel" unique_id=1091867091]
+[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=1364607890]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, -0.16600001, 0.039180845)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot/ArmModel" unique_id=1091867091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05811155, 0)
 cast_shadow = 0
 mesh = SubResource("CapsuleMesh_5ro2l")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/ArmModel" unique_id=28336808]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot/ArmModel" unique_id=28336808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17853957, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_5ro2l")
@@ -126,6 +136,8 @@ max_polyphony = 4
 [node name="ReloadSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=1874110588]
 volume_db = -4.0
 max_polyphony = 4
+
+[node name="ImpactSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=524256268]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Head/Camera3D" unique_id=1097538120]
 light_energy = 1.5

@@ -319,7 +319,7 @@ func fire_hitscan(weapon: WeaponData, muzzle_position: Vector3) -> void:
 ## straight out to melee_range, melee_radius wide.
 ## (It used to be a single ball at the far end of the reach, which left a dead zone
 ## up close: with a 4 m axe, anything nearer than about 2.5 m couldn't be hit.)
-func melee_hit(weapon: WeaponData) -> void:
+func melee_hit(weapon: WeaponData) -> int:
 	var shape := CapsuleShape3D.new()
 	shape.radius = weapon.melee_radius
 	# A capsule's height is end to end, round caps included, so this reaches exactly
@@ -347,7 +347,8 @@ func melee_hit(weapon: WeaponData) -> void:
 		target.take_damage(weapon.damage + damage)
 		enemy_hit.emit()
 		_spawn_impact(target.global_position + Vector3.UP, -forward, ENEMY_SPARK_COLOR)
-
+	
+	return already_hit.size()
 
 func _fire_hitscan(shot_damage: int, shot_pierce: int) -> Vector3:
 	var space := get_world_3d().direct_space_state

@@ -4,21 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://rd0x2frwurqv" path="res://assets/meshes/melee_weapons/axe_axe_DefaultMaterial_Metallic-axe_DefaultMaterial_Roughness.png" id="2_dvaq5"]
 [ext_resource type="Texture2D" uid="uid://b17bd1vj2ojs3" path="res://assets/meshes/melee_weapons/axe_axe_DefaultMaterial_Normal.png" id="3_cfsfs"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i63x6"]
-render_priority = 1
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.972549, 0.972549, 0.972549, 1)
-grow = true
-grow_amount = 0.005
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
-metadata/_stencil_owned = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kmttq"]
 resource_name = "Axe"
-next_pass = SubResource("StandardMaterial3D_i63x6")
 cull_mode = 2
 albedo_texture = ExtResource("1_neip3")
 metallic = 1.0
@@ -29,10 +16,6 @@ roughness_texture_channel = 1
 normal_enabled = true
 normal_texture = ExtResource("3_cfsfs")
 texture_filter = 2
-stencil_mode = 1
-stencil_flags = 2
-stencil_color = Color(0.972549, 0.972549, 0.972549, 1)
-stencil_outline_thickness = 0.005
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_k2dr7"]
@@ -50,7 +33,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_euwx0"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_neip3"]
 resource_name = "axe_Cylinder_002"
 _surfaces = [{
 "aabb": AABB(-0.13458753, 0.0064490736, -0.019396788, 0.29306197, 0.5590321, 0.039538845),
@@ -69,6 +52,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_k2dr7")
 
-[node name="Axe" type="MeshInstance3D" unique_id=1360446692]
-transform = Transform3D(3.2139392, -3.8302212, 5.8033913e-07, -3.8302212, -3.2139392, -6.129422e-07, 8.4257573e-07, -5.0573732e-08, -4.9999995, 0.59306335, 0.44803184, 0)
-mesh = SubResource("ArrayMesh_euwx0")
+[node name="AxeView" type="Node3D" unique_id=688073591]
+
+[node name="Axe" type="MeshInstance3D" parent="." unique_id=12353258]
+transform = Transform3D(0.8550499, -2.3492317, 2.114929e-07, -2.3492317, -0.8550499, -3.3522213e-07, 3.8734058e-07, -8.408564e-08, -2.5000002, 0.26210058, 0.062050804, 0)
+mesh = SubResource("ArrayMesh_neip3")

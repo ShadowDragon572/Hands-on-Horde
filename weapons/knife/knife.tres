@@ -1,8 +1,20 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c723b6h7vqxwf"]
 
-[ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/axe_swing.mp3" id="1_v8kp6"]
+[ext_resource type="AudioStream" uid="uid://brbo7sjupv741" path="res://assets/audio/weapons/knife/knife_whoosh.mp3" id="1_l4wg4"]
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_5pdr4"]
+[ext_resource type="AudioStream" uid="uid://dd2tfjdtkv8wv" path="res://assets/audio/weapons/knife/knife_stab.ogg" id="2_j82i2"]
 [ext_resource type="PackedScene" uid="uid://dagkqf86urcx5" path="res://weapons/knife/knife_view.tscn" id="3_l4wg4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j82i2"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("1_l4wg4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xtb7k"]
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("2_j82i2")
 
 [resource]
 script = ExtResource("2_5pdr4")
@@ -12,7 +24,10 @@ kind = 1
 damage = 20
 swing_time = 0.25
 melee_style = 1
-fire_sound = ExtResource("1_v8kp6")
+hit_shake = 0.08
+hit_stop = 0.08
+fire_sound = SubResource("AudioStreamRandomizer_j82i2")
+hit_sound = SubResource("AudioStreamRandomizer_xtb7k")
 cost = 400
 pedestal_scale = 0.8
 pedestal_height = 0.2

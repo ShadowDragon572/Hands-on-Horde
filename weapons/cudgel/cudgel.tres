@@ -1,8 +1,25 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://i38efesw35ba"]
 
-[ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/axe_swing.mp3" id="1_6expk"]
+[ext_resource type="AudioStream" uid="uid://xnwh47wahwns" path="res://assets/audio/weapons/cudgel/cudgel_swing.mp3" id="1_t2sxh"]
+[ext_resource type="AudioStream" uid="uid://cmis4l0un1ldj" path="res://assets/audio/weapons/cudgel/cudgel_hit-01.ogg" id="2_nlndk"]
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_soxcf"]
+[ext_resource type="AudioStream" uid="uid://74oua4v3gqh1" path="res://assets/audio/weapons/cudgel/cudgel_hit-02.ogg" id="3_2picr"]
 [ext_resource type="PackedScene" uid="uid://c8utu4m2fxs41" path="res://weapons/cudgel/cudgel_view.tscn" id="3_kg16l"]
+[ext_resource type="AudioStream" uid="uid://d34pftrijecto" path="res://assets/audio/weapons/cudgel/cudgel_hit-03.ogg" id="4_ilnae"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ggri2"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("1_t2sxh")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3toci"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("2_nlndk")
+stream_1/stream = ExtResource("3_2picr")
+stream_2/stream = ExtResource("4_ilnae")
 
 [resource]
 script = ExtResource("2_soxcf")
@@ -13,7 +30,11 @@ damage = 45
 melee_range = 3.0
 melee_radius = 1.0
 swing_time = 0.7
-fire_sound = ExtResource("1_6expk")
+melee_style = 2
+hit_shake = 0.3
+hit_stop = 0.12
+fire_sound = SubResource("AudioStreamRandomizer_ggri2")
+hit_sound = SubResource("AudioStreamRandomizer_3toci")
 cost = 1100
 pedestal_scale = 1.0
 pedestal_height = 0.2

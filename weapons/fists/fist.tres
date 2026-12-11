@@ -1,17 +1,24 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dii3j05aunsf8"]
 
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="1_kjdhr"]
-[ext_resource type="AudioStream" uid="uid://uyxh5u4emirm" path="res://assets/audio/punch/Fight, Impact, Punch, Body SND14128.ogg" id="1_tsrsx"]
-[ext_resource type="AudioStream" uid="uid://bygghh72re0fh" path="res://assets/audio/punch/Fight, Impact, Punch, Body SND14128 1.ogg" id="2_skltp"]
-[ext_resource type="AudioStream" uid="uid://dauy23pm0aboi" path="res://assets/audio/punch/Fight, Impact, Punch, Body SND14128 2.ogg" id="3_xlxki"]
+[ext_resource type="AudioStream" uid="uid://cdx6ay7glj714" path="res://assets/audio/weapons/fists/fist_whoosh.mp3" id="1_skltp"]
+[ext_resource type="AudioStream" uid="uid://uyxh5u4emirm" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128.ogg" id="1_tsrsx"]
+[ext_resource type="AudioStream" uid="uid://dauy23pm0aboi" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128 2.ogg" id="2_skltp"]
+[ext_resource type="AudioStream" uid="uid://bygghh72re0fh" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128 1.ogg" id="3_xlxki"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l4wg4"]
+random_pitch = 1.0717734
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("1_skltp")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_00nrq"]
 random_pitch = 1.0656005
 random_volume_offset_db = 1.0
 streams_count = 3
 stream_0/stream = ExtResource("1_tsrsx")
-stream_1/stream = ExtResource("3_xlxki")
-stream_2/stream = ExtResource("2_skltp")
+stream_1/stream = ExtResource("2_skltp")
+stream_2/stream = ExtResource("3_xlxki")
 
 [resource]
 script = ExtResource("1_kjdhr")
@@ -21,6 +28,10 @@ damage = 10
 melee_radius = 0.6
 swing_time = 0.3
 melee_style = 1
-fire_sound = SubResource("AudioStreamRandomizer_00nrq")
-volume_db = 3.0
+hit_shake = 0.08
+hit_stop = 0.08
+fire_sound = SubResource("AudioStreamRandomizer_l4wg4")
+hit_sound = SubResource("AudioStreamRandomizer_00nrq")
+fire_volume_db = -3.0
+hit_volume_db = 1.0
 metadata/_custom_type_script = "uid://yhsqcd421qy0"

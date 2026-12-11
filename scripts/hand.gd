@@ -24,6 +24,11 @@ enum Slot { LEFT, RIGHT }
 @export var anim_reload : StringName = &"reload"
 @export var anim_swing : StringName = &"swing"
 
+## Seconds without swinging before the combo starts over with a forehand.
+@export var combo_reset_time : float = 0.7
+var _last_swing_ms : int = 0
+
+
 var player # The player script. Set by the player in _ready().
 var weapon : WeaponData
 var is_reloading : bool = false
@@ -38,10 +43,13 @@ var _rest_position : Vector3
 var _rest_rotation : Vector3
 var _rest_scale : Vector3   # Holding a scaled weapon's LeftGrip copies its scale, so we reset this too.
 var _supporting : Hand      # The hand whose two-handed weapon we're helping hold.
+var _backhand : bool = false # Remembers which way the last swing went
 
-@onready var weapon_socket : Node3D = $WeaponSocket
+@onready var pivot: Node3D = $Pivot
+@onready var weapon_socket: Node3D = $Pivot/WeaponSocket
 @onready var fire_sound : AudioStreamPlayer = $FireSound
 @onready var reload_sound : AudioStreamPlayer = $ReloadSound
+@onready var impact_sound: AudioStreamPlayer = $ImpactSound
 
 
 func _ready() -> void:
@@ -58,7 +66,7 @@ func _process(delta: float) -> void:
 	if _supporting:
 		var grip := _supporting.get_grip()
 		if grip:
-			global_transform = grip.global_transform.orthonormalized()
+			global_transform = grip.global_transform.orthonormalized() * pivot.transform.inverse()
 			scale = _rest_scale
 
 
@@ -80,7 +88,8 @@ func equip(new_weapon: WeaponData) -> void:
 	visible = weapon != null
 	position = _rest_position
 	rotation = _rest_rotation
-
+	_backhand = false
+	
 	if weapon:
 		if weapon.viewmodel:
 			_view = weapon.viewmodel.instantiate()
@@ -89,8 +98,10 @@ func equip(new_weapon: WeaponData) -> void:
 			_muzzle_flash = _view.get_node_or_null("Muzzle/MuzzleFlash")
 		# Always overwrite, so a weapon with no sound doesn't keep the last weapon's.
 		fire_sound.stream = weapon.fire_sound
+		fire_sound.volume_db = weapon.fire_volume_db
 		reload_sound.stream = weapon.reload_sound
-		fire_sound.volume_db = weapon.volume_db
+		impact_sound.stream = weapon.hit_sound
+		impact_sound.volume_db = weapon.hit_volume_db
 		if weapon.kind == WeaponData.Kind.GUN:
 			if weapon.reserve_ammo < 0:
 				weapon.reserve_ammo = weapon.max_reserve
@@ -162,19 +173,35 @@ func try_fire(just_pressed: bool) -> void:
 func _swing() -> void:
 	_cooldown = weapon.swing_time
 	
-	match weapon.melee_style:
+	var hit_at : float
+	match weapon.melee_style: # Plays corresponding animation, returns when a hit should register
 		WeaponData.MeleeStyle.JAB:
-			_play_jab()
+			hit_at = _play_jab()
+		WeaponData.MeleeStyle.SLAM:
+			hit_at = _play_slam()
 		_:
-			_play_swing()
-	
+			hit_at = _play_swing()
+		
 	fire_sound.play() # A melee weapon's fire_sound is its swing sound.
+	
 	var token := _reload_token
 	# The hit lands partway through the swing, not the moment you click.
-	await get_tree().create_timer(weapon.swing_time * 0.4, false).timeout
+	await get_tree().create_timer(weapon.swing_time * hit_at, false).timeout
 	if token == _reload_token: # Still holding the same weapon?
-		player.melee_hit(weapon)
+		var hits : int = player.melee_hit(weapon)
+		if hits > 0: # Play the weapon's hit sound when at least 1 enemy is hit
+			impact_sound.play()
+			get_tree().call_group("camera_shake", "add_trauma", weapon.hit_shake)
+			_hit_stop(weapon.hit_stop)
 
+func _hit_stop(duration: float) -> void:
+	if duration <= 0.0 or _tween == null:
+		return
+	_tween.pause()
+	_cooldown += duration  # so the freeze doesn't eat into the recovery
+	await get_tree().create_timer(duration, false).timeout
+	if _tween and _tween.is_valid():  # a weapon swap may have killed it meanwhile
+		_tween.play()
 
 func _flash_muzzle() -> void:
 	if _muzzle_flash == null:
@@ -280,44 +307,104 @@ func _play_reload(time: float) -> void:
 	_play_clip(anim_reload)
 
 
-func _play_swing() -> void:
+func _play_swing() -> float:
 	if _tween:
 		_tween.kill()
 
-	# Swing across the body: the right hand swings to the left, the left hand to the right.
-	var across := 1.0 if side == Slot.RIGHT else -1.0
-	var wind_up_rot := _rest_rotation + Vector3(deg_to_rad(35.0), deg_to_rad(-30.0 * across), 0.0)
-	var slash_rot := _rest_rotation + Vector3(deg_to_rad(-40.0), deg_to_rad(50.0 * across), 0.0)
-	var slash_pos := _rest_position + Vector3(-0.25 * across, -0.1, -0.15)
+	var s := 1.0 if side == Slot.RIGHT else -1.0   # true mirror: left vs right hand
+	
+	if Time.get_ticks_msec() - _last_swing_ms > combo_reset_time * 1000.0:
+		_backhand = false
+	
+	var wind_pos : Vector3
+	var wind_rot : Vector3
+	var slash_pos : Vector3
+	var slash_rot : Vector3
+
+	if _backhand:
+		wind_pos  = Vector3(-0.4 * s, 0.05, 0.0)
+		wind_rot  = Vector3(34.0, 7.0 * s, 47.0 * s) * PI / 180
+		slash_pos = Vector3(0.2 * s, -0.1, -0.15)
+		slash_rot = Vector3(12.0, -117.0 * s, 60.0 * s) * PI / 180
+	else:
+		wind_pos  = Vector3(0.1 * s, 0.1, 0.05)
+		wind_rot  = Vector3(46.0, 1 * s, -30.0 * s) * PI / 180
+		slash_pos = Vector3(-0.25 * s, -0.1, -0.15)
+		slash_rot = Vector3(-9, 70.0 * s, -45 * s)  * PI / 180
+	
+	# Timing
 	var t := weapon.swing_time
+	var wind := 0.3
+	var slash := 0.2
+	var recover := 1.0 - wind - slash    # whatever is left, so the total is always 1.0
 
 	_tween = create_tween()
-	_step(_rest_position + Vector3(0.05 * across, 0.08, 0.05), wind_up_rot,
-		t * 0.3, Tween.TRANS_QUAD, Tween.EASE_OUT)
-	_step(slash_pos, slash_rot, t * 0.2, Tween.TRANS_EXPO, Tween.EASE_IN)
-	_step(_rest_position, _rest_rotation, t * 0.5, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+	
+	_step(_rest_position + wind_pos, wind_rot,
+		t * wind, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	_step(_rest_position + slash_pos, slash_rot, 
+		t * slash, Tween.TRANS_EXPO, Tween.EASE_IN)
+	_step(_rest_position, _rest_rotation, t * recover, Tween.TRANS_CUBIC, Tween.EASE_OUT)
 	_play_clip(anim_swing)
+	
+	_backhand = not _backhand # Flips the backhand combo
+	_last_swing_ms = Time.get_ticks_msec()
+	
+	return wind + slash # the hit lands the moment the slash step ends
 
-func _play_jab() -> void:
+func _play_jab() -> float:
 	if _tween:
 		_tween.kill()
 
+	# Timing
 	var t := weapon.swing_time
+	var wind := 0.3
+	var strike := 0.2
+	var recover := 1.0 - wind - strike    # whatever is left, so the total is always 1.0
+	
 	_tween = create_tween()
 
 	# 1. Pull back: a little toward you (+Z) and down (-Y), gently.
 	_step(_rest_position + Vector3(0.0, -0.03, 0.08), _rest_rotation,
-		t * 0.3, Tween.TRANS_QUAD, Tween.EASE_OUT)
+		t * wind, Tween.TRANS_QUAD, Tween.EASE_OUT)
 
 	# 2. Punch: far forward (-Z), fast, snapping at the end.
 	_step(_rest_position + Vector3(0.0, 0.0, -0.35), _rest_rotation,
-		t * 0.2, Tween.TRANS_EXPO, Tween.EASE_IN)
+		t * strike, Tween.TRANS_EXPO, Tween.EASE_IN)
 
 	# 3. Return to rest, slowing down as it arrives.
 	_step(_rest_position, _rest_rotation,
-		t * 0.5, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		t * recover, Tween.TRANS_CUBIC, Tween.EASE_OUT)
 
 	_play_clip(anim_swing)
+	
+	return wind + strike # the hit lands the moment the jab strike step ends
+
+func _play_slam() -> float:
+	if _tween:
+		_tween.kill()
+	
+	# Timing
+	var t := weapon.swing_time
+	var wind := 0.35
+	var hold := 0.10
+	var strike := 0.12
+	var recover := 1.0 - wind - hold - strike   # whatever is left, so the total is always 1.0
+	
+	_tween = create_tween()
+	
+	var across := 1.0 if side == Slot.RIGHT else -1.0
+	var raised_pos := _rest_position + Vector3(0.05 * across, 0.15, 0.15)
+	var raised_rot := _rest_rotation + Vector3(deg_to_rad(45.0), 0.0, 0.0)
+
+	_step(raised_pos, raised_rot, t * wind, Tween.TRANS_QUAD, Tween.EASE_OUT)  # wind up
+	_step(raised_pos, raised_rot, t * hold, Tween.TRANS_LINEAR, Tween.EASE_IN) # hold
+	_step(_rest_position + Vector3(-0.15 * across, -0.35, -0.3),
+		_rest_rotation + Vector3(deg_to_rad(-100.0), 0.0, 0.0),
+		t * strike, Tween.TRANS_EXPO, Tween.EASE_IN)                             # slam
+	_step(_rest_position, _rest_rotation, t * recover, Tween.TRANS_BACK, Tween.EASE_OUT) # recover
+	
+	return wind + hold + strike   # the hit lands the moment the slam step ends
 
 func _step(pos: Vector3, rot: Vector3, time: float,
 		trans: Tween.TransitionType, ease_type: Tween.EaseType) -> void:

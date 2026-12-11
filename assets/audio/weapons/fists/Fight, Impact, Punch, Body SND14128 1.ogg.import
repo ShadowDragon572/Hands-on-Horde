@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bygghh72re0fh"
+path="res://.godot/imported/Fight, Impact, Punch, Body SND14128 1.ogg-cbd4ee16110b552df11ecf886c660079.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128 1.ogg"
+dest_files=["res://.godot/imported/Fight, Impact, Punch, Body SND14128 1.ogg-cbd4ee16110b552df11ecf886c660079.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
