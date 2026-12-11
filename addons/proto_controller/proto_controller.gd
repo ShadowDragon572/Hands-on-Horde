@@ -109,7 +109,9 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 @export_group("Health")
 @export var max_health : int = 100
 ## Seconds after a hit during which you can't be hit again.
-@export var invulnerable_time : float = 0.3
+@export var invulnerable_time : float = 0.6
+@export var health_regen_delay : float = 4.0
+@export var health_regen_per_second : float = 20.0
 
 @export_group("Stamina")
 ## Full stamina. Only sprinting uses it.
@@ -151,6 +153,8 @@ var standing_head_y : float = 0.0
 var health : int = 0
 var is_dead : bool = false
 var last_hit_time : float = -100.0
+var _health_regen_wait : float = 0.0 # When hit, starts the countdown. Regen starts at 0.
+var _regen_progress : float = 0.0   # up with your other vars
 
 var stamina : float = 0.0
 var is_exhausted : bool = false
@@ -223,7 +227,8 @@ func _physics_process(delta: float) -> void:
 	if can_freefly and freeflying:
 		_process_freefly(delta)
 		return
-
+		
+	_update_health_regen(delta)
 	_update_crouch(delta)
 	_apply_jump()
 	_apply_movement(delta)
@@ -404,13 +409,15 @@ func take_damage(amount: int = 1) -> void:
 	if is_dead:
 		return
 	
-	hit_sound.play()
-	
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - last_hit_time < invulnerable_time:
 		return
 	last_hit_time = now
-
+	_regen_progress = 0.0
+	_health_regen_wait = health_regen_delay
+	
+	hit_sound.play()
+	
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 
@@ -431,6 +438,19 @@ func _die() -> void:
 	release_mouse()
 	died.emit()
 
+func _update_health_regen(delta : float) -> void:
+	if health == max_health or is_dead: return
+	
+	_health_regen_wait -= delta
+	
+	if _health_regen_wait <= 0:
+		_regen_progress += health_regen_per_second * delta
+		var whole := int(_regen_progress)   # e.g. 1 once it builds up
+		if whole > 0:
+			_regen_progress -= whole        # keep the leftover fraction
+			heal(whole)
+		
+	
 # Progression
 
 func choose_upgrade(index: int) -> void:

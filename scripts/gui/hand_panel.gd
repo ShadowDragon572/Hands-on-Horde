@@ -27,7 +27,7 @@ func _ready() -> void:
 		for label in [name_label, ammo_label, keys_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		icon.get_parent().move_child(icon, -1)
-
+		icon.flip_h = true
 
 func bind(hand: Hand, loadout: Loadout) -> void:
 	hand.weapon_changed.connect(_on_weapon_changed)

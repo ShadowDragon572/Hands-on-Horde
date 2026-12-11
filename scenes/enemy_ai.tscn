@@ -49,10 +49,7 @@ material = SubResource("StandardMaterial3D_bq26l")
 [node name="EnemyAI" type="CharacterBody3D" unique_id=124476408]
 slide_on_ceiling = false
 script = ExtResource("1_wq6tc")
-max_health = 30
-recover_time = 1.0
 footstep_sound = SubResource("AudioStreamRandomizer_ajfuj")
-speed = 4.0
 shortcut_ratio = 1.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2062021234]

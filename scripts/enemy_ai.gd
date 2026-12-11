@@ -10,7 +10,7 @@ const SOUL_ORB = preload("uid://dh06jaqtgwm13")
 enum State { CHASE, WINDUP, LUNGE, RECOVER }
  
 @export_group("Health")
-@export var max_health : int = 3
+@export var max_health : int = 30
  
 @export_group("Rewards")
 @export var soul_value : int = 100
@@ -31,8 +31,10 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 @export var lunge_speed : float = 14.0
 ## How long the lunge lasts. Distance covered is about lunge_speed * lunge_time.
 @export var lunge_time : float = 0.25
+## Seconds before the lunge when the enemy stops tracking you.
+@export var aim_lock_time : float = 0.2
 ## Pause after a lunge. This is the player's window to hit back.
-@export var recover_time : float = 0.6
+@export var recover_time : float = 1
  
 @export_group("Windup Tell")
 ## How far the body tilts back during the windup, in degrees.
@@ -61,7 +63,7 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 @export_range(0.0, 0.5) var pitch_variation : float = 0.08
  
 @export_group("Movement")
-@export var speed : float = 6.0
+@export var speed : float = 4.0
 ## How quickly we reach full speed on the ground (m/s gained per second).
 @export var ground_acceleration : float = 40.0
 ## How quickly we stop on the ground.
@@ -115,7 +117,7 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 ## (like on top of a barrel), so getting unstuck moves us back down instead of hopping.
 @export var off_navmesh_distance : float = 1.5
 
-var health : int = 3
+var health : int = 30
 var is_dead : bool = false
 var fall_time : float = 0.0
 var jump_timer : float = 0.0
@@ -129,7 +131,7 @@ var stuck_anchor : Vector3
 var state : State = State.CHASE
 ## Counts down the time left in the current state (windup, lunge, recover).
 var state_timer : float = 0.0
-## Locked in when the lunge starts, so the player can sidestep it.
+## Follows the player during the windup, then freezes aim_lock_time before the lunge so the player can sidestep it.
 var lunge_dir : Vector3 = Vector3.ZERO
 ## Only one hit per lunge.
 var has_hit : bool = false
@@ -251,25 +253,27 @@ func _can_start_windup() -> bool:
 func _start_windup() -> void:
 	state = State.WINDUP
 	state_timer = windup_time
+	lunge_dir = _flat_direction_to(target.global_position)
 	_play_windup_tell()
  
  
 ## Returns the direction to move in during the windup. Standing still here, but the drone overrides it.
 func _update_windup(delta: float) -> Vector3:
 	# Keep turning toward the player so the lunge looks aimed.
-	_face(_flat_direction_to(target.global_position), delta)
+	# Stops tracking for the las aim_lock_time seconds
+	if state_timer > aim_lock_time:
+		lunge_dir = _flat_direction_to(target.global_position)
+		_face(lunge_dir, delta)
 	if state_timer <= 0.0:
 		_release_attack()
 	return Vector3.ZERO
  
  
-## Called when the windup ends. Other enemy types (like the drone) override this.
+## Called when the windup ends. Starts the lunge.
 func _release_attack() -> void:
 	state = State.LUNGE
 	state_timer = lunge_time
 	has_hit = false
-	# Lock the direction now. Once it's committed, the player can sidestep it.
-	lunge_dir = _flat_direction_to(target.global_position)
 	_tween_lean(-deg_to_rad(lean_angle) * 0.5, 0.08)  # Snap forward into the lunge.
 	_play_sound(lunge_sound)
  
