@@ -2,14 +2,16 @@
 
 [ext_resource type="ArrayMesh" uid="uid://dmorjwkqeiteh" path="res://assets/meshes/Sketchfab_Scene_MG1_Grey_0.res" id="1_1w1vi"]
 
-[node name="RifleMesh" type="MeshInstance3D" unique_id=1993784545]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+[node name="RifleView" type="Node3D" unique_id=2037292543]
+
+[node name="RifleMesh" type="MeshInstance3D" parent="." unique_id=1993784545]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.039521754, -0.16325584, 0)
 cast_shadow = 0
 mesh = ExtResource("1_1w1vi")
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=1383199889]
 unique_name_in_owner = true
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.3096318, -1.886, 0)
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.19433765, -1.1062559, 0)
 
 [node name="MuzzleFlash" type="OmniLight3D" parent="Muzzle" unique_id=989155941]
 unique_name_in_owner = true
@@ -18,4 +20,4 @@ light_energy = 0.0
 omni_range = 4.0
 
 [node name="LeftGrip" type="Marker3D" parent="." unique_id=2122546825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1327031, -0.8568969, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.026829794, -0.59170425, 0)

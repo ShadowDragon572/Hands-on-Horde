@@ -6,6 +6,11 @@ signal door_opened(door_id)
 var unlocked_areas: Array[StringName] = [&"spawn"]
 var unlocked_doors: Array[StringName] = []
 
+## Puts everything back to how a new run starts. Call it before starting a run.
+func reset() -> void:
+	unlocked_areas = [&"spawn"]
+	unlocked_doors = []
+
 func is_unlocked(area_id: StringName) -> bool:
 	return area_id in unlocked_areas # Returns true or false directly if area_id is in the array
 	

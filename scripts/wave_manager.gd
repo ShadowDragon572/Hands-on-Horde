@@ -203,16 +203,12 @@ func _get_spawn_position() -> Vector3:
 	var eye := player.global_position + Vector3(0, 1.5, 0)  # Player's eye height.
 	var hidden: Array[Marker3D] = []
 	var visible_far: Array[Marker3D] = []
-	var farthest: Marker3D = null  # Fallback when every point is too close.
  
 	# Skip points that are locked, recent, too close or too far, then sort by visibility.
 	for p in points:
 		var marker := p as SpawnPoint
 		if marker == null or not Areas.is_unlocked(marker.area_id): continue
-		if farthest == null or marker.global_position.distance_to(player.global_position) \
-				> farthest.global_position.distance_to(player.global_position):
-			farthest = marker
-		
+
 		# A path is never shorter than a straight line, so skip obvious far points before pathfinding.
 		if marker.global_position.distance_to(player.global_position) > max_spawn_distance: continue
 			
@@ -225,20 +221,19 @@ func _get_spawn_position() -> Vector3:
 			hidden.append(marker)
 		else:
 			visible_far.append(marker)
- 	
-	
-	if farthest == null:
-		push_error("WaveManager: no spawn points in unlocked areas")
-		return Vector3.INF
 	
 	# Use visible points only if no hidden ones exist.
 	var pool := hidden if not hidden.is_empty() else visible_far
 	if pool.is_empty():
-		# Every point is recent or too close. Use the farthest one rather than
-		# waiting, so the wave always finishes spawning.
+		# Nothing fits the normal rules. Use the farthest point that can still reach the player.
 		_recent_points.clear()
-		pool = [farthest]
- 
+		var fallback := _farthest_reachable(points)
+		if fallback == null:
+			push_error("WaveManager: no spawn point can reach the player")
+			return Vector3.INF
+		pool = [fallback]
+  
+	
 	var chosen: Marker3D = pool.pick_random()
  
 	# Remember only the last 3 picks.
@@ -250,6 +245,20 @@ func _get_spawn_position() -> Vector3:
 	var map := get_world_3d().navigation_map
 	return NavigationServer3D.map_get_closest_point(map, chosen.global_position)
  
+## The unlocked spawn point with the longest walk to the player that can still reach them.
+## Returns null if no point can reach the player.
+func _farthest_reachable(points: Array[Node]) -> SpawnPoint:
+	var best: SpawnPoint = null
+	var best_dist := -1.0
+	for p in points:
+		var marker := p as SpawnPoint
+		if marker == null or not Areas.is_unlocked(marker.area_id): continue
+		var dist := _path_length(marker.global_position, player.global_position)
+		if dist == INF: continue
+		if dist > best_dist:
+			best_dist = dist
+			best = marker
+	return best
  
 ## Returns true if a wall blocks the view between the two points.
 func _is_hidden_from_player(from: Vector3, to: Vector3) -> bool:
@@ -265,7 +274,9 @@ func _path_length(from: Vector3, to: Vector3) -> float:
 	var path := NavigationServer3D.map_get_path(map, from, to, true)
 	
 	if path.is_empty(): return INF
- 	
+ 	# If the path stops short of the target, Godot only got as close as it could.
+	if path[-1].distance_to(to) > 2.0: return INF
+	
 	var total := 0.0
 	for i in range(1, path.size()): # Start at one because otherwise index - 1 from 0 would loop back to the end
 		total += path[i - 1].distance_to(path[i])

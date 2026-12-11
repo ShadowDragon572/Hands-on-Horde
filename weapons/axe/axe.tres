@@ -25,5 +25,6 @@ fire_volume_db = -3.0
 hit_volume_db = -3.0
 cost = 700
 refill_cost = 300
-pedestal_height = 0.2
+pedestal_scale = 0.8
+pedestal_height = 0.1
 metadata/_custom_type_script = "uid://yhsqcd421qy0"

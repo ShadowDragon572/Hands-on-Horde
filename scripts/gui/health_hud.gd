@@ -51,7 +51,9 @@ var _player : Player
 func _ready() -> void:
 	game_over.hide()
 	damage_flash.color.a = 0.0
-	restart_button.pressed.connect(func(): get_tree().reload_current_scene())
+	restart_button.pressed.connect(func():
+		Areas.reset()
+		get_tree().reload_current_scene())
 	quit_button.pressed.connect(func(): get_tree().quit())
 
 	# Our own copy of the fill style, so recoloring it doesn't recolor every bar in the theme.
