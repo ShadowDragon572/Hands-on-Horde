@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://drhnimvi6kced"]
+
+[ext_resource type="Material" uid="uid://cu7liin4q1xp5" path="res://materials/MAT_Hand.tres" id="1_a87ik"]
+[ext_resource type="Material" uid="uid://f2qjqvb48b86" path="res://materials/MAT_Hand_2.tres" id="2_rstby"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rstby"]
+material = ExtResource("1_a87ik")
+size = Vector3(0.02538086, 0.07259765, 0.055664063)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wxg3f"]
+size = Vector3(0.07857422, 0.04076294, 0.09765625)
+
+[sub_resource type="BoxMesh" id="BoxMesh_77j1o"]
+size = Vector3(0.011943359, 0.07, 0.08886719)
+
+[sub_resource type="PrismMesh" id="PrismMesh_5ro2l"]
+material = ExtResource("2_rstby")
+size = Vector3(0.02, 0.01, 0.015)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5ro2l"]
+material = ExtResource("1_a87ik")
+radius = 0.01
+height = 0.07373047
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wmec7"]
+material = ExtResource("1_a87ik")
+radius = 0.01
+height = 0.030883789
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1hoc3"]
+material = ExtResource("1_a87ik")
+radius = 0.01
+height = 0.051513672
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_udcuy"]
+material = ExtResource("1_a87ik")
+radius = 0.01
+height = 0.051513672
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xn734"]
+material = ExtResource("2_rstby")
+radius = 0.078125
+height = 0.17773438
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uuijc"]
+material = ExtResource("1_a87ik")
+radius = 0.063964844
+height = 0.5127808
+
+[node name="ArmModel" type="Node3D" unique_id=372077025]
+
+[node name="Hand" type="Node3D" parent="." unique_id=726618279]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0.003988091, 0, 0.017585125)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hand" unique_id=2080970033]
+transform = Transform3D(1.0000002, 0, 0, 0, -4.3711402e-08, -1.0000002, 0, 1.0000002, -4.3711402e-08, 0.0282959, 0.023107912, 0.001298828)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_rstby")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand" unique_id=326978589]
+transform = Transform3D(1.0000002, 0, 0, 0, -4.3711402e-08, -1.0000002, 0, 1.0000002, -4.3711402e-08, 0.0007128902, -6.9272876e-10, 0.015847784)
+material_override = ExtResource("1_a87ik")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_wxg3f")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand" unique_id=1877381613]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.9999999, 0, 0.9999999, -4.3711385e-08, -0.03402832, 0, 0)
+material_override = ExtResource("1_a87ik")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_77j1o")
+
+[node name="Finger" type="Node3D" parent="Hand" unique_id=986789994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, 0.04, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand/Finger" unique_id=1428437454]
+transform = Transform3D(-4.371139e-08, -0.57893735, 0.81537205, 1, -6.0947194e-08, 1.0334887e-08, 4.371139e-08, 0.81537205, 0.57893735, -0.0016662031, 0, 0.0311802)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand/Finger" unique_id=316869253]
+transform = Transform3D(-4.3711385e-08, -0.81537205, -0.5789374, 1, -6.0947194e-08, 1.0334886e-08, -4.3711395e-08, -0.5789374, 0.81537205, -0.0033899692, -4.3401543e-10, -0.04286151)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Hand/Finger" unique_id=1394983223]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0030396208, 0, -0.005126953)
+mesh = SubResource("CapsuleMesh_5ro2l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Hand/Finger" unique_id=1935301732]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 0, -1, 1, -4.371139e-08, -4.3711385e-08, 0.010547977, 0, -0.0389677)
+mesh = SubResource("CapsuleMesh_wmec7")
+
+[node name="Finger2" type="Node3D" parent="Hand" unique_id=1862277786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, 0.014873363, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand/Finger2" unique_id=979729902]
+transform = Transform3D(-4.371139e-08, -0.57893735, 0.81537205, 1, -6.0947194e-08, 1.0334887e-08, 4.371139e-08, 0.81537205, 0.57893735, -0.0016662031, 0, 0.0311802)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand/Finger2" unique_id=2047039363]
+transform = Transform3D(-4.3711385e-08, -0.81537205, -0.5789374, 1, -6.0947194e-08, 1.0334886e-08, -4.3711395e-08, -0.5789374, 0.81537205, -0.0033899692, -4.3401543e-10, -0.04286151)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Hand/Finger2" unique_id=1757601284]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0030396208, 0, -0.005126953)
+mesh = SubResource("CapsuleMesh_5ro2l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Hand/Finger2" unique_id=1634754211]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 0, -1, 1, -4.371139e-08, -4.3711385e-08, 0.010547977, 0, -0.0389677)
+mesh = SubResource("CapsuleMesh_wmec7")
+
+[node name="Finger3" type="Node3D" parent="Hand" unique_id=587280427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, -0.011816379, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand/Finger3" unique_id=1840055479]
+transform = Transform3D(-4.371139e-08, -0.57893735, 0.81537205, 1, -6.0947194e-08, 1.0334887e-08, 4.371139e-08, 0.81537205, 0.57893735, -0.0016662031, 0, 0.0311802)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand/Finger3" unique_id=720802023]
+transform = Transform3D(-4.3711385e-08, -0.81537205, -0.5789374, 1, -6.0947194e-08, 1.0334886e-08, -4.3711395e-08, -0.5789374, 0.81537205, -0.0033899692, -4.3401543e-10, -0.04286151)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Hand/Finger3" unique_id=400295544]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0030396208, 0, -0.005126953)
+mesh = SubResource("CapsuleMesh_5ro2l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Hand/Finger3" unique_id=2006874944]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 0, -1, 1, -4.371139e-08, -4.3711385e-08, 0.010547977, 0, -0.0389677)
+mesh = SubResource("CapsuleMesh_wmec7")
+
+[node name="Finger4" type="Node3D" parent="Hand" unique_id=531269115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.044, -0.039633937, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand/Finger4" unique_id=983683600]
+transform = Transform3D(-4.371139e-08, -0.57893735, 0.81537205, 1, -6.0947194e-08, 1.0334887e-08, 4.371139e-08, 0.81537205, 0.57893735, -0.0016662031, 0, 0.0311802)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand/Finger4" unique_id=1567933998]
+transform = Transform3D(-4.3711385e-08, -0.81537205, -0.5789374, 1, -6.0947194e-08, 1.0334886e-08, -4.3711395e-08, -0.5789374, 0.81537205, -0.0033899692, -4.3401543e-10, -0.04286151)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Hand/Finger4" unique_id=361057069]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0030396208, 0, -0.005126953)
+mesh = SubResource("CapsuleMesh_5ro2l")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Hand/Finger4" unique_id=823699521]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 0, -1, 1, -4.371139e-08, -4.3711385e-08, 0.010547977, 0, -0.0389677)
+mesh = SubResource("CapsuleMesh_wmec7")
+
+[node name="Finger5" type="Node3D" parent="Hand" unique_id=1212686865]
+transform = Transform3D(2.9802322e-08, 0.6427876, 0.7660445, -0.99999994, -2.3258345e-08, 8.940697e-08, 8.940697e-08, -0.7660445, 0.6427876, 0.033406902, 0.04733328, -0.027163336)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Hand/Finger5" unique_id=303359820]
+transform = Transform3D(0.8660258, -0.5000002, -8.881784e-15, 0.50000024, 0.8660257, -5.9604645e-08, 2.980233e-08, 5.1619132e-08, 1.0000004, -0.0020778466, 0.010468556, 0.0029400329)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Hand/Finger5" unique_id=1180637674]
+transform = Transform3D(-4.3711385e-08, -0.9035162, -0.42855418, 1, -5.8226632e-08, 2.0761245e-08, -4.3711395e-08, -0.42855418, 0.9035162, -0.0038604331, -4.9068194e-10, -0.041731585)
+mesh = SubResource("PrismMesh_5ro2l")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Hand/Finger5" unique_id=744234448]
+transform = Transform3D(1, -6.3948846e-14, -2.0961011e-13, -2.842171e-14, -1.0430813e-06, -1.0000017, 1.4210855e-14, 1.0000017, -1.0430813e-06, 0.0030396283, 0, -0.016235357)
+mesh = SubResource("CapsuleMesh_1hoc3")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Hand/Finger5" unique_id=1858093628]
+transform = Transform3D(1, -8.0644855e-14, -1.8857133e-13, -2.842171e-14, -0.76604635, -0.64278793, 1.4210855e-14, 0.64278793, -0.76604635, 0.0030396283, -0.010851966, 0.016509127)
+mesh = SubResource("CapsuleMesh_udcuy")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Hand/Finger5" unique_id=1144741102]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 0, -1, 1, -4.371139e-08, -4.3711385e-08, 0.010547977, 0, -0.0389677)
+mesh = SubResource("CapsuleMesh_wmec7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=566816444]
+transform = Transform3D(-4.371139e-08, -0.535, 0, 1, -2.3385594e-08, 0, 0, 0, 1, 0.1174372, 5.133343e-09, 0.01740411)
+mesh = SubResource("CapsuleMesh_xn734")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=493399556]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.2786615, 1.21806805e-08, 0.019059733)
+mesh = SubResource("CapsuleMesh_uuijc")

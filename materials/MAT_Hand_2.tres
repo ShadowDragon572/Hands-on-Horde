@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://f2qjqvb48b86"]
+
+[ext_resource type="Texture2D" uid="uid://cycu6fhnj8ybd" path="res://assets/PSX Textures/512x512/Stone/PTP-Stone_02-512x512.png" id="1_6nqrw"]
+
+[resource]
+albedo_color = Color(0.7796938, 0.774941, 0.55608046, 1)
+albedo_texture = ExtResource("1_6nqrw")
+uv1_scale = Vector3(2.66, 2.66, 2.66)
+uv1_triplanar = true
