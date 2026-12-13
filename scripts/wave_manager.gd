@@ -4,7 +4,10 @@ extends Node3D
 signal wave_started(wave_number: int)
 signal wave_cleared(wave_number: int)
 signal enemies_left_changed(count: int)
+var reveal_timer : Timer
+var enemies_revealed := false
 signal countdown_changed(seconds_left: float)  # Sent every frame during the break.
+signal last_enemies_revealed
 
 @export_group("Fog")
 @export var world_environment : WorldEnvironment
@@ -49,6 +52,9 @@ signal countdown_changed(seconds_left: float)  # Sent every frame during the bre
 @export_group("Last Enemies")
 ## When this many enemies or fewer are left, they get a marker that shows through walls.
 @export var reveal_at := 2
+## Seconds without a kill, once few enemies are left, before they get marked.
+## Every kill restarts the wait, so players who are still fighting never see markers.
+@export var reveal_delay := 12.0
 
 var current_wave := 0
 var enemies_left := 0
@@ -80,6 +86,10 @@ func _ready() -> void:
 	default_fog_density = world_environment.environment.fog_density
 	default_fog_light_color = world_environment.environment.fog_light_color
 	
+	reveal_timer = Timer.new()
+	reveal_timer.one_shot = true
+	reveal_timer.timeout.connect(_reveal_last_enemies)
+	add_child(reveal_timer)
 	
 
 # --- BREAK TIMER ---
@@ -122,6 +132,7 @@ func _start_next_wave() -> void:
 		return
  
 	current_wave += 1
+	enemies_revealed = false
 	if wave_health_scaling.has(current_wave):
 		pass
 		# REMEMBER ME
@@ -315,7 +326,7 @@ func _spawn_enemy(scene: PackedScene, pos: Vector3, health_multiplier: float) ->
 	enemy.global_position = pos + Vector3(0, spawn_height_offset, 0)
 	enemy.died.connect(_on_enemy_died)
  
-	if enemies_left <= reveal_at:
+	if enemies_revealed:
 		enemy.reveal()
  
 func _on_enemy_died() -> void:
@@ -323,18 +334,23 @@ func _on_enemy_died() -> void:
 	enemies_defeated += 1
 	enemies_left_changed.emit(enemies_left)
 	
-	if enemies_left <= reveal_at:
-		get_tree().call_group("enemies", "reveal")
+	if enemies_left > 0 and enemies_left <= reveal_at:
+		reveal_timer.start(reveal_delay)  # start() restarts it if it was already running.
 	
 	if enemies_left <= 0:
 		_finish_wave()
  
  
 func _finish_wave() -> void:
+	reveal_timer.stop()
+	
 	if wave_health_scaling.has(current_wave):
 		_tween_fog(default_fog_density, default_fog_light_color)
 		
 	wave_cleared.emit(current_wave)
 	intermission_left = time_between_waves  # Starts the break, which leads to the next wave.
 
- 
+func _reveal_last_enemies() -> void:
+	enemies_revealed = true
+	get_tree().call_group("enemies", "reveal")
+	last_enemies_revealed.emit()

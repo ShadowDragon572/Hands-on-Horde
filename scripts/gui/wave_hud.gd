@@ -23,7 +23,8 @@ func _ready() -> void:
 	wave_manager.wave_started.connect(_on_wave_started)
 	wave_manager.wave_cleared.connect(_on_wave_cleared)
 	wave_manager.enemies_left_changed.connect(_on_enemies_left_changed)
-
+	wave_manager.last_enemies_revealed.connect(_on_enemies_revealed)
+		
 func _on_wave_started(wave_number: int) -> void:
 	wave_label.text = "Wave %d" % wave_number
 	enemies_label.show()
@@ -32,10 +33,13 @@ func _on_wave_cleared(wave_number: int) -> void:
 	wave_label.text = "Wave %d cleared" % wave_number
 	enemies_label.hide()
 
+func _on_enemies_revealed() -> void:
+	_on_enemies_left_changed(wave_manager.enemies_left)
+
 func _on_enemies_left_changed(count: int) -> void:
 	var text := "·   %d %s left" % [count, "enemy" if count == 1 else "enemies"]
 	# Once the last few are marked, say so and turn red, so the player knows to look for the "!".
-	if count > 0 and count <= wave_manager.reveal_at:
+	if count > 0 and wave_manager.enemies_revealed:
 		text += "  (marked)"
 		enemies_label.add_theme_color_override("font_color", marked_color)
 	else:

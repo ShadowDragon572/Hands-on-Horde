@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://d37gyyijlf1ax" path="res://scenes/hand_panel.tscn" id="12_eb6dy"]
 [ext_resource type="Script" uid="uid://d0b4aun46i87" path="res://scripts/gui/stamina_bar.gd" id="16_stamina"]
 [ext_resource type="PackedScene" uid="uid://b1o76h1ow8eiv" path="res://scenes/wave_banner.tscn" id="17_banner"]
+[ext_resource type="Theme" uid="uid://k3sk1hccacwc" path="res://assets/theme/main_theme.tres" id="17_dp3eg"]
+[ext_resource type="Script" uid="uid://b6jftt6ked7w7" path="res://scripts/gui/hint_label.gd" id="18_0ld40"]
 [ext_resource type="Script" uid="uid://dmgkufwsy6i1w" path="res://scripts/gui/interact_popup.gd" id="18_dp3eg"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="18_pause"]
 [ext_resource type="Script" uid="uid://c5l8ppsp2no8i" path="res://scripts/gui/soul_hud.gd" id="19_0ld40"]
@@ -391,3 +393,19 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Souls: 12000"
+
+[node name="HintLabel" type="Label" parent="HUD" unique_id=1867019859]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -235.0
+offset_right = 20.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("17_dp3eg")
+horizontal_alignment = 1
+script = ExtResource("18_0ld40")

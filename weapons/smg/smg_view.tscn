@@ -437,7 +437,7 @@ shadow_mesh = SubResource("ArrayMesh_wxwtu")
 [node name="SMGView" type="Node3D" unique_id=950608239]
 
 [node name="Root" type="Node3D" parent="." unique_id=1692749470]
-transform = Transform3D(-2.0282085e-08, -2.4889987e-08, -0.232, -0.232, -1.0141043e-08, 2.0282085e-08, -1.0141044e-08, 0.232, -2.4889987e-08, -0.07081659, -0.09456787, 0)
+transform = Transform3D(-1.7659403e-08, -3.290998e-08, -0.202, -0.202, -8.8297005e-09, 1.7659405e-08, -8.829703e-09, 0.202, -3.290998e-08, -0.07081659, -0.09456787, 0)
 
 [node name="Armature" type="Node3D" parent="Root" unique_id=1381006107]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.66275, 0, 0.77443)
@@ -483,7 +483,7 @@ mesh = SubResource("ArrayMesh_8v0ly")
 
 [node name="Muzzle" type="Marker3D" parent="." unique_id=678621128]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23531103, -1.2250351, 0.00044238567)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2566256, -1.126343, 0.00044238567)
 
 [node name="MuzzleFlash" type="OmniLight3D" parent="Muzzle" unique_id=2093600387]
 unique_name_in_owner = true
