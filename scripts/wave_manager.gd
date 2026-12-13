@@ -45,7 +45,11 @@ signal countdown_changed(seconds_left: float)  # Sent every frame during the bre
 @export var endless_count_growth := 0.25
 ## ...and this much more health per extra wave (0.15 = +15%).
 @export var endless_health_growth := 0.15
- 
+
+@export_group("Last Enemies")
+## When this many enemies or fewer are left, they get a marker that shows through walls.
+@export var reveal_at := 2
+
 var current_wave := 0
 var enemies_left := 0
 var enemies_defeated := 0  # Total for the whole run. Shown on the death screen.
@@ -311,11 +315,17 @@ func _spawn_enemy(scene: PackedScene, pos: Vector3, health_multiplier: float) ->
 	enemy.global_position = pos + Vector3(0, spawn_height_offset, 0)
 	enemy.died.connect(_on_enemy_died)
  
+	if enemies_left <= reveal_at:
+		enemy.reveal()
  
 func _on_enemy_died() -> void:
 	enemies_left -= 1
 	enemies_defeated += 1
 	enemies_left_changed.emit(enemies_left)
+	
+	if enemies_left <= reveal_at:
+		get_tree().call_group("enemies", "reveal")
+	
 	if enemies_left <= 0:
 		_finish_wave()
  

@@ -2,15 +2,20 @@
 ## The countdown between waves lives in the break prompt (wave_banner.gd), not here.
 extends Control
 
+## Color of the count once the last enemies are marked.
+@export var marked_color: Color = Color(1.0, 0.35, 0.3)
+
 @onready var wave_label: Label = %WaveLabel
 @onready var enemies_label: Label = %EnemiesLabel
+
+var wave_manager  # Untyped on purpose, so reading its reveal_at export is allowed.
 
 func _ready() -> void:
 	# Before wave 1 there's no wave yet, so say which one is coming.
 	wave_label.text = "Wave 1 incoming"
 	enemies_label.hide()
 
-	var wave_manager = get_tree().get_first_node_in_group("wave_manager")
+	wave_manager = get_tree().get_first_node_in_group("wave_manager")
 	if wave_manager == null:
 		push_error("WaveHUD: no WaveManager found in group 'wave_manager'")
 		return
@@ -28,4 +33,11 @@ func _on_wave_cleared(wave_number: int) -> void:
 	enemies_label.hide()
 
 func _on_enemies_left_changed(count: int) -> void:
-	enemies_label.text = "·   %d %s left" % [count, "enemy" if count == 1 else "enemies"]
+	var text := "·   %d %s left" % [count, "enemy" if count == 1 else "enemies"]
+	# Once the last few are marked, say so and turn red, so the player knows to look for the "!".
+	if count > 0 and count <= wave_manager.reveal_at:
+		text += "  (marked)"
+		enemies_label.add_theme_color_override("font_color", marked_color)
+	else:
+		enemies_label.remove_theme_color_override("font_color")
+	enemies_label.text = text

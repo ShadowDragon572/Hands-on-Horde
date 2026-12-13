@@ -604,3 +604,38 @@ func _drop_souls() -> void:
 	get_tree().current_scene.add_child(orb)
 	orb.drop_from(global_position)
  
+
+# Last enemies marker
+
+var revealed : bool = false
+
+## Puts a "!" over this enemy that shows through walls, so the player can find the last few.
+## The WaveManager calls this when only a couple are left.
+func reveal() -> void:
+	if revealed or is_dead:
+		return
+	revealed = true
+	var marker := Label3D.new()
+	marker.text = "!"
+	marker.font_size = 96
+	marker.outline_size = 24
+	marker.modulate = Color(1.0, 0.25, 0.2)
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED  # Always faces the camera.
+	marker.no_depth_test = true  # Draws on top of walls.
+	marker.fixed_size = true     # Same size on screen however far away it is.
+	marker.pixel_size = 0.0008
+	marker.position = Vector3(0, 2.5, 0)
+	add_child(marker)
+	# A slow pulse so it catches the eye. set_loops() with no number repeats forever.
+	var tween := marker.create_tween().set_loops()
+	tween.tween_property(marker, "scale", Vector3.ONE * 1.3, 0.4)
+	tween.tween_property(marker, "scale", Vector3.ONE, 0.4)
+
+
+## A point along a curved throw from `from` to `to` that peaks at about `top_y`.
+## t goes from 0 (start) to 1 (landed). Used by the mortar's shell and the trapper's mines.
+static func arc_point(from: Vector3, to: Vector3, top_y: float, t: float) -> Vector3:
+	var mid := (from + to) / 2.0
+	# A curve only reaches halfway up to its middle point, so place that point twice as high.
+	mid.y = top_y * 2.0 - (from.y + to.y) / 2.0
+	return from.lerp(mid, t).lerp(mid.lerp(to, t), t)

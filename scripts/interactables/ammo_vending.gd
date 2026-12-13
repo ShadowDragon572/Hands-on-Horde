@@ -2,8 +2,8 @@
 extends Interactable
 class_name AmmoVending
 
-@export var markup: float = 1.5
-@export var uses_per_wave: int = 2
+@export var markup: float = 2.0
+@export var uses_per_wave: int = 1
 
 @onready var ammo_sound: AudioStreamPlayer = %AmmoSound
 @onready var fail_sound: AudioStreamPlayer = %FailSound

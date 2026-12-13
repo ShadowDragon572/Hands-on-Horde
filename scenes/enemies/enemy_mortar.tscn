@@ -49,7 +49,7 @@ mesh = SubResource("CylinderMesh_dlkbb")
 [node name="Flash" type="OmniLight3D" parent="." unique_id=1529835766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 light_energy = 0.0
-omni_range = 15.0
+omni_range = 30.0
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=845981885]
 unique_name_in_owner = true
