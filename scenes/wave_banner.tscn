@@ -61,14 +61,12 @@ mouse_filter = 2
 
 [node name="PromptLabel" type="Label" parent="BreakBox/Prompt" unique_id=795451878]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Next wave in 15   ·   [G] Ready"
 horizontal_alignment = 1
 
 [node name="ControlsCard" type="PanelContainer" parent="BreakBox" unique_id=1443077697]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2

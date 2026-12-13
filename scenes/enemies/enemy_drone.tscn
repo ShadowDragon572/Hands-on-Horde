@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://t5xytbg13j4n"]
 
-[ext_resource type="Script" uid="uid://b10ysk4xsvl02" path="res://scripts/enemy_drone.gd" id="1_thy4s"]
-[ext_resource type="PackedScene" uid="uid://pu87ynaivlrq" path="res://scenes/explosion.tscn" id="2_ajfuj"]
+[ext_resource type="Script" uid="uid://b10ysk4xsvl02" path="res://scripts/enemies/enemy_drone.gd" id="1_thy4s"]
+[ext_resource type="PackedScene" uid="uid://pu87ynaivlrq" path="res://scenes/enemies/explosion.tscn" id="2_ajfuj"]
 [ext_resource type="PackedScene" uid="uid://bw4rkrqyo5otk" path="res://scenes/drone.tscn" id="2_bcqnj"]
 [ext_resource type="AudioStream" uid="uid://cdfdx6uar8vu" path="res://assets/audio/drone_blink.ogg" id="3_ajfuj"]
 [ext_resource type="AudioStream" uid="uid://d284ppmo14isu" path="res://assets/audio/Drone-engine-loop-1.wav" id="3_e5c6h"]
@@ -11,15 +11,16 @@ radius = 0.6
 height = 1.5
 
 [node name="EnemyDrone" type="CharacterBody3D" unique_id=753304557]
+collision_layer = 9
 script = ExtResource("1_thy4s")
-sprint_multiplier = 1.3
+sprint_multiplier = 1.7
 enemy_damage = 50
 explosion_effect = ExtResource("2_ajfuj")
 motor_sound = ExtResource("3_e5c6h")
 motor_volume_db = -20.0
 max_health = 7
 soul_value = 120
-lunge_range = 10.0
+lunge_range = 6.0
 stop_distance = 0.0
 windup_time = 1.2
 lunge_time = 0.3
@@ -27,7 +28,7 @@ lean_angle = 0.0
 windup_blinks = 6
 blink_sound = ExtResource("3_ajfuj")
 sound_volume_db = 1.0
-speed = 9.0
+speed = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=306724310]
 shape = SubResource("CapsuleShape3D_5ro2l")

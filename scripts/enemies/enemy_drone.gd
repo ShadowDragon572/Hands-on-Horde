@@ -124,14 +124,7 @@ func _explode() -> void:
 
 ## Damage and effect only. Whoever calls this takes care of dying.
 func _blast(rewarded: bool) -> void:
-	if global_position.distance_to(target.global_position) <= explosion_radius:
-		target.call("take_damage", explosion_damage)
-
-	for enemy in get_tree().get_nodes_in_group("enemies"):
-		if enemy != self and global_position.distance_to(enemy.global_position) <= explosion_radius:
-			enemy.take_damage(enemy_damage, rewarded)
-
-	if explosion_effect:
-		var effect = explosion_effect.instantiate()
-		get_tree().current_scene.add_child(effect)
-		effect.global_position = global_position
+# A drone the player shot never hurts the player. Only a fuse or contact explosion does.
+	var player_damage := 0 if rewarded else explosion_damage
+	Blast.detonate(get_tree(), global_position, explosion_radius,
+			player_damage, enemy_damage, explosion_effect, rewarded, self)

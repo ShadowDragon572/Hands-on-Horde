@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ba2ddn48dyh8x"]
 
+[ext_resource type="Script" uid="uid://cyepaql6ox2xp" path="res://scripts/interactables/ammo_vending.gd" id="1_mm6a8"]
 [ext_resource type="PackedScene" uid="uid://co0i1njrl6lwq" path="res://scenes/prop_scenes/vending_machine.tscn" id="1_ptpr8"]
 [ext_resource type="AudioStream" uid="uid://ek711r73ee7g" path="res://assets/audio/weapon_buy/Ammo_Purchase_1.ogg" id="2_j28ux"]
 [ext_resource type="AudioStream" uid="uid://0uam6mek3yq4" path="res://assets/audio/weapon_buy/Ammo_Purchase_2.ogg" id="3_mm6a8"]
@@ -26,6 +27,7 @@ stream_0/stream = ExtResource("5_c73g8")
 [node name="AmmoVending" type="StaticBody3D" unique_id=759538007]
 collision_layer = 2
 collision_mask = 0
+script = ExtResource("1_mm6a8")
 
 [node name="VendingMachine" parent="." unique_id=605040616 instance=ExtResource("1_ptpr8")]
 

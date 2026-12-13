@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://1v7m7oe886be"]
+
+[ext_resource type="Script" uid="uid://b2wsh3vvis6d" path="res://scripts/enemies/mortar_strike.gd" id="1_nus8c"]
+[ext_resource type="PackedScene" uid="uid://pu87ynaivlrq" path="res://scenes/enemies/explosion.tscn" id="2_6e0ru"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xn734"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.2509804, 0, 0.25490198)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5ro2l"]
+material = SubResource("StandardMaterial3D_xn734")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a34vg"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.25, 0, 0.4509804)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sblw7"]
+material = SubResource("StandardMaterial3D_a34vg")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.02
+
+[node name="MortarStrike" type="Node3D" unique_id=728935809]
+script = ExtResource("1_nus8c")
+explosion_effect = ExtResource("2_6e0ru")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1976436923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_5ro2l")
+
+[node name="Fill" type="MeshInstance3D" parent="." unique_id=722964355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_sblw7")

@@ -352,11 +352,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="InteractLabel" type="Label" parent="HUD/InteractPopup/PanelContainer" unique_id=819154307]
+[node name="InteractLabel" type="RichTextLabel" parent="HUD/InteractPopup/PanelContainer" unique_id=1232882508]
 unique_name_in_owner = true
 layout_mode = 2
-offset_transform_position = Vector2(-14.45, 0)
+offset_transform_enabled = true
+mouse_filter = 2
+bbcode_enabled = true
 text = "Object - Action"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
 
 [node name="SoulHUD" type="Control" parent="HUD" unique_id=307853587]
 unique_name_in_owner = true

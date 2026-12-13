@@ -73,6 +73,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _can_use_break_keys() -> bool:
 	if _wave_manager == null or not _wave_manager.is_on_break():
 		return false
+	
+	if not _wave_manager.waiting_for_ready:
+		return false  # Mid-run breaks run on their own timer.
+		
 	if get_tree().paused:
 		return false
 	if _player and _player.is_dead:
@@ -94,7 +98,6 @@ func _on_wave_cleared(wave_number: int) -> void:
 
 func _on_complete_banner_done() -> void:
 	_banner_busy = false
-	prompt.visible = _wave_manager.is_on_break()
 
 
 func _on_wave_started(wave_number: int) -> void:
@@ -104,16 +107,13 @@ func _on_wave_started(wave_number: int) -> void:
 	_show_banner("WAVE %d" % wave_number, wave_start_scale)
 
 
-func _on_countdown_changed(seconds_left: float) -> void:
-	var ready_key := UIKit.key_text("ready_wave")
-	if _wave_manager.waiting_for_ready:
-		# Before wave 1 there's no clock: the run starts when the player is ready.
-		prompt_label.text = "Press [%s] to start" % ready_key
-	else:
-		prompt_label.text = "Next wave in %d   ·   [%s] Ready" % [ceili(seconds_left), ready_key]
-	prompt.visible = not _banner_busy and _wave_manager.is_on_break()
-	# The controls card only shows during the first break, for new players.
-	controls_card.visible = _wave_manager.waiting_for_ready
+func _on_countdown_changed(_seconds_left: float) -> void:
+	# Only the very first break waits for the player. Later breaks just count down
+	# on their own, with no prompt, until there's a start screen.
+	var waiting : bool = _wave_manager.waiting_for_ready
+	prompt_label.text = "Press [%s] to start" % UIKit.key_text("ready_wave")
+	prompt.visible = waiting and not _banner_busy
+	controls_card.visible = waiting
 
 
 # Animation

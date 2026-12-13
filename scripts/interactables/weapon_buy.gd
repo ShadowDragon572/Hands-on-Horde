@@ -3,6 +3,11 @@ extends Interactable
 
 class_name WeaponBuy
 
+@export var left_icon : Texture2D
+@export var right_icon : Texture2D
+
+@export var icon_size : int = 28
+
 @export var weapon: WeaponData: set = _set_weapon
 
 @export_group("Floating Animation")
@@ -51,38 +56,44 @@ func _process(delta: float) -> void:
 	weapon_holder.position.y  = start_y + sin(_time * bob_speed) * bob_height
 	weapon_holder.rotate_y(spin_speed * delta)
 
-func _hand_text(player: Player, side: Hand.Slot, action: String) -> String:
-	var hand_text : String
-	var current_hand : Hand = player.loadout.held_in(side, weapon)
-	if current_hand:
-		if weapon.kind == WeaponData.Kind.MELEE:
-			hand_text = "[%s] Owned" % UIKit.key_text(action)
-		elif current_hand.is_full():
-			hand_text = "[%s] Ammo - Full" % UIKit.key_text(action)
-		else:
-			hand_text = "[%s] Ammo - %d" % [UIKit.key_text(action), weapon.refill_cost] 
-	else:
-		hand_text = "[%s] Buy - %d" % [UIKit.key_text(action), weapon.cost]
-	return hand_text
+## What pressing this hand's key would do: "Buy 500", "Ammo 100", "Ammo full" or "Owned".
+func _hand_status(player: Player, side: Hand.Slot) -> String:
+	var hand : Hand = player.loadout.held_in(side, weapon)
+	if hand == null:
+		return "Buy %d" % weapon.cost
+	if weapon.kind == WeaponData.Kind.MELEE:
+		return "Owned"
+	if hand.is_full():
+		return "Ammo full"
+	return "Ammo %d" % weapon.refill_cost
+
+
+func _icon(tex: Texture2D) -> String:
+	return "[img=%dx%d]%s[/img]" % [icon_size, icon_size, tex.resource_path]
+
+
+## A key in brackets. [lb] and [rb] print literal brackets, so "[F]" isn't read as a BBCode tag.
+func _key(action: String) -> String:
+	return "[color=#ffd56b][lb]%s[rb][/color]" % UIKit.key_text(action)
+
 
 func get_prompt() -> String:
-	if weapon == null: # Makes sure if pedastal isn't set up, doesn't crash
+	if weapon == null:  # Pedestal not set up yet.
 		return ""
-		
 	var player : Player = get_tree().get_first_node_in_group("player")
 	if player == null:
-		var display: String = "%s - %d souls" % [weapon.display_name, weapon.cost]
-		if not weapon.two_handed:
-			display += " [F] Left hand"
-		return display
-	
-	var right_text : String = _hand_text(player, Hand.Slot.RIGHT, "interact")
-	
-	var left_text : String = ""
-	if not weapon.two_handed:
-		left_text = _hand_text(player, Hand.Slot.LEFT, "interact_alt")
-	
-	return "%s   %s   %s" % [weapon.display_name, right_text, left_text]
+		return "%s - %d souls" % [weapon.display_name, weapon.cost]
+
+	if weapon.two_handed:
+		# Two-handed weapons only use the right-hand key, but fill both hands.
+		return "%s\n%s%s %s %s" % [weapon.display_name, _icon(left_icon), _icon(right_icon),
+				_key("interact"), _hand_status(player, Hand.Slot.RIGHT)]
+
+	# Left first, so the prompt matches where your hands are on screen.
+	var left := "%s %s %s" % [_icon(left_icon), _key("interact_alt"), _hand_status(player, Hand.Slot.LEFT)]
+	var right := "%s %s %s" % [_key("interact"), _hand_status(player, Hand.Slot.RIGHT), _icon(right_icon)]
+	return "%s\n%s        %s" % [weapon.display_name, left, right]
+
 
 
 func interact(player : Player) -> void:

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d3d5c11iblwmv"]
+
+[ext_resource type="Script" uid="uid://ch0qn73j6tw6t" path="res://scripts/enemies/enemy_floater.gd" id="1_qtdhc"]
+[ext_resource type="PackedScene" uid="uid://18vkopwrnlbb" path="res://scenes/enemies/enemy_projectile.tscn" id="2_8se0r"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5ro2l"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xn734"]
+albedo_color = Color(0.436, 0.27999997, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5ro2l"]
+material = SubResource("StandardMaterial3D_xn734")
+radius = 0.6
+height = 1.2
+
+[node name="EnemyFloater" type="CharacterBody3D" unique_id=1134546941]
+collision_layer = 9
+script = ExtResource("1_qtdhc")
+projectile_scene = ExtResource("2_8se0r")
+retreat_multiplier = 0.9
+max_health = 20
+soul_value = 150
+windup_time = 0.6
+recover_time = 1.5
+lean_angle = 10.0
+speed = 5.0
+air_control = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1272660732]
+shape = SubResource("SphereShape3D_5ro2l")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1556660380]
+unique_name_in_owner = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=2107098672]
+mesh = SubResource("SphereMesh_5ro2l")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1566748218]
+unique_name_in_owner = true

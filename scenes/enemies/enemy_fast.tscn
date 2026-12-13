@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://catg23maonffh"]
 
-[ext_resource type="PackedScene" uid="uid://0t4uddqn8qlm" path="res://scenes/enemy_ai.tscn" id="1_na3cw"]
+[ext_resource type="PackedScene" uid="uid://0t4uddqn8qlm" path="res://scenes/enemies/enemy_ai.tscn" id="1_na3cw"]
 [ext_resource type="Texture2D" uid="uid://b0sgbergqwkl4" path="res://assets/PSX Textures/512x512/Elements/PTP-Elements_12-512x512.png" id="2_00nrq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_na3cw"]

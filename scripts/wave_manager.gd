@@ -21,7 +21,10 @@ signal countdown_changed(seconds_left: float)  # Sent every frame during the bre
 @export_flags_3d_physics var line_of_sight_mask := 1
 ## Keeps enemies from spawning inside the floor.
 @export var spawn_height_offset := 1.0
- 
+## Points closer than this to a stationary enemy (like a mortar) count as taken,
+## because it will never walk off its spawn point.
+@export var stationary_spacing := 6.0
+
 @export_group("Waves")
 ## Hand-made waves, played in order. Every enemy scene in them must emit `died`, or the wave never ends.
 @export var waves: Array[WaveData] = []
@@ -140,13 +143,15 @@ func _start_next_wave() -> void:
 	# Spawn one at a time without freezing the game.
 	var spawned := 0
 	while spawned < spawn_list.size():
-		var pos := _get_spawn_position()
+		var entry := spawn_list[spawned]
+		var pos := _get_spawn_position(entry.min_path_distance)
 		if pos == Vector3.INF:
 			# No good spot yet; retry shortly.
 			await get_tree().create_timer(0.2).timeout
 			continue
-		_spawn_enemy(spawn_list[spawned], pos, health_multiplier)
+		_spawn_enemy(entry.enemy_scene, pos, health_multiplier)
 		spawned += 1
+		
 		# Enemies in the same burst come out together, so only wait between bursts.
 		if spawned % wave.burst_size == 0:
 			await get_tree().create_timer(wave.spawn_interval).timeout
@@ -173,14 +178,14 @@ func _find_wave_health_multiplier(wave_num: int) -> float:
 	
 	return multiplier
 
-## Turns a wave's groups into one flat list of scenes, e.g. [grunt, grunt, tank, grunt, drone].
-func _build_spawn_list(wave: WaveData, count_multiplier: float) -> Array[PackedScene]:
-	var list: Array[PackedScene] = []
+## Turns a wave's groups into wave lines.
+func _build_spawn_list(wave: WaveData, count_multiplier: float) -> Array[EnemySpawn]:
+	var list: Array[EnemySpawn] = []
 	for group in wave.groups:
 		if group == null or group.enemy_scene == null:
 			continue
 		for i in roundi(group.count * count_multiplier):
-			list.append(group.enemy_scene)
+			list.append(group)
  
 	if wave.shuffle:
 		list.shuffle()
@@ -194,7 +199,9 @@ func _build_spawn_list(wave: WaveData, count_multiplier: float) -> Array[PackedS
  
 ## Picks a far-away spawn point, preferring ones the player can't see.
 ## Returns Vector3.INF if none are usable.
-func _get_spawn_position() -> Vector3:
+func _get_spawn_position(min_path: float = 0.0) -> Vector3:
+	# The stricter of the wave manager's rule and this enemy's own rule.
+	var min_dist := maxf(min_spawn_distance, min_path)
 	var points := get_tree().get_nodes_in_group("enemy_spawn")
 	if points.is_empty():
 		push_error("WaveManager: no nodes in group 'enemy_spawn'")
@@ -213,9 +220,9 @@ func _get_spawn_position() -> Vector3:
 		if marker.global_position.distance_to(player.global_position) > max_spawn_distance: continue
 			
 		if marker in _recent_points: continue
-		#var dist := marker.global_position.distance_to(player.global_position)
+		if _is_taken(marker.global_position): continue
 		var dist := _path_length(marker.global_position, player.global_position)
-		if dist < min_spawn_distance or dist > max_spawn_distance: continue
+		if dist < min_dist or dist > max_spawn_distance: continue
  
 		if _is_hidden_from_player(eye, marker.global_position + Vector3(0, 1.0, 0)):
 			hidden.append(marker)
@@ -228,6 +235,9 @@ func _get_spawn_position() -> Vector3:
 		# Nothing fits the normal rules. Use the farthest point that can still reach the player.
 		_recent_points.clear()
 		var fallback := _farthest_reachable(points)
+		if fallback == null:
+			# Every far spot is taken. Sharing beats freezing the wave forever.
+			fallback = _farthest_reachable(points, false)
 		if fallback == null:
 			push_error("WaveManager: no spawn point can reach the player")
 			return Vector3.INF
@@ -247,12 +257,13 @@ func _get_spawn_position() -> Vector3:
  
 ## The unlocked spawn point with the longest walk to the player that can still reach them.
 ## Returns null if no point can reach the player.
-func _farthest_reachable(points: Array[Node]) -> SpawnPoint:
+func _farthest_reachable(points: Array[Node], skip_taken: bool = true) -> SpawnPoint:
 	var best: SpawnPoint = null
 	var best_dist := -1.0
 	for p in points:
 		var marker := p as SpawnPoint
 		if marker == null or not Areas.is_unlocked(marker.area_id): continue
+		if skip_taken and _is_taken(marker.global_position): continue
 		var dist := _path_length(marker.global_position, player.global_position)
 		if dist == INF: continue
 		if dist > best_dist:
@@ -267,6 +278,13 @@ func _is_hidden_from_player(from: Vector3, to: Vector3) -> bool:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return not hit.is_empty()
  
+## True if a stationary enemy is already parked near this point.
+func _is_taken(point: Vector3) -> bool:
+	for enemy in get_tree().get_nodes_in_group("stationary"):
+		if enemy.global_position.distance_to(point) < stationary_spacing:
+			return true
+	return false
+
 ## How far an enemy would actually walk from `from` to `to` along the navmesh.
 ## Used instead of distance_to() in enemy spawning calculations
 func _path_length(from: Vector3, to: Vector3) -> float:

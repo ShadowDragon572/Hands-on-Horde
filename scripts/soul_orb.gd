@@ -43,8 +43,16 @@ func _ready() -> void:
 func drop_from(origin: Vector3) -> void:
 	var landing := origin + Vector3(randf_range(-0.5, 0.5), 0.0, randf_range(-0.5, 0.5))
 	var ray_start := landing + Vector3.UP * 0.5
+	
 	var query := PhysicsRayQueryParameters3D.create(
 		ray_start, ray_start + Vector3.DOWN * 30.0, floor_mask)
+	# Enemies share layer 1 with the floor. Ignore them, or a soul dropped
+	# above the crowd (like from a floater) lands on someone's head.
+	var ignore : Array[RID] = []
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		ignore.append((enemy as CollisionObject3D).get_rid())
+	query.exclude = ignore
+	
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		landing = hit["position"] + Vector3.UP * hover_height

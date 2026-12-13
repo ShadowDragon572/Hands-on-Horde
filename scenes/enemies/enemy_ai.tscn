@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0t4uddqn8qlm"]
 
-[ext_resource type="Script" uid="uid://bjukbfwqiy1q3" path="res://scripts/enemy_ai.gd" id="1_wq6tc"]
+[ext_resource type="Script" uid="uid://bjukbfwqiy1q3" path="res://scripts/enemies/enemy_ai.gd" id="1_wq6tc"]
 [ext_resource type="Texture2D" uid="uid://b0sgbergqwkl4" path="res://assets/PSX Textures/512x512/Elements/PTP-Elements_12-512x512.png" id="2_1buyy"]
 [ext_resource type="AudioStream" uid="uid://b012t5qt72of1" path="res://assets/audio/footsteps/footstep_concrete_000.ogg" id="2_3x0uu"]
 [ext_resource type="AudioStream" uid="uid://dhxpka84ne16x" path="res://assets/audio/footsteps/footstep_concrete_001.ogg" id="3_e7up3"]
@@ -47,6 +47,7 @@ stencil_outline_thickness = 0.1
 material = SubResource("StandardMaterial3D_bq26l")
 
 [node name="EnemyAI" type="CharacterBody3D" unique_id=124476408]
+collision_layer = 9
 slide_on_ceiling = false
 script = ExtResource("1_wq6tc")
 footstep_sound = SubResource("AudioStreamRandomizer_ajfuj")

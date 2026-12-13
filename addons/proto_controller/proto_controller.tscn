@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://us70p5km5brg" path="res://scripts/camera_shake.gd" id="4_ue3g7"]
 [ext_resource type="Script" uid="uid://bgslkivcg87ld" path="res://scripts/loadout.gd" id="5_1tksx"]
 [ext_resource type="Resource" uid="uid://dii3j05aunsf8" path="res://weapons/fists/fist.tres" id="6_1tksx"]
-[ext_resource type="Resource" uid="uid://pkqevebipfty" path="res://weapons/rifle/rifle.tres" id="7_x436g"]
 [ext_resource type="AudioStream" uid="uid://b51feee50wq2e" path="res://assets/audio/Hit1.mp3" id="10_q1ipm"]
 [ext_resource type="AudioStream" uid="uid://bj2sd1gyt8q73" path="res://assets/audio/Hit2.mp3" id="11_ue3g7"]
 
@@ -37,6 +36,7 @@ stream_0/stream = ExtResource("10_q1ipm")
 stream_1/stream = ExtResource("11_ue3g7")
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=515350423 groups=["player"]]
+collision_mask = 9
 script = ExtResource("1_ucva2")
 souls = 0
 pickup_sound = ExtResource("2_ue3g7")
@@ -59,6 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=989610345]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -40)
+collision_mask = 5
 
 [node name="RayCastEnd" type="Node3D" parent="Head/Camera3D/RayCast3D" unique_id=1191811281]
 unique_name_in_owner = true
@@ -160,7 +161,6 @@ script = ExtResource("4_ue3g7")
 [node name="Loadout" type="Node" parent="." unique_id=255853924]
 unique_name_in_owner = true
 script = ExtResource("5_1tksx")
-starting_right = ExtResource("7_x436g")
 fists = ExtResource("6_1tksx")
 
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=495262943]

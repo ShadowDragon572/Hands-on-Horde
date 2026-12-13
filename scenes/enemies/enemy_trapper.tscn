@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://blgi1tlarxp52"]
+
+[ext_resource type="PackedScene" uid="uid://0t4uddqn8qlm" path="res://scenes/enemies/enemy_ai.tscn" id="1_vuhg8"]
+[ext_resource type="Script" uid="uid://cnadmrv5dnd2b" path="res://scripts/enemies/enemy_trapper.gd" id="2_2aguy"]
+[ext_resource type="PackedScene" uid="uid://0so454aypvgx" path="res://scenes/enemies/mine.tscn" id="3_dxk7n"]
+[ext_resource type="AudioStream" uid="uid://b012t5qt72of1" path="res://assets/audio/footsteps/footstep_concrete_000.ogg" id="4_xg584"]
+[ext_resource type="AudioStream" uid="uid://dhxpka84ne16x" path="res://assets/audio/footsteps/footstep_concrete_001.ogg" id="5_j5lgl"]
+[ext_resource type="AudioStream" uid="uid://u7noksb2fnfv" path="res://assets/audio/footsteps/footstep_concrete_002.ogg" id="6_hkm2r"]
+[ext_resource type="AudioStream" uid="uid://bdeneg81bkutj" path="res://assets/audio/footsteps/footstep_concrete_003.ogg" id="7_f8u6e"]
+[ext_resource type="AudioStream" uid="uid://dat670vg3i1vp" path="res://assets/audio/footsteps/footstep_concrete_004.ogg" id="8_5xx5m"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jkrll"]
+random_pitch = 1.0643702
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("4_xg584")
+stream_1/stream = ExtResource("5_j5lgl")
+stream_2/stream = ExtResource("6_hkm2r")
+stream_3/stream = ExtResource("7_f8u6e")
+stream_4/stream = ExtResource("8_5xx5m")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ro2l"]
+albedo_color = Color(0.38886344, 0.66170853, 0, 1)
+
+[node name="EnemyTrapper" unique_id=124476408 instance=ExtResource("1_vuhg8")]
+script = ExtResource("2_2aguy")
+mine_scene = ExtResource("3_dxk7n")
+drop_interval = 4.0
+max_mines = 3
+min_drop_distance = 6.0
+max_health = 20
+attack_damage = 6
+footstep_sound = SubResource("AudioStreamRandomizer_jkrll")
+shortcut_ratio = 1.5
+
+[node name="MeshInstance3D" parent="Visual" parent_id_path=PackedInt32Array(1366722788) index="0" unique_id=2003102005]
+material_override = SubResource("StandardMaterial3D_5ro2l")

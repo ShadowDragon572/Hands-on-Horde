@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://b46ia3g5kwjfp"]
+
+[ext_resource type="Script" uid="uid://cncc7a7jhq8v5" path="res://waves/enemy_spawn.gd" id="1_oaotd"]
+[ext_resource type="PackedScene" uid="uid://catg23maonffh" path="res://scenes/enemies/enemy_fast.tscn" id="2_xur67"]
+[ext_resource type="PackedScene" uid="uid://0t4uddqn8qlm" path="res://scenes/enemies/enemy_ai.tscn" id="3_e57r1"]
+[ext_resource type="Script" uid="uid://chodr5iisn8oc" path="res://waves/wave_data.gd" id="4_6ls7v"]
+
+[sub_resource type="Resource" id="Resource_mbo2f"]
+script = ExtResource("1_oaotd")
+enemy_scene = ExtResource("2_xur67")
+count = 2
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[sub_resource type="Resource" id="Resource_1a1mg"]
+script = ExtResource("1_oaotd")
+enemy_scene = ExtResource("3_e57r1")
+count = 6
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[resource]
+script = ExtResource("4_6ls7v")
+groups = Array[ExtResource("1_oaotd")]([SubResource("Resource_mbo2f"), SubResource("Resource_1a1mg")])
+spawn_interval = 0.5
+shuffle = false
+metadata/_custom_type_script = "uid://chodr5iisn8oc"

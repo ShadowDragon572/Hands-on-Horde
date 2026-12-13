@@ -111,7 +111,7 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 ## Seconds after a hit during which you can't be hit again.
 @export var invulnerable_time : float = 0.6
 @export var health_regen_delay : float = 4.0
-@export var health_regen_per_second : float = 20.0
+@export var health_regen_per_second : float = 4.0
 
 @export_group("Stamina")
 ## Full stamina. Only sprinting uses it.

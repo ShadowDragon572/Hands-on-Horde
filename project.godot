@@ -133,6 +133,8 @@ interact_alt={
 
 3d_physics/layer_1="world"
 3d_physics/layer_2="interact"
+3d_physics/layer_3="traps"
+3d_physics/layer_4="bounds"
 
 [physics]
 

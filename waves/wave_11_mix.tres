@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://cd02doholsrdj"]
+
+[ext_resource type="Script" uid="uid://cncc7a7jhq8v5" path="res://waves/enemy_spawn.gd" id="1_36auo"]
+[ext_resource type="PackedScene" uid="uid://0t4uddqn8qlm" path="res://scenes/enemies/enemy_ai.tscn" id="2_y7v7b"]
+[ext_resource type="PackedScene" uid="uid://catg23maonffh" path="res://scenes/enemies/enemy_fast.tscn" id="3_31io1"]
+[ext_resource type="PackedScene" uid="uid://cy0luyxfrmx41" path="res://scenes/enemies/enemy_tank.tscn" id="4_bcc3b"]
+[ext_resource type="PackedScene" uid="uid://t5xytbg13j4n" path="res://scenes/enemies/enemy_drone.tscn" id="5_qtab7"]
+[ext_resource type="PackedScene" uid="uid://d3d5c11iblwmv" path="res://scenes/enemies/enemy_floater.tscn" id="6_xwan3"]
+[ext_resource type="Script" uid="uid://chodr5iisn8oc" path="res://waves/wave_data.gd" id="7_d02kv"]
+
+[sub_resource type="Resource" id="Resource_1a1mg"]
+script = ExtResource("1_36auo")
+enemy_scene = ExtResource("2_y7v7b")
+count = 10
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[sub_resource type="Resource" id="Resource_mbo2f"]
+script = ExtResource("1_36auo")
+enemy_scene = ExtResource("3_31io1")
+count = 4
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[sub_resource type="Resource" id="Resource_5cwt5"]
+script = ExtResource("1_36auo")
+enemy_scene = ExtResource("4_bcc3b")
+count = 1
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[sub_resource type="Resource" id="Resource_fs80w"]
+script = ExtResource("1_36auo")
+enemy_scene = ExtResource("5_qtab7")
+count = 2
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[sub_resource type="Resource" id="Resource_gfodc"]
+script = ExtResource("1_36auo")
+enemy_scene = ExtResource("6_xwan3")
+count = 2
+metadata/_custom_type_script = "uid://cncc7a7jhq8v5"
+
+[resource]
+script = ExtResource("7_d02kv")
+groups = Array[ExtResource("1_36auo")]([SubResource("Resource_1a1mg"), SubResource("Resource_mbo2f"), SubResource("Resource_5cwt5"), SubResource("Resource_fs80w"), SubResource("Resource_gfodc")])
+spawn_interval = 0.35
+burst_size = 3
+metadata/_custom_type_script = "uid://chodr5iisn8oc"
