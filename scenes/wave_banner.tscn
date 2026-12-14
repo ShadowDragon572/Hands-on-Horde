@@ -89,3 +89,4 @@ script = ExtResource("2_controls")
 [node name="Sound" type="AudioStreamPlayer" parent="." unique_id=1763474258]
 unique_name_in_owner = true
 process_mode = 3
+bus = &"SFX"

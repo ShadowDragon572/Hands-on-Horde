@@ -105,10 +105,12 @@ transform = Transform3D(-4.2221963e-08, -0.9999999, 5.5024717e-08, 0.96592593, -
 [node name="FireSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=1796840961]
 volume_db = -15.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="ReloadSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=2044531858]
 volume_db = -4.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="ImpactSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=42194355]
 
@@ -143,10 +145,12 @@ transform = Transform3D(-5.5476374e-08, -1, 5.5024728e-08, 0.96592593, -6.782751
 [node name="FireSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=765575260]
 volume_db = -15.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="ReloadSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=1874110588]
 volume_db = -4.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="ImpactSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=524256268]
 
@@ -169,3 +173,4 @@ fists = ExtResource("6_1tksx")
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_xn734")
 max_polyphony = 4
+bus = &"SFX"

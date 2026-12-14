@@ -25,9 +25,15 @@ albedo_color = Color(0.38886344, 0.66170853, 0, 1)
 [node name="EnemyTrapper" unique_id=124476408 instance=ExtResource("1_vuhg8")]
 script = ExtResource("2_2aguy")
 mine_scene = ExtResource("3_dxk7n")
-drop_interval = 4.0
+throw_interval = 5.0
+throw_range = 20.0
+mines_per_throw = 3
+mine_spacing = 2.5
+lead_time = 0.8
+min_throw_distance = 4.0
+flight_time = 0.6
+throw_arc_height = 3.0
 max_mines = 3
-min_drop_distance = 6.0
 max_health = 20
 attack_damage = 6
 footstep_sound = SubResource("AudioStreamRandomizer_jkrll")

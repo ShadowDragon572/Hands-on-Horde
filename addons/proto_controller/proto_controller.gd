@@ -491,6 +491,7 @@ func _play_pickup_sound() -> void:
 	var p := AudioStreamPlayer.new()
 	p.stream = pickup_sound
 	p.pitch_scale = 1.0 + minf(pickup_chain * 0.06, 0.6)
+	p.bus = &"SFX"
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()

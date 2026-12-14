@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://d0ungybdv4tyj" path="res://assets/icons/White Crosshair.png" id="2_tipki"]
 [ext_resource type="Script" uid="uid://cuxpg2ibbcm7k" path="res://scripts/gui/hit_marker.gd" id="3_85g3d"]
 [ext_resource type="PackedScene" uid="uid://bx34vascwdaen" path="res://scenes/main_level_2.tscn" id="3_dp3eg"]
+[ext_resource type="Script" uid="uid://d1nc3q84d10n8" path="res://scripts/menu_camera.gd" id="3_gqmmt"]
 [ext_resource type="Script" uid="uid://db87ra3nimnw2" path="res://scripts/gui/hud.gd" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://cqwcw8pitw2bg" path="res://scripts/gui/wave_hud.gd" id="4_choun"]
+[ext_resource type="PackedScene" uid="uid://m3lven310q4e" path="res://scenes/start_menu.tscn" id="4_yc10j"]
 [ext_resource type="Script" uid="uid://dfi2nl225qujr" path="res://scripts/gui/health_hud.gd" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://882xtsg2umcf" path="res://scripts/gui/upgrade_menu.gd" id="8_a8y0u"]
 [ext_resource type="AudioStream" uid="uid://bw5ivek70bqto" path="res://assets/audio/ChurchBell1.mp3" id="11_dp3eg"]
@@ -30,6 +32,14 @@ shader_parameter/dithering = true
 shader_parameter/dither_strength = 1.0
 shader_parameter/use_palette = false
 shader_parameter/color_depth = 16.0
+
+[sub_resource type="Curve3D" id="Curve3D_gqmmt"]
+closed = true
+_data = {
+"points": PackedVector3Array(-1.3964229, -0.22561741, 0.6997719, 1.3964229, 0.22561741, -0.6997719, 3.8944244, 1.0002441, -38.241924, -1.9759903, -0.44022274, 0.6097145, 1.9759903, 0.44022274, -0.6097145, 14.323109, 1, -40.01588, -2.076189, 0.13260746, 1.2407722, 2.076189, -0.13260746, -1.2407722, 20.505062, 1.0025635, -48.18681, -1.5272408, -0.20843506, -1.0426521, 1.5272408, 0.20843506, 1.0426521, 29.159798, 1.0002441, -49.154423, 0.29560852, 0.15965843, -1.4515419, -0.29560852, -0.15965843, 1.4515419, 35.879314, 1, -26.845629, 0.61125183, -0.2584057, -1.3309202, -0.61125183, 0.2584057, 1.3309202, 32.49268, 1, -14.64299, 3.3913937, -0.37928975, 1.3202829, -3.3913937, 0.37928975, -1.3202829, 24.483, 1.078, -10.719, 2.6900616, -0.44821453, 0.93549347, -2.6900616, 0.44821453, -0.93549347, 15.183208, 1.0002441, -19.964846, 1.4175539, -0.10957718, 1.4288521, -1.4175539, 0.10957718, -1.4288521, 4.808277, 1.1356201, -22.70641, -0.09594488, 0.08918381, 1.7907906, 0.09594488, -0.08918381, -1.7907906, 1.798, 1.668, -30.985),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 10
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0e4v7"]
 random_pitch = 1.0656005
@@ -57,6 +67,27 @@ size = Vector2i(960, 540)
 render_target_update_mode = 4
 
 [node name="MainControl" parent="SubViewportContainer/SubViewport" unique_id=1690466147 instance=ExtResource("3_dp3eg")]
+
+[node name="MenuLookTarget" type="Marker3D" parent="SubViewportContainer/SubViewport" unique_id=278937705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.79675, 5.3774967, -30.480057)
+
+[node name="MenuCamera" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=2094855303 node_paths=PackedStringArray("path_follow", "look_target")]
+script = ExtResource("3_gqmmt")
+path_follow = NodePath("../MenuPath/PathFollow3D")
+look_target = NodePath("../MenuLookTarget")
+path_speed = 3.0
+
+[node name="MenuPath" type="Path3D" parent="SubViewportContainer/SubViewport" unique_id=1076412607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.363406, 0)
+curve = SubResource("Curve3D_gqmmt")
+debug_custom_color = Color(0.8919246, 0.000389089, 0.8375722, 1)
+
+[node name="PathFollow3D" type="PathFollow3D" parent="SubViewportContainer/SubViewport/MenuPath" unique_id=385743780]
+transform = Transform3D(0.44801044, -0.12781155, -0.88483965, 0, 0.9897214, -0.14296186, 0.89402294, 0.064048596, 0.44340855, 3.8944244, 1.0002441, -38.241924)
+
+[node name="StartMenu" parent="." unique_id=2119345872 node_paths=PackedStringArray("menu_camera", "hud") instance=ExtResource("4_yc10j")]
+menu_camera = NodePath("../SubViewportContainer/SubViewport/MenuCamera")
+hud = NodePath("../HUD")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=142171027]
 script = ExtResource("4_a8y0u")

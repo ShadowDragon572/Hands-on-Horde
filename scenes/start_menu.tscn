@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://m3lven310q4e"]
+
+[ext_resource type="Script" uid="uid://byly3sheecdl5" path="res://scripts/gui/start_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="2_audio"]
+
+[node name="StartMenu" type="CanvasLayer" unique_id=1525374576]
+process_mode = 3
+layer = 20
+script = ExtResource("1_menu")
+
+[node name="MenuRoot" type="Control" parent="." unique_id=854211441]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Shade" type="ColorRect" parent="MenuRoot" unique_id=635941323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Margin" type="MarginContainer" parent="MenuRoot" unique_id=678436352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 140
+
+[node name="VBox" type="VBoxContainer" parent="MenuRoot/Margin" unique_id=1855203855]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 48
+
+[node name="GameTitle" type="Label" parent="MenuRoot/Margin/VBox" unique_id=72404944]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BannerLabel"
+text = "Hands-On Horde"
+
+[node name="MainPage" type="VBoxContainer" parent="MenuRoot/Margin/VBox" unique_id=1461535456]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="MenuRoot/Margin/VBox/MainPage" unique_id=1128684713]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="MenuRoot/Margin/VBox/MainPage" unique_id=782220979]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MenuRoot/Margin/VBox/MainPage" unique_id=29325263]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Quit"
+
+[node name="AudioSettings" parent="MenuRoot/Margin/VBox" unique_id=1009817639 instance=ExtResource("2_audio")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1092175107]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
