@@ -59,6 +59,8 @@ signal last_enemies_revealed
 var current_wave := 0
 var enemies_left := 0
 var enemies_defeated := 0  # Total for the whole run. Shown on the death screen.
+var run_time := 0.0  # Seconds played this run. Shown on the death screen.
+var run_over := false  # Set when the player dies, so the clock stops.
 var intermission_left := 0.0  # Above 0 = on a break.
 var waiting_for_ready := false  # True before wave 1 while the countdown is held for the player.
 var player: Node3D
@@ -97,6 +99,8 @@ func _ready() -> void:
 # This node pauses with the tree, so the countdown stops while the upgrade menu
 # or pause menu is open, and carries on from the same number after.
 func _process(delta: float) -> void:
+	if not run_over:
+		run_time += delta
 	if intermission_left > 0.0:
 		# While waiting for ready the clock doesn't run, but the UI still gets updates.
 		if not waiting_for_ready:
@@ -135,8 +139,6 @@ func _start_next_wave() -> void:
 	enemies_revealed = false
 	if wave_health_scaling.has(current_wave):
 		pass
-		# REMEMBER ME
-		#_tween_fog(target_fog_density, target_fog_light_color)
 	
 	# Hand-made waves in order, then keep repeating the last one.
 	var wave: WaveData = waves[mini(current_wave, waves.size()) - 1]

@@ -185,6 +185,8 @@ var total_souls_earned : int = 0
 var current_target: Interactable = null
 
 func _ready() -> void:
+	if not OS.is_debug_build(): can_freefly = false  # No noclip in exported builds.
+	
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x

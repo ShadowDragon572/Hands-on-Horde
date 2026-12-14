@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://r8nbbpfg7e34" path="res://materials/shaders/main.gdshader" id="1_choun"]
 [ext_resource type="Texture2D" uid="uid://d0ungybdv4tyj" path="res://assets/icons/White Crosshair.png" id="2_tipki"]
 [ext_resource type="Script" uid="uid://cuxpg2ibbcm7k" path="res://scripts/gui/hit_marker.gd" id="3_85g3d"]
-[ext_resource type="PackedScene" uid="uid://bx34vascwdaen" path="res://scenes/main_level_2.tscn" id="3_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://bx34vascwdaen" path="res://scenes/main_level.tscn" id="3_dp3eg"]
 [ext_resource type="Script" uid="uid://d1nc3q84d10n8" path="res://scripts/menu_camera.gd" id="3_gqmmt"]
 [ext_resource type="Script" uid="uid://db87ra3nimnw2" path="res://scripts/gui/hud.gd" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://cqwcw8pitw2bg" path="res://scripts/gui/wave_hud.gd" id="4_choun"]
@@ -18,7 +18,7 @@
 [ext_resource type="Theme" uid="uid://k3sk1hccacwc" path="res://assets/theme/main_theme.tres" id="17_dp3eg"]
 [ext_resource type="Script" uid="uid://b6jftt6ked7w7" path="res://scripts/gui/hint_label.gd" id="18_0ld40"]
 [ext_resource type="Script" uid="uid://dmgkufwsy6i1w" path="res://scripts/gui/interact_popup.gd" id="18_dp3eg"]
-[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="18_pause"]
+[ext_resource type="PackedScene" uid="uid://837wvk7h1nxl" path="res://scenes/pause_menu.tscn" id="18_pause"]
 [ext_resource type="Script" uid="uid://c5l8ppsp2no8i" path="res://scripts/gui/soul_hud.gd" id="19_0ld40"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_muem4"]

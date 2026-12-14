@@ -48,7 +48,7 @@ func get_prompt() -> String:
 	if not player: return ""
 	
 	if uses_left <= 0:
-		return "Sold Out - restocks after this wave"
+		return "Sold Out - Restocks After This Wave"
 	elif _price() <= 0:
 		return "Ammo Full"
 	

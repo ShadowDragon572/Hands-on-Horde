@@ -14,7 +14,7 @@ stream_0/stream = ExtResource("1_81dic")
 
 [resource]
 script = ExtResource("3_4r6eq")
-display_name = "Smg"
+display_name = "SMG"
 icon = ExtResource("2_nuqck")
 viewmodel = ExtResource("4_81dic")
 magazine_size = 25

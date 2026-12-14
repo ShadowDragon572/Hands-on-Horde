@@ -159,13 +159,25 @@ func _on_player_died() -> void:
 	var wave_manager = get_tree().get_first_node_in_group("wave_manager")
 	var parts := PackedStringArray()
 	if wave_manager:
+		wave_manager.run_over = true  # Stop the clock.
+		parts.append("Run time %s" % _format_time(wave_manager.run_time))
 		if wave_manager.current_wave > 0:
 			parts.append("Reached wave %d" % wave_manager.current_wave)
 		else:
 			parts.append("Fell before the first wave")
-	parts.append("Total Souls earned %d" % _player.total_souls_earned)
+	parts.append("%d souls earned" % _player.total_souls_earned)
 	if wave_manager:
 		var count : int = wave_manager.enemies_defeated
 		parts.append("%d %s defeated" % [count, "enemy" if count == 1 else "enemies"])
 	summary_label.text = "   ·   ".join(parts)
 	game_over.show()
+
+
+## 754.2 seconds -> "12:34". Adds hours for very long runs: "1:02:03".
+func _format_time(seconds: float) -> String:
+	var hours := floori(seconds / 3600.0)
+	var minutes := floori(fmod(seconds, 3600.0) / 60.0)
+	var secs := floori(fmod(seconds, 60.0))
+	if hours > 0:
+		return "%d:%02d:%02d" % [hours, minutes, secs]
+	return "%d:%02d" % [minutes, secs]

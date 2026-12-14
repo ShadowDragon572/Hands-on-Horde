@@ -136,7 +136,7 @@ func _hand_status(player: Player, side: Hand.Slot) -> String:
 	if weapon.kind == WeaponData.Kind.MELEE:
 		return "Owned"
 	if hand.is_full():
-		return "Ammo full"
+		return "Ammo Full"
 	return "Ammo %d" % weapon.refill_cost
 
 
@@ -154,7 +154,7 @@ func get_prompt() -> String:
 		return ""
 	var player : Player = get_tree().get_first_node_in_group("player")
 	if player == null:
-		return "%s - %d souls" % [weapon.display_name, weapon.cost]
+		return "%s - %d Souls" % [weapon.display_name, weapon.cost]
 
 	if weapon.two_handed:
 		# Two-handed weapons only use the right-hand key, but fill both hands.

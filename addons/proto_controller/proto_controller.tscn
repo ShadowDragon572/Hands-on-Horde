@@ -38,6 +38,7 @@ stream_1/stream = ExtResource("11_ue3g7")
 [node name="ProtoController" type="CharacterBody3D" unique_id=515350423 groups=["player"]]
 collision_mask = 9
 script = ExtResource("1_ucva2")
+can_freefly = true
 souls = 0
 pickup_sound = ExtResource("2_ue3g7")
 

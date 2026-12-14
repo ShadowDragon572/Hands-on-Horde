@@ -26,6 +26,7 @@ func refresh() -> void:
 		["Crouch", UIKit.key_text("crouch")],
 		["Fire left / right hand", "%s / %s" % [UIKit.key_text("fire_left"), UIKit.key_text("fire_right")]],
 		["Reload left / right hand", "%s / %s" % [UIKit.key_text("reload_left"), UIKit.key_text("reload_right")]],
+		["Buy / use (right / left hand)", "%s / %s" % [UIKit.key_text("interact"), UIKit.key_text("interact_alt")]],
 		["Ready for next wave", UIKit.key_text("ready_wave")],
 		["Pause", "Esc"],
 	]
