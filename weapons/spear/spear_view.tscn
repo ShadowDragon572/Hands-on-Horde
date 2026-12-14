@@ -73,7 +73,3 @@ shadow_mesh = SubResource("ArrayMesh_ic3qm")
 [node name="Spear" type="MeshInstance3D" parent="." unique_id=518379504]
 transform = Transform3D(-1.9696153, -0.34729657, 0, 0.34729657, -1.9696153, 0, 0, 0, 2, 0.16038176, 0.9784212, 0)
 mesh = SubResource("ArrayMesh_alt3j")
-
-[node name="Spear2" type="MeshInstance3D" parent="." unique_id=876208412]
-transform = Transform3D(1.0000001, -1.7320505, 0, 1.7320505, 1.0000001, 0, 0, 0, 2, 0.16038176, 3.071335, 0)
-mesh = SubResource("ArrayMesh_alt3j")
