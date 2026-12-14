@@ -293,7 +293,13 @@ func collect_souls(amount: int) -> void:
 func _handle_weapon_input() -> void:
 	if is_dead or not mouse_captured:
 		return
-
+	
+	if Input.is_action_just_pressed("drop_weapon"):
+		for hand in [hand_right, hand_left]:
+			var w : WeaponData = hand.weapon
+			if w and w.kind == WeaponData.Kind.GUN and w.current_ammo <= 0 and w.reserve_ammo <= 0:
+				loadout.equip(hand.side, null)  # null = back to fists
+	
 	if loadout.is_two_handed():
 		# One weapon, both hands: either button fires it, either key reloads it.
 		var held := Input.is_action_pressed("fire_left") or Input.is_action_pressed("fire_right")

@@ -32,6 +32,19 @@ var floor_point : Vector3
 var bob_time : float = 0.0
 var cooldown_left : float = 0.0
 
+func _ready() -> void:
+	super()
+	# Ground enemies pass under floaters instead of piling up against them.
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		_ignore_enemy(enemy)
+	get_tree().node_added.connect(func(node): if node is Enemy: _ignore_enemy.call_deferred(node))
+
+func _ignore_enemy(enemy: Node) -> void:
+	if enemy == self or not is_instance_valid(enemy): return
+	if enemy.get_script() == get_script(): return  # Floaters still bump into each other.
+	add_collision_exception_with(enemy)
+	enemy.add_collision_exception_with(self)
+
 func _physics_process(delta: float) -> void:
 	cooldown_left -= delta
 	super(delta)

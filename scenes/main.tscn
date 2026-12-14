@@ -310,6 +310,13 @@ focus_mode = 0
 theme_type_variation = &"BigButton"
 text = "Restart"
 
+[node name="MainMenuButton" type="Button" parent="HUD/HealthHUD/GameOver/CenterContainer/Panel/VBoxContainer" unique_id=148833961]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BigButton"
+text = "Main Menu"
+
 [node name="QuitButton" type="Button" parent="HUD/HealthHUD/GameOver/CenterContainer/Panel/VBoxContainer" unique_id=1864156405]
 unique_name_in_owner = true
 layout_mode = 2

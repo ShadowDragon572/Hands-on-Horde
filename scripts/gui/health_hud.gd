@@ -41,6 +41,7 @@ var _box_rest_position : Vector2
 @onready var damage_flash : ColorRect = %DamageFlash
 @onready var game_over : Control = %GameOver
 @onready var restart_button : Button = %RestartButton
+@onready var main_menu_button : Button = %MainMenuButton
 @onready var quit_button : Button = %QuitButton
 @onready var summary_label : Label = %SummaryLabel
 @onready var stamina_bar : Control = %StaminaBar
@@ -52,6 +53,10 @@ func _ready() -> void:
 	game_over.hide()
 	damage_flash.color.a = 0.0
 	restart_button.pressed.connect(func():
+		Areas.reset()
+		get_tree().reload_current_scene())
+	main_menu_button.pressed.connect(func():
+		preload("res://scripts/gui/start_menu.gd")._has_started = false  # Show the title again.
 		Areas.reset()
 		get_tree().reload_current_scene())
 	quit_button.pressed.connect(func(): get_tree().quit())

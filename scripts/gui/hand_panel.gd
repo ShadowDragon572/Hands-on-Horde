@@ -13,6 +13,7 @@ const MELEE_TEXT_COLOR := Color(1, 1, 1, 0.55)
 var _reload_tween : Tween
 var _weapon : WeaponData  # What this hand holds, so the key hint knows if it can reload.
 var _two_handed : bool = false
+var _empty := false
 
 @onready var icon : TextureRect = %Icon
 @onready var name_label : Label = %NameLabel
@@ -45,6 +46,7 @@ func bind(hand: Hand, loadout: Loadout) -> void:
 
 
 func _on_weapon_changed(weapon: WeaponData) -> void:
+	_empty = false
 	_on_reload_finished()
 	_weapon = weapon
 	_update_keys()
@@ -72,7 +74,9 @@ func _on_ammo_changed(current: int, max_ammo: int, reserve: int) -> void:
 		ammo_label.text = "%d / %d" % [current, reserve]
 	# Turn red when the magazine is nearly empty.
 	ammo_label.modulate = LOW_AMMO_COLOR if current * 4 <= max_ammo else Color.WHITE
-
+	
+	_empty = current == 0 and reserve == 0
+	_update_keys()
 
 func _on_reload_started(duration: float) -> void:
 	_show_reload_bar(true)
@@ -117,6 +121,10 @@ func _update_keys() -> void:
 	else:
 		fire = UIKit.key_text("fire_right")
 		reload = UIKit.key_text("reload_right")
+
+	if _empty:
+		keys_label.text = "Press %s to drop" % UIKit.key_text("drop_weapon")
+		return
 
 	if _weapon and _weapon.kind == WeaponData.Kind.GUN:
 		keys_label.text = "%s  ·  reload %s" % [fire, reload]

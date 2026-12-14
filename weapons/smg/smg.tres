@@ -26,6 +26,6 @@ fire_sound = SubResource("AudioStreamRandomizer_tsb7k")
 reload_sound = ExtResource("2_1l33o")
 fire_volume_db = 2.0
 cost = 1400
-refill_cost = 450
+refill_cost = 700
 pedestal_scale = 0.8
 metadata/_custom_type_script = "uid://yhsqcd421qy0"

@@ -4958,7 +4958,7 @@ swell_time = 1.0
 
 [node name="WeaponBuy3" parent="NavigationRegion3D/WeaponBuys" unique_id=1849829482 instance=ExtResource("40_2kr1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.85065, 10.771249, -84.251656)
-weapon = ExtResource("43_lacsb")
+weapon = ExtResource("44_ax0od")
 beam_range = 25.0
 beam_height = 10.0
 beam_color = Color(0.85, 0.45, 1, 0.35)
@@ -4967,7 +4967,7 @@ swell_time = 1.0
 
 [node name="WeaponBuy4" parent="NavigationRegion3D/WeaponBuys" unique_id=1380788704 instance=ExtResource("40_2kr1m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.896935, 1.5914915, -65.870605)
-weapon = ExtResource("44_ax0od")
+weapon = ExtResource("43_lacsb")
 beam_range = 25.0
 beam_height = 25.0
 beam_color = Color(0.85, 0.45, 1, 0.35)
@@ -5014,32 +5014,26 @@ swell_time = 1.0
 
 [node name="AmmoVending" parent="NavigationRegion3D/AmmoVendings" unique_id=759538007 instance=ExtResource("49_gfodc")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.41507, 0.9867879, -35.68663)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="AmmoVending2" parent="NavigationRegion3D/AmmoVendings" unique_id=72267175 instance=ExtResource("49_gfodc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.166134, 18.333822, 53.24043)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="AmmoVending6" parent="NavigationRegion3D/AmmoVendings" unique_id=892197633 instance=ExtResource("49_gfodc")]
 transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, -47.7356, 2.7977753, 48.65237)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="AmmoVending3" parent="NavigationRegion3D/AmmoVendings" unique_id=1231471809 instance=ExtResource("49_gfodc")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 56.486397, 3.1344132, -10.040232)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="AmmoVending4" parent="NavigationRegion3D/AmmoVendings" unique_id=1781850844 instance=ExtResource("49_gfodc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.4909585, 1.008917, -111.41887)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="AmmoVending5" parent="NavigationRegion3D/AmmoVendings" unique_id=114811236 instance=ExtResource("49_gfodc")]
 transform = Transform3D(-0.7220976, 0, 0.69179124, 0, 1, 0, -0.69179124, 0, -0.7220976, -64.81138, 21.970812, -74.118256)
-markup = 1.5
 uses_per_wave = 2
 
 [node name="Gates" type="Node3D" parent="." unique_id=1233974365]
