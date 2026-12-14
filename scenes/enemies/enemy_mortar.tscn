@@ -4,12 +4,32 @@
 [ext_resource type="PackedScene" uid="uid://1v7m7oe886be" path="res://scenes/enemies/mortar_strike.tscn" id="2_xo7sy"]
 [ext_resource type="AudioStream" uid="uid://cbixag53s8i17" path="res://assets/audio/mortar_launch.mp3" id="3_x84cr"]
 [ext_resource type="AudioStream" uid="uid://c4wm82jbcwdc7" path="res://assets/audio/mortar_load.ogg" id="4_e7jha"]
+[ext_resource type="Texture2D" uid="uid://dg1aoc34oqj0b" path="res://assets/PSX Textures/512x512/Tile/PTP-Tile_06-512x512.png" id="5_xo7sy"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5ro2l"]
 radius = 1.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x84cr"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+grow = true
+grow_amount = 0.03
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xn734"]
+next_pass = SubResource("StandardMaterial3D_x84cr")
 albedo_color = Color(0.41950938, 0.076715685, 0.12008364, 1)
+albedo_texture = ExtResource("5_xo7sy")
+uv1_scale = Vector3(1.57, 1.57, 1.57)
+uv1_triplanar = true
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.03
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_5ro2l"]
 material = SubResource("StandardMaterial3D_xn734")
@@ -26,6 +46,7 @@ height = 0.7897461
 [node name="EnemyMortar" type="CharacterBody3D" unique_id=362886816]
 script = ExtResource("1_osghh")
 strike_scene = ExtResource("2_xo7sy")
+fire_range = 80.0
 launch_sound = ExtResource("3_x84cr")
 max_health = 120
 soul_value = 300
@@ -39,11 +60,11 @@ shape = SubResource("CylinderShape3D_5ro2l")
 unique_name_in_owner = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=48528321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.8316758e-09, -0.45, 0.06478119)
 mesh = SubResource("CylinderMesh_5ro2l")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Visual" unique_id=1496821428]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0.38776892, 0.06478119)
+transform = Transform3D(-1, 6.181724e-08, 6.181724e-08, 0, 0.70710677, -0.70710677, -8.742278e-08, -0.70710677, -0.70710677, 2.8316758e-09, 0.38776892, 0)
 mesh = SubResource("CylinderMesh_dlkbb")
 
 [node name="Flash" type="OmniLight3D" parent="." unique_id=1529835766]

@@ -14,6 +14,9 @@ static var _has_started := false
 ## The HUD CanvasLayer in main.tscn.
 @export var hud : CanvasLayer
 @export var fade_time := 0.8
+@export var music_fade_in := 2.5
+
+var _music_tween : Tween
 
 var _player
 var _game_camera : Camera3D
@@ -21,9 +24,8 @@ var _game_camera : Camera3D
 @onready var menu_root : Control = %MenuRoot
 @onready var main_page : Control = %MainPage
 @onready var settings_page : AudioSettings = %AudioSettings
-@onready var title_label : Label = %GameTitle
 @onready var fade : ColorRect = %Fade
-
+@onready var menu_music : AudioStreamPlayer = get_node_or_null("MenuMusic")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -35,7 +37,6 @@ func _ready() -> void:
 		queue_free()
 		return
 
-	title_label.text = ProjectSettings.get_setting("application/config/name", "Project Horde")
 	%PlayButton.pressed.connect(_on_play)
 	%SettingsButton.pressed.connect(_show_settings.bind(true))
 	%QuitButton.pressed.connect(func(): get_tree().quit())
@@ -44,7 +45,13 @@ func _ready() -> void:
 	fade.color.a = 0.0
 	# Deferred so it runs after every _ready, including the player capturing the mouse.
 	_open.call_deferred()
-
+	
+	var logo : TextureRect = $MenuRoot/Margin/VBox/TitleImage
+	logo.pivot_offset = logo.custom_minimum_size / 2.0
+	var pulse := create_tween().set_loops()
+	pulse.tween_property(logo, "scale", Vector2(1.03, 1.03), 1.6).set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(logo, "scale", Vector2.ONE, 1.6).set_trans(Tween.TRANS_SINE)
+	
 
 func _open() -> void:
 	_player = get_tree().get_first_node_in_group("player")
@@ -60,7 +67,17 @@ func _open() -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	%PlayButton.grab_focus()
-
+	_fade_in_music()
+	
+func _fade_in_music() -> void:
+	if menu_music == null:
+		return
+	var target_db := menu_music.volume_db
+	menu_music.volume_db = -60.0
+	menu_music.play()
+	_music_tween = create_tween()
+	_music_tween.tween_property(menu_music, "volume_db", target_db, music_fade_in) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _show_settings(on: bool) -> void:
 	main_page.visible = not on
@@ -77,7 +94,9 @@ func _on_play() -> void:
 	tween.tween_callback(_start_game)
 	tween.tween_property(fade, "color:a", 0.0, fade_time * 0.5)
 	tween.tween_callback(queue_free)
-
+	if _music_tween: _music_tween.kill()
+	if menu_music:
+		create_tween().tween_property(menu_music, "volume_db", -60.0, fade_time)
 
 ## Runs while the screen is black, so the camera swap is hidden.
 func _start_game() -> void:

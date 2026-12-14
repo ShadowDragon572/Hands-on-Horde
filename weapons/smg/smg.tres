@@ -2,6 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://b211mgu03pnt7" path="res://assets/audio/weapons/smg/smg_shot.ogg" id="1_81dic"]
 [ext_resource type="AudioStream" uid="uid://dg6widn5qfdbd" path="res://assets/audio/pistol_reload.mp3" id="2_1l33o"]
+[ext_resource type="Texture2D" uid="uid://v2k6pkl2ctq3" path="res://assets/icons/weapon_icons/Smg_Icon.png" id="2_nuqck"]
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="3_4r6eq"]
 [ext_resource type="PackedScene" uid="uid://c2xib2e2ufy7f" path="res://weapons/smg/smg_view.tscn" id="4_81dic"]
 
@@ -14,6 +15,7 @@ stream_0/stream = ExtResource("1_81dic")
 [resource]
 script = ExtResource("3_4r6eq")
 display_name = "Smg"
+icon = ExtResource("2_nuqck")
 viewmodel = ExtResource("4_81dic")
 magazine_size = 25
 max_reserve = 100

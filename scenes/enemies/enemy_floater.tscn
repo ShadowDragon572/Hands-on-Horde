@@ -2,15 +2,36 @@
 
 [ext_resource type="Script" uid="uid://ch0qn73j6tw6t" path="res://scripts/enemies/enemy_floater.gd" id="1_qtdhc"]
 [ext_resource type="PackedScene" uid="uid://18vkopwrnlbb" path="res://scenes/enemies/enemy_projectile.tscn" id="2_8se0r"]
+[ext_resource type="AudioStream" uid="uid://cghdtvcsek604" path="res://assets/audio/floater_shot.ogg" id="3_7rwwh"]
+[ext_resource type="Texture2D" uid="uid://c7d6h4abol16a" path="res://assets/PSX Textures/512x512/Elements/PTP-Elements_04-512x512.png" id="3_88c1n"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5ro2l"]
 radius = 0.6
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xn734"]
-albedo_color = Color(0.436, 0.27999997, 1, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88c1n"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+grow = true
+grow_amount = 0.05
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rwwh"]
+next_pass = SubResource("StandardMaterial3D_88c1n")
+albedo_color = Color(0.50688, 0.3744, 0.72, 1)
+albedo_texture = ExtResource("3_88c1n")
+uv1_scale = Vector3(1.98, 1.98, 1.98)
+uv1_triplanar = true
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.05
 
 [sub_resource type="SphereMesh" id="SphereMesh_5ro2l"]
-material = SubResource("StandardMaterial3D_xn734")
+material = SubResource("StandardMaterial3D_7rwwh")
 radius = 0.6
 height = 1.2
 
@@ -24,6 +45,8 @@ soul_value = 150
 windup_time = 0.6
 recover_time = 1.5
 lean_angle = 10.0
+lunge_sound = ExtResource("3_7rwwh")
+sound_volume_db = -3.0
 speed = 5.0
 air_control = 1.0
 

@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://hvdobfci38qf" path="res://assets/audio/weapons/spear/spear_thrust.mp3" id="1_meyac"]
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_bph71"]
 [ext_resource type="AudioStream" uid="uid://drgi4fsl30ihm" path="res://assets/audio/weapons/spear/spear_stab.ogg" id="2_chcad"]
+[ext_resource type="Texture2D" uid="uid://b7m0qcihwartb" path="res://assets/icons/weapon_icons/Spear_Icon.png" id="3_chcad"]
 [ext_resource type="PackedScene" uid="uid://baklo7ooqb05d" path="res://weapons/spear/spear_view.tscn" id="3_icyn1"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rgego"]
@@ -20,6 +21,7 @@ stream_0/stream = ExtResource("2_chcad")
 [resource]
 script = ExtResource("2_bph71")
 display_name = "Spear"
+icon = ExtResource("3_chcad")
 viewmodel = ExtResource("3_icyn1")
 kind = 1
 damage = 25

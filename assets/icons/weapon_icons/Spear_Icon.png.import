@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvv83sjx1xph1"
-path="res://.godot/imported/Hand Icon.png-11757d7e3ac6f0e77a07b21985bc6fe2.ctex"
+uid="uid://b7m0qcihwartb"
+path="res://.godot/imported/Spear_Icon.png-7253ff2c1b1717c5634b7eae00e657fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapon_icons/Hand Icon.png"
-dest_files=["res://.godot/imported/Hand Icon.png-11757d7e3ac6f0e77a07b21985bc6fe2.ctex"]
+source_file="res://assets/icons/weapon_icons/Spear_Icon.png"
+dest_files=["res://.godot/imported/Spear_Icon.png-7253ff2c1b1717c5634b7eae00e657fb.ctex"]
 
 [params]
 

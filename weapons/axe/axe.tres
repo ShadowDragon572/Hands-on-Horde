@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://bvdxmdkcqqnl1" path="res://assets/audio/weapons/axe/axe_swing.mp3" id="1_xrngp"]
 [ext_resource type="PackedScene" uid="uid://dy810p3gh6qdt" path="res://weapons/axe/axe_view.tscn" id="2_hje0j"]
 [ext_resource type="AudioStream" uid="uid://dobtjny5ruwu4" path="res://assets/audio/weapons/axe/axe_impact.ogg" id="2_yohlu"]
+[ext_resource type="Texture2D" uid="uid://dndojj212jbe" path="res://assets/icons/weapon_icons/Axe_Icon.png" id="3_yohlu"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0xf72"]
 random_pitch = 1.0905077
@@ -14,6 +15,7 @@ stream_0/stream = ExtResource("2_yohlu")
 [resource]
 script = ExtResource("1_oq18j")
 display_name = "Axe"
+icon = ExtResource("3_yohlu")
 viewmodel = ExtResource("2_hje0j")
 kind = 1
 damage = 30

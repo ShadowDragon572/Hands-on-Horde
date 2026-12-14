@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://u7noksb2fnfv" path="res://assets/audio/footsteps/footstep_concrete_002.ogg" id="6_hkm2r"]
 [ext_resource type="AudioStream" uid="uid://bdeneg81bkutj" path="res://assets/audio/footsteps/footstep_concrete_003.ogg" id="7_f8u6e"]
 [ext_resource type="AudioStream" uid="uid://dat670vg3i1vp" path="res://assets/audio/footsteps/footstep_concrete_004.ogg" id="8_5xx5m"]
+[ext_resource type="Texture2D" uid="uid://csec76axnh5js" path="res://assets/PSX Textures/512x512/Metal/PTP-Metal_05-512x512.png" id="9_j5lgl"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jkrll"]
 random_pitch = 1.0643702
@@ -19,8 +20,30 @@ stream_2/stream = ExtResource("6_hkm2r")
 stream_3/stream = ExtResource("7_f8u6e")
 stream_4/stream = ExtResource("8_5xx5m")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5lgl"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ro2l"]
-albedo_color = Color(0.38886344, 0.66170853, 0, 1)
+next_pass = SubResource("StandardMaterial3D_j5lgl")
+albedo_color = Color(0.4083334, 0.56, 0.19600001, 1)
+albedo_texture = ExtResource("9_j5lgl")
+uv1_triplanar = true
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.02
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xo7sy"]
+bottom_radius = 0.7
+height = 0.10644531
 
 [node name="EnemyTrapper" unique_id=124476408 instance=ExtResource("1_vuhg8")]
 script = ExtResource("2_2aguy")
@@ -41,3 +64,8 @@ shortcut_ratio = 1.5
 
 [node name="MeshInstance3D" parent="Visual" parent_id_path=PackedInt32Array(1366722788) index="0" unique_id=2003102005]
 material_override = SubResource("StandardMaterial3D_5ro2l")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Visual" parent_id_path=PackedInt32Array(1366722788) index="1" unique_id=274526152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8408583, 0)
+material_override = SubResource("StandardMaterial3D_5ro2l")
+mesh = SubResource("CylinderMesh_xo7sy")

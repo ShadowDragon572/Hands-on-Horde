@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://74oua4v3gqh1" path="res://assets/audio/weapons/cudgel/cudgel_hit-02.ogg" id="3_2picr"]
 [ext_resource type="PackedScene" uid="uid://c8utu4m2fxs41" path="res://weapons/cudgel/cudgel_view.tscn" id="3_kg16l"]
 [ext_resource type="AudioStream" uid="uid://d34pftrijecto" path="res://assets/audio/weapons/cudgel/cudgel_hit-03.ogg" id="4_ilnae"]
+[ext_resource type="Texture2D" uid="uid://bidafkh3bswo6" path="res://assets/icons/weapon_icons/Cudgel_Icon.png" id="5_nlndk"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ggri2"]
 random_pitch = 1.0905077
@@ -24,6 +25,7 @@ stream_2/stream = ExtResource("4_ilnae")
 [resource]
 script = ExtResource("2_soxcf")
 display_name = "Cudgel"
+icon = ExtResource("5_nlndk")
 viewmodel = ExtResource("3_kg16l")
 kind = 1
 damage = 45

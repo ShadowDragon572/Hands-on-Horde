@@ -13,8 +13,8 @@ var _player
 @onready var main_buttons : Control = %MainButtons
 @onready var controls_box : Control = %ControlsBox
 @onready var controls_list = %ControlsList
+@onready var audio_settings : AudioSettings = %AudioSettings
 @onready var title : Label = %Title
-
 
 func _ready() -> void:
 	# Keep running while the tree is paused, or we couldn't unpause.
@@ -24,8 +24,11 @@ func _ready() -> void:
 	%ControlsButton.pressed.connect(_show_controls.bind(true))
 	%BackButton.pressed.connect(_show_controls.bind(false))
 	%QuitButton.pressed.connect(func(): get_tree().quit())
+	%SettingsButton.pressed.connect(_show_settings.bind(true))
+	audio_settings.back_pressed.connect(_show_settings.bind(false))
+	
 	_player = get_tree().get_first_node_in_group("player")
-
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
@@ -54,6 +57,7 @@ func _can_pause() -> bool:
 
 func pause() -> void:
 	_show_controls(false)
+	_show_settings(false)
 	show()
 	get_tree().paused = true
 	if _player:
@@ -75,3 +79,9 @@ func _show_controls(on: bool) -> void:
 	title.text = "Controls" if on else "Paused"
 	if on:
 		controls_list.refresh()
+		
+func _show_settings(on: bool) -> void:
+	main_buttons.visible = not on
+	audio_settings.visible = on
+	# The panel has its own "Settings" heading, so hide "Paused" behind it.
+	title.visible = not on

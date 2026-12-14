@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://byly3sheecdl5" path="res://scripts/gui/start_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="2_audio"]
+[ext_resource type="Texture2D" uid="uid://d1x1bcrrdampu" path="res://assets/icons/Title_Image.png" id="2_m7x51"]
+[ext_resource type="AudioStream" uid="uid://b51kv02ykbogh" path="res://assets/audio/ambiance/menu_dark_voice_drone_01_loop.ogg" id="4_h61rw"]
 
 [node name="StartMenu" type="CanvasLayer" unique_id=1525374576]
 process_mode = 3
@@ -47,11 +49,13 @@ size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 48
 
-[node name="GameTitle" type="Label" parent="MenuRoot/Margin/VBox" unique_id=72404944]
-unique_name_in_owner = true
+[node name="TitleImage" type="TextureRect" parent="MenuRoot/Margin/VBox" unique_id=1189170625]
+texture_filter = 1
+custom_minimum_size = Vector2(960, 160.495)
 layout_mode = 2
-theme_type_variation = &"BannerLabel"
-text = "Hands-On Horde"
+texture = ExtResource("2_m7x51")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="MainPage" type="VBoxContainer" parent="MenuRoot/Margin/VBox" unique_id=1461535456]
 unique_name_in_owner = true
@@ -93,3 +97,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1115829025]
+stream = ExtResource("4_h61rw")
+volume_db = -10.0
+bus = &"Music"

@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://uyxh5u4emirm" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128.ogg" id="1_tsrsx"]
 [ext_resource type="AudioStream" uid="uid://dauy23pm0aboi" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128 2.ogg" id="2_skltp"]
 [ext_resource type="AudioStream" uid="uid://bygghh72re0fh" path="res://assets/audio/weapons/fists/Fight, Impact, Punch, Body SND14128 1.ogg" id="3_xlxki"]
-[ext_resource type="Texture2D" uid="uid://bvv83sjx1xph1" path="res://assets/weapon_icons/Hand Icon.png" id="5_xlxki"]
+[ext_resource type="Texture2D" uid="uid://bvv83sjx1xph1" path="res://assets/icons/weapon_icons/Hand Icon.png" id="5_xlxki"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l4wg4"]
 random_pitch = 1.0717734

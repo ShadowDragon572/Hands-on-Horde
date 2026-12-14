@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://brbo7sjupv741" path="res://assets/audio/weapons/knife/knife_whoosh.mp3" id="1_l4wg4"]
 [ext_resource type="Script" uid="uid://yhsqcd421qy0" path="res://weapons/weapon_data.gd" id="2_5pdr4"]
 [ext_resource type="AudioStream" uid="uid://dd2tfjdtkv8wv" path="res://assets/audio/weapons/knife/knife_stab.ogg" id="2_j82i2"]
+[ext_resource type="Texture2D" uid="uid://duso8wlml71ub" path="res://assets/icons/weapon_icons/Knife_Icon.png" id="3_74bkl"]
 [ext_resource type="PackedScene" uid="uid://dagkqf86urcx5" path="res://weapons/knife/knife_view.tscn" id="3_l4wg4"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j82i2"]
@@ -19,6 +20,7 @@ stream_0/stream = ExtResource("2_j82i2")
 [resource]
 script = ExtResource("2_5pdr4")
 display_name = "Knife"
+icon = ExtResource("3_74bkl")
 viewmodel = ExtResource("3_l4wg4")
 kind = 1
 damage = 20
