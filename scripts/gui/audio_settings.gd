@@ -23,7 +23,6 @@ const BUSES : Array[String] = ["Master", "Music", "SFX"]
 	"SFX": %SFXValue,
 }
 
-
 func _ready() -> void:
 	# Menus run while the game is paused, so this has to keep processing.
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -32,13 +31,19 @@ func _ready() -> void:
 		slider.min_value = 0.0
 		slider.max_value = 1.0
 		slider.step = 0.05
-		slider.value = get_volume(bus_name)
-		_update_label(bus_name, slider.value)
 		slider.value_changed.connect(_on_slider_changed.bind(bus_name))
 		# Play a test sound when you let go of the slider, so you hear the new level.
 		slider.drag_ended.connect(func(_changed): _play_test_sound(bus_name))
 	%BackButton.pressed.connect(_on_back)
+	visibility_changed.connect(_refresh)  # Re-read the volumes every time the page opens.
+	_refresh()
 
+## Shows the current bus volumes, without triggering a save.
+func _refresh() -> void:
+	for bus_name in BUSES:
+		var slider : HSlider = _sliders[bus_name]
+		slider.set_value_no_signal(get_volume(bus_name))
+		_update_label(bus_name, slider.value)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Esc backs out of settings like the Back button.
@@ -50,7 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_slider_changed(value: float, bus_name: String) -> void:
 	set_volume(bus_name, value)
 	_update_label(bus_name, value)
-
+	save_settings()
 
 func _on_back() -> void:
 	save_settings()
