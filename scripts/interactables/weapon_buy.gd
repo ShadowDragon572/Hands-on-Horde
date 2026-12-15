@@ -181,14 +181,12 @@ func _buy(player : Player, side : Hand.Slot):
 	if hand:
 		if hand.is_full():
 			fail_sound.play()
-			print("Ammo full")
 		else:
 			if player.spend_souls(weapon.refill_cost):
 				hand.refill()
 				ammo_sound.play()
 			else:
 				fail_sound.play()
-				print("Not Enough Souls")
 	else:
 		if player.spend_souls(weapon.cost):
 			player.loadout.equip(side, weapon)
@@ -196,7 +194,6 @@ func _buy(player : Player, side : Hand.Slot):
 			_show_both_hands_tip()
 		else:
 			fail_sound.play()
-			print("Not Enough Souls")
 
 ## The first time a one-handed weapon is bought, explain that each hand buys separately.
 func _show_both_hands_tip() -> void:

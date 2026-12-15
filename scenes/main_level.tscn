@@ -5043,42 +5043,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.399548, 4.9517317, 45.01446
 door_id = &"spawn_center"
 connects = Array[StringName]([&"spawn", &"center"])
 cost = 1250
+display_name = "Center Gate"
 
 [node name="Gate2" parent="Gates" unique_id=444498351 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.752331, 4.9517317, 20.179592)
 door_id = &"center_fire"
 connects = Array[StringName]([&"center", &"fire"])
 cost = 2000
+display_name = "Fire Wing Gate"
 
 [node name="Gate3" parent="Gates" unique_id=1027586179 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58.56234, 20.13365, 20.536524)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
 cost = 2000
+display_name = "Fire Bridge Gate"
 
 [node name="Gate4" parent="Gates" unique_id=846445737 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.797586, 20.13365, 57.673286)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
 cost = 2000
+display_name = "Fire Bridge Gate"
 
 [node name="Gate5" parent="Gates" unique_id=1161897209 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.00349, 4.962596, -24.720146)
 door_id = &"center_water"
 connects = Array[StringName]([&"center", &"water"])
 cost = 2000
+display_name = "Water Wing Gate"
 
 [node name="Gate6" parent="Gates" unique_id=1838171581 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.29553, 4.962596, -2.7902904)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
 cost = 2000
+display_name = "Water Bridge Gate"
 
 [node name="Gate7" parent="Gates" unique_id=1483707073 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.531593, 10.559862, -8.6003)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
 cost = 2000
+display_name = "Water Bridge Gate"
 size = Vector3(3.2, 3, 0.8)
 
 [node name="Gate8" parent="Gates" unique_id=519855042 instance=ExtResource("38_jlw8n")]
@@ -5086,24 +5093,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.638025, 4.9462, -57.44687)
 door_id = &"center_electro"
 connects = Array[StringName]([&"center", &"electro"])
 cost = 2000
+display_name = "Electro Wing Gate"
 
 [node name="Gate9" parent="Gates" unique_id=1060243267 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.50729, 3.7804866, -92.63384)
 door_id = &"electro_water"
 connects = Array[StringName]([&"electro", &"water", &"tunnel"])
 cost = 2000
+display_name = "Tunnel Gate"
 
 [node name="Gate10" parent="Gates" unique_id=203161403 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.58252, 3.7804866, -32.133034)
 door_id = &"electro_water"
 connects = Array[StringName]([&"electro", &"water", &"tunnel"])
 cost = 2000
+display_name = "Tunnel Gate"
 
 [node name="Gate11" parent="Gates" unique_id=602097702 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20.094576, 4.1239324, -69.66209)
 door_id = &"center_air"
 connects = Array[StringName]([&"center", &"air"])
 cost = 2000
+display_name = "Air Wing Gate"
 size = Vector3(10, 6.55, 1)
 
 [node name="Gate12" parent="Gates" unique_id=509657111 instance=ExtResource("38_jlw8n")]
@@ -5111,6 +5122,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -52.
 door_id = &"air_bridge"
 connects = Array[StringName]([&"bridge", &"air", &"balcony"])
 cost = 2000
+display_name = "Air Bridge Gate"
 size = Vector3(10, 6.55, 1)
 
 [node name="Gate13" parent="Gates" unique_id=10931433 instance=ExtResource("38_jlw8n")]
@@ -5118,6 +5130,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47.
 door_id = &"air_bridge"
 connects = Array[StringName]([&"bridge", &"air", &"balcony"])
 cost = 2000
+display_name = "Air Bridge Gate"
 size = Vector3(6, 6.55, 1)
 
 [node name="ProtoController" parent="." unique_id=515350423 instance=ExtResource("1_rg8a4")]

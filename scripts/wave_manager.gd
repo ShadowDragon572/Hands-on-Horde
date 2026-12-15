@@ -8,6 +8,7 @@ var reveal_timer : Timer
 var enemies_revealed := false
 signal countdown_changed(seconds_left: float)  # Sent every frame during the break.
 signal last_enemies_revealed
+signal run_won
 
 @export_group("Fog")
 @export var world_environment : WorldEnvironment
@@ -61,9 +62,10 @@ var enemies_left := 0
 var enemies_defeated := 0  # Total for the whole run. Shown on the death screen.
 var run_time := 0.0  # Seconds played this run. Shown on the death screen.
 var run_over := false  # Set when the player dies, so the clock stops.
+var has_won := false # So the victory screen only shows once.
 var intermission_left := 0.0  # Above 0 = on a break.
 var waiting_for_ready := false  # True before wave 1 while the countdown is held for the player.
-var player: Node3D
+var player: Player
 var _recent_points: Array[Marker3D] = []  # Last few spawn points, to avoid repeats.
  
 var default_fog_density : float
@@ -96,8 +98,8 @@ func _ready() -> void:
 
 # --- BREAK TIMER ---
 
-# This node pauses with the tree, so the countdown stops while the upgrade menu
-# or pause menu is open, and carries on from the same number after.
+# This node pauses with the tree, so the countdown stops while the pause menu is open,
+# and carries on from the same number after.
 func _process(delta: float) -> void:
 	if not run_over:
 		run_time += delta
@@ -116,7 +118,7 @@ func is_on_break() -> bool:
 
 
 ## Skips the rest of the break and starts the next wave right away.
-## Does nothing mid-wave or while the game is paused (upgrade menu or pause menu open).
+## Does nothing mid-wave or while the game is paused (pause menu open).
 ## Returns true if a wave was started.
 func start_next_wave_now() -> bool:
 	if not is_on_break() or get_tree().paused:
@@ -137,8 +139,6 @@ func _start_next_wave() -> void:
  
 	current_wave += 1
 	enemies_revealed = false
-	if wave_health_scaling.has(current_wave):
-		pass
 	
 	# Hand-made waves in order, then keep repeating the last one.
 	var wave: WaveData = waves[mini(current_wave, waves.size()) - 1]
@@ -342,7 +342,33 @@ func _on_enemy_died() -> void:
 	if enemies_left <= 0:
 		_finish_wave()
  
+func get_run_summary() -> String:
+	var parts := PackedStringArray()
+	run_over = true  # Stop the clock.
+	parts.append("Run time %s" % _format_time(run_time))
+	if current_wave > 0:
+		if has_won:
+			parts.append("Survived all %d waves" % waves.size())
+			if current_wave > waves.size():
+				parts.append("Fell on endless wave %d" % (current_wave - waves.size()))
+		else:
+			parts.append("Reached wave %d" % current_wave)
+	else:
+		parts.append("Fell before the first wave")
+	parts.append("%d souls earned" % player.total_souls_earned)
+	var count : int = enemies_defeated
+	parts.append("%d %s defeated" % [count, "enemy" if count == 1 else "enemies"])
+	return "   ·   ".join(parts)
  
+## 754.2 seconds -> "12:34". Adds hours for very long runs: "1:02:03".
+func _format_time(seconds: float) -> String:
+	var hours := floori(seconds / 3600.0)
+	var minutes := floori(fmod(seconds, 3600.0) / 60.0)
+	var secs := floori(fmod(seconds, 60.0))
+	if hours > 0:
+		return "%d:%02d:%02d" % [hours, minutes, secs]
+	return "%d:%02d" % [minutes, secs]
+
 func _finish_wave() -> void:
 	reveal_timer.stop()
 	
@@ -350,6 +376,9 @@ func _finish_wave() -> void:
 		_tween_fog(default_fog_density, default_fog_light_color)
 		
 	wave_cleared.emit(current_wave)
+	if current_wave == waves.size() and not has_won and player.is_dead == false:
+		run_won.emit()
+		has_won = true
 	intermission_left = time_between_waves  # Starts the break, which leads to the next wave.
 
 func _reveal_last_enemies() -> void:

@@ -12,8 +12,9 @@ class_name Gate
 
 @onready var collision_shape_3d: CollisionShape3D = %CollisionShape3D
 @onready var csg_box_3d: CSGBox3D = $CSGBox3D
-@onready var gate_open_sound: AudioStreamPlayer3D = %GateOpenSound
 @onready var omni_light_3d: OmniLight3D = %OmniLight3D
+@onready var gate_open_sound: AudioStreamPlayer3D = %GateOpenSound
+@onready var fail_sound: AudioStreamPlayer = %FailSound
 
 func _apply_size(value: Vector3):
 	collision_shape_3d.shape.size = value
@@ -67,4 +68,4 @@ func interact(player : Player) -> void:
 	if player.spend_souls(cost):
 		Areas.open_door(door_id, connects)
 	else:
-		print("Not Enough Souls")
+		fail_sound.play()

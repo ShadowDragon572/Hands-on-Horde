@@ -42,7 +42,7 @@ var _banner_busy : bool = false # True while "WAVE N COMPLETE" is up. The prompt
 
 
 func _ready() -> void:
-		# Keep animating and reading keys while the tree is paused (upgrade menu).
+	# Keep animating and reading keys while the tree is paused (pause menu).
 	# The scene also sets this, it's repeated here so it can't get lost.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	banner.modulate.a = 0.0
@@ -69,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## The break keys only work during a break, and not while something else has the screen:
-## a paused tree (upgrade menu or pause menu) or the death screen.
+## a paused tree (pause menu) or the death screen.
 func _can_use_break_keys() -> bool:
 	if _wave_manager == null or not _wave_manager.is_on_break():
 		return false

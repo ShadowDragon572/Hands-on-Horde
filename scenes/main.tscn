@@ -9,10 +9,10 @@
 [ext_resource type="Script" uid="uid://cqwcw8pitw2bg" path="res://scripts/gui/wave_hud.gd" id="4_choun"]
 [ext_resource type="PackedScene" uid="uid://m3lven310q4e" path="res://scenes/start_menu.tscn" id="4_yc10j"]
 [ext_resource type="Script" uid="uid://dfi2nl225qujr" path="res://scripts/gui/health_hud.gd" id="6_eb6dy"]
-[ext_resource type="Script" uid="uid://882xtsg2umcf" path="res://scripts/gui/upgrade_menu.gd" id="8_a8y0u"]
 [ext_resource type="AudioStream" uid="uid://bw5ivek70bqto" path="res://assets/audio/ChurchBell1.mp3" id="11_dp3eg"]
 [ext_resource type="AudioStream" uid="uid://bg8sw2qcsp7y8" path="res://assets/audio/ChurchBell2.mp3" id="12_0ld40"]
 [ext_resource type="PackedScene" uid="uid://d37gyyijlf1ax" path="res://scenes/hand_panel.tscn" id="12_eb6dy"]
+[ext_resource type="Script" uid="uid://ctvgnthpdsaaf" path="res://scripts/gui/victory_screen.gd" id="16_gqmmt"]
 [ext_resource type="Script" uid="uid://d0b4aun46i87" path="res://scripts/gui/stamina_bar.gd" id="16_stamina"]
 [ext_resource type="PackedScene" uid="uid://b1o76h1ow8eiv" path="res://scenes/wave_banner.tscn" id="17_banner"]
 [ext_resource type="Theme" uid="uid://k3sk1hccacwc" path="res://assets/theme/main_theme.tres" id="17_dp3eg"]
@@ -326,13 +326,6 @@ text = "Quit game"
 [node name="WaveBanner" parent="HUD" unique_id=910118211 instance=ExtResource("17_banner")]
 wave_complete_sound = SubResource("AudioStreamRandomizer_0e4v7")
 
-[node name="UpgradeMenu" type="Control" parent="HUD" unique_id=813398659]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("8_a8y0u")
-
 [node name="HandPanel" parent="HUD" unique_id=2018615630 instance=ExtResource("12_eb6dy")]
 unique_name_in_owner = true
 anchors_preset = 2
@@ -361,6 +354,67 @@ grow_vertical = 0
 
 [node name="PauseMenu" parent="HUD" unique_id=420226445 instance=ExtResource("18_pause")]
 unique_name_in_owner = true
+
+[node name="Victory" type="Control" parent="HUD" unique_id=1989116859]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_gqmmt")
+
+[node name="Dim" type="ColorRect" parent="HUD/Victory" unique_id=1002421768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/Victory" unique_id=521571436]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HUD/Victory/CenterContainer" unique_id=1747438689]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Victory/CenterContainer/Panel" unique_id=2086251648]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="VictoryTitle" type="Label" parent="HUD/Victory/CenterContainer/Panel/VBoxContainer" unique_id=1136303609]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "You Survived"
+horizontal_alignment = 1
+
+[node name="VictorySummary" type="Label" parent="HUD/Victory/CenterContainer/Panel/VBoxContainer" unique_id=67918610]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reached wave 3   ·   Level 4   ·   57 enemies defeated"
+horizontal_alignment = 1
+
+[node name="KeepGoingButton" type="Button" parent="HUD/Victory/CenterContainer/Panel/VBoxContainer" unique_id=871888353]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BigButton"
+text = "Keep Going"
+
+[node name="VictoryMenuButton" type="Button" parent="HUD/Victory/CenterContainer/Panel/VBoxContainer" unique_id=1191944587]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"BigButton"
+text = "Main Menu"
 
 [node name="InteractPopup" type="Control" parent="HUD" unique_id=962984636]
 unique_name_in_owner = true

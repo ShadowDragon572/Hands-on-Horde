@@ -7,7 +7,7 @@ extends CanvasLayer
 @onready var right_panel = %HandPanel2
 @onready var pause_menu = %PauseMenu
 @onready var health_hud = $HealthHUD
-@onready var upgrade_menu = $UpgradeMenu
+@onready var victory: Control = %Victory
 
 func _ready() -> void:
 	# The player lives in main_level.tscn, so find it by group instead of an export.
@@ -23,8 +23,8 @@ func _ready() -> void:
 	right_panel.bind(player.hand_right, player.loadout)
 	pause_menu.opened.connect(_set_hud_hidden.bind(true, pause_menu))
 	pause_menu.closed.connect(_set_hud_hidden.bind(false, pause_menu))
-	upgrade_menu.opened.connect(_set_hud_hidden.bind(true, upgrade_menu))
-	upgrade_menu.closed.connect(_set_hud_hidden.bind(false, upgrade_menu))
+	victory.opened.connect(_set_hud_hidden.bind(true, victory))
+	victory.closed.connect(_set_hud_hidden.bind(false, victory))
 	# On death only the death screen stays (it lives in HealthHUD): no crosshair or ammo behind it.
 	player.died.connect(_set_hud_hidden.bind(true, health_hud))
 

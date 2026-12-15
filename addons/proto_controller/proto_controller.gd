@@ -15,7 +15,6 @@ signal stamina_changed(current: float, maximum: float)
 signal exhausted_changed(is_exhausted: bool)
 signal died
 signal souls_changed(current: int)
-signal upgrade_offered(choices: Array)
 signal enemy_hit
 signal interact_target_changed(gate: Gate)
 
@@ -125,9 +124,6 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 ## After running out, you can't sprint again until stamina is back above this.
 @export var exhausted_threshold : float = 30.0
 
-@export_group("Upgrades")
-## How many upgrades are offered.
-@export var upgrade_choices : int = 3
 
 @export_group("Currency")
 ## Soul Currency tracker
@@ -458,39 +454,6 @@ func _update_health_regen(delta : float) -> void:
 			_regen_progress -= whole        # keep the leftover fraction
 			heal(whole)
 		
-	
-# Progression
-
-func choose_upgrade(index: int) -> void:
-	if index < 0 or index >= current_choices.size():
-		return
-
-	var id: String = current_choices[index]["id"]
-	Upgrades.apply(id, self)
-	upgrade_stacks[id] = upgrade_stacks.get(id, 0) + 1
-
-	current_choices = []
-	pending_upgrades -= 1
-	if pending_upgrades > 0:
-		_offer_upgrades()
-		
-
-func _offer_upgrades() -> void:
-	var available := Upgrades.POOL.filter(_is_available)
-	available.shuffle()
-	current_choices = available.slice(0, upgrade_choices)
-
-	if current_choices.is_empty():
-		pending_upgrades = 0
-		return
-
-	upgrade_offered.emit(current_choices)
-
-
-func _is_available(upgrade: Dictionary) -> bool:
-	var max_stacks: int = upgrade.get("max_stacks", 0)
-	return max_stacks == 0 or upgrade_stacks.get(upgrade["id"], 0) < max_stacks
-
 
 func _play_pickup_sound() -> void:
 	if pickup_sound == null:
