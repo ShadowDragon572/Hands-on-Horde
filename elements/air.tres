@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ElementData" format=3 uid="uid://nruv31b7il3b"]
+
+[ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_rdj4l"]
+[ext_resource type="AudioStream" uid="uid://bbcpgyolknkjy" path="res://assets/audio/elements/air_infuse.mp3" id="1_vihwh"]
+
+[resource]
+script = ExtResource("1_rdj4l")
+kind = 2
+display_name = "Air"
+status_name = "Windswept"
+color = Color(0.7490196, 0.98039216, 0.6392157, 1)
+infuse_sound = ExtResource("1_vihwh")
+infuse_volume_db = -4.0
+duration = 2.0
+metadata/_custom_type_script = "uid://nqwiw41cej77"

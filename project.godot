@@ -36,6 +36,7 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://addons/": "gray",
 "res://assets/": "orange",
+"res://elements/": "teal",
 "res://materials/": "purple",
 "res://scenes/": "pink",
 "res://waves/": "green",

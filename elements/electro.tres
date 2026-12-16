@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElementData" format=3 uid="uid://b6jhiwft0em7u"]
+
+[ext_resource type="AudioStream" uid="uid://dc2p8uxxnnqsb" path="res://assets/audio/elements/electro_infuse.mp3" id="1_8r6uj"]
+[ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_quj3n"]
+
+[resource]
+script = ExtResource("1_quj3n")
+kind = 3
+display_name = "Electro"
+status_name = "Shocked"
+color = Color(0.92941177, 0.92941177, 0.50980395, 1)
+infuse_sound = ExtResource("1_8r6uj")
+metadata/_custom_type_script = "uid://nqwiw41cej77"

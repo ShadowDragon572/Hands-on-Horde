@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ElementData" format=3 uid="uid://x7wncoodlsql"]
+
+[ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_o2gn0"]
+[ext_resource type="AudioStream" uid="uid://pd25f8kwhkye" path="res://assets/audio/elements/water_infuse.mp3" id="1_yocpe"]
+
+[resource]
+script = ExtResource("1_o2gn0")
+kind = 1
+display_name = "Water"
+status_name = "Soaked"
+color = Color(0.2784314, 0.7490196, 0.9411765, 1)
+infuse_sound = ExtResource("1_yocpe")
+duration = 4.0
+metadata/_custom_type_script = "uid://nqwiw41cej77"

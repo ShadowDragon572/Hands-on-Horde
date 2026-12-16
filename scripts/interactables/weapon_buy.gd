@@ -140,15 +140,6 @@ func _hand_status(player: Player, side: Hand.Slot) -> String:
 	return "Ammo %d" % weapon.refill_cost
 
 
-func _icon(tex: Texture2D) -> String:
-	return "[img=%dx%d]%s[/img]" % [icon_size, icon_size, tex.resource_path]
-
-
-## A key in brackets. [lb] and [rb] print literal brackets, so "[F]" isn't read as a BBCode tag.
-func _key(action: String) -> String:
-	return "[color=#ffd56b][lb]%s[rb][/color]" % UIKit.key_text(action)
-
-
 func get_prompt() -> String:
 	if weapon == null:  # Pedestal not set up yet.
 		return ""
@@ -158,12 +149,12 @@ func get_prompt() -> String:
 
 	if weapon.two_handed:
 		# Two-handed weapons only use the right-hand key, but fill both hands.
-		return "%s\n%s%s %s %s" % [weapon.display_name, _icon(left_icon), _icon(right_icon),
-				_key("interact"), _hand_status(player, Hand.Slot.RIGHT)]
+		return "%s\n%s%s %s %s" % [weapon.display_name, UIKit.icon_tag(left_icon, icon_size), UIKit.icon_tag(right_icon, icon_size),
+				UIKit.key_tag("interact"), _hand_status(player, Hand.Slot.RIGHT)]
 
 	# Left first, so the prompt matches where your hands are on screen.
-	var left := "%s %s %s" % [_icon(left_icon), _key("interact_alt"), _hand_status(player, Hand.Slot.LEFT)]
-	var right := "%s %s %s" % [_key("interact"), _hand_status(player, Hand.Slot.RIGHT), _icon(right_icon)]
+	var left := "%s %s %s" % [UIKit.icon_tag(left_icon, icon_size), UIKit.key_tag("interact_alt"), _hand_status(player, Hand.Slot.LEFT)]
+	var right := "%s %s %s" % [UIKit.key_tag("interact"), _hand_status(player, Hand.Slot.RIGHT), UIKit.icon_tag(right_icon, icon_size)]
 	return "%s\n%s        %s" % [weapon.display_name, left, right]
 
 

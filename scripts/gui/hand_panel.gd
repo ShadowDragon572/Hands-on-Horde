@@ -3,6 +3,7 @@
 ## Fonts, sizes and the panel style come from res://assets/theme/main_theme.tres.
 extends PanelContainer
 
+const TIER_NUMERALS := ["", "I", "II", "III"]
 ## Ammo text turns this color when the magazine is nearly empty.
 const LOW_AMMO_COLOR := Color(1, 0.35, 0.3)
 ## The ammo line for melee weapons ("Melee") is drawn this faint.
@@ -17,6 +18,7 @@ var _empty := false
 
 @onready var icon : TextureRect = %Icon
 @onready var name_label : Label = %NameLabel
+@onready var element_label: Label = %ElementLabel
 @onready var ammo_label : Label = %AmmoLabel
 @onready var reload_bar : ProgressBar = %ReloadBar
 @onready var keys_label : Label = %KeysLabel
@@ -25,7 +27,7 @@ var _empty := false
 func _ready() -> void:
 	# The right panel mirrors the left one: text hugs the right edge, icon on the outside.
 	if side == Hand.Slot.RIGHT:
-		for label in [name_label, ammo_label, keys_label]:
+		for label in [name_label, element_label, ammo_label, keys_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		icon.get_parent().move_child(icon, -1)
 		icon.flip_h = true
@@ -35,6 +37,7 @@ func bind(hand: Hand, loadout: Loadout) -> void:
 	hand.ammo_changed.connect(_on_ammo_changed)
 	hand.reload_started.connect(_on_reload_started)
 	hand.reload_finished.connect(_on_reload_finished)
+	hand.element_changed.connect(_on_element_changed)
 	loadout.changed.connect(_on_loadout_changed)
 
 	_show_reload_bar(false)
@@ -42,6 +45,7 @@ func bind(hand: Hand, loadout: Loadout) -> void:
 	_on_weapon_changed(hand.weapon)
 	if hand.weapon:
 		hand.emit_ammo()
+	_on_element_changed(hand.element, hand.element_tier)
 	_on_loadout_changed(loadout.is_two_handed())
 
 
@@ -106,6 +110,14 @@ func _on_loadout_changed(two_handed: bool) -> void:
 		visible = not _two_handed
 	_update_keys()
 
+
+## "FIRE I" in the element's colour, or nothing for a hand with no element.
+func _on_element_changed(element: ElementData, tier: int) -> void:
+	element_label.visible = element != null
+	if element == null:
+		return
+	element_label.text = "%s %s" % [element.display_name.to_upper(), TIER_NUMERALS[clampi(tier, 0, 3)]]
+	element_label.modulate = element.color
 
 ## "LMB  ·  reload Q". Melee weapons (and empty hands) can't reload, so they only show the attack key.
 func _update_keys() -> void:

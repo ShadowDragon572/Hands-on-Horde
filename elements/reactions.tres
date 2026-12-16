@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ReactionSettings" format=3 uid="uid://dthgyk4s01yld"]
+
+[ext_resource type="Script" uid="uid://vbynj54nc8ht" path="res://elements/reaction_settings.gd" id="1_3guhy"]
+[ext_resource type="PackedScene" uid="uid://pu87ynaivlrq" path="res://scenes/enemies/explosion.tscn" id="1_38g6t"]
+
+[resource]
+script = ExtResource("1_3guhy")
+explosion_scene = ExtResource("1_38g6t")
+metadata/_custom_type_script = "uid://vbynj54nc8ht"

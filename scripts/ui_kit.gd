@@ -23,6 +23,17 @@ static func weapon_name(weapon: WeaponData) -> String:
 	return weapon.display_name if weapon else "Empty"
 
 
+## A key in brackets for a BBCode prompt. [lb] and [rb] print literal brackets,
+## so "[F]" isn't read as a BBCode tag.
+static func key_tag(action: StringName) -> String:
+	return "[color=#ffd56b][lb]%s[rb][/color]" % key_text(action)
+
+
+## An inline image for a BBCode prompt.
+static func icon_tag(tex: Texture2D, size: int) -> String:
+	return "[img=%dx%d]%s[/img]" % [size, size, tex.resource_path]
+
+
 ## Frees every child. They disappear at the end of the frame (queue_free), which is
 ## safe even when called from one of those children's own pressed signal.
 static func clear_children(node: Node) -> void:

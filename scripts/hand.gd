@@ -9,12 +9,19 @@ signal weapon_changed(weapon: WeaponData)
 signal ammo_changed(current: int, max_ammo: int, reserve: int)
 signal reload_started(duration: float)
 signal reload_finished
+signal element_changed(element: ElementData, tier: int)
 
 enum Slot { LEFT, RIGHT }
 
 @export var side : Slot = Slot.RIGHT
 ## Seconds to raise a weapon after equipping it. You can't fire during this.
 @export var draw_time : float = 0.2
+
+@export_group("Element")
+## The element infused into this hand. Pedestals set it, or set it here to test.
+@export var element : ElementData
+## 1 to 3. Only Tier I is sold for now.
+@export var element_tier : int = 1
 
 @export_group("Arm Animations (optional)")
 ## The AnimationPlayer that came with your arms model. Leave empty to use tweens only.
@@ -138,6 +145,11 @@ func magazine_size() -> int:
 		return 0
 	return weapon.magazine_size + player.magazine_bonus
 
+## A pedestal calls this. Replaces whatever element the hand had.
+func infuse(new_element: ElementData, tier: int = 1) -> void:
+	element = new_element
+	element_tier = tier
+	element_changed.emit(element, element_tier)
 
 # Firing
 
@@ -161,7 +173,7 @@ func try_fire(just_pressed: bool) -> void:
 	emit_ammo()
 
 	var from := _muzzle.global_position if _muzzle else global_position
-	player.fire_hitscan(weapon, from)
+	player.fire_hitscan(weapon, from, self)
 	fire_sound.play()
 	_flash_muzzle()
 	_play_recoil()
@@ -188,7 +200,7 @@ func _swing() -> void:
 	# The hit lands partway through the swing, not the moment you click.
 	await get_tree().create_timer(weapon.swing_time * hit_at, false).timeout
 	if token == _reload_token: # Still holding the same weapon?
-		var hits : int = player.melee_hit(weapon)
+		var hits : int = player.melee_hit(weapon, self)
 		if hits > 0: # Play the weapon's hit sound when at least 1 enemy is hit
 			impact_sound.play()
 			get_tree().call_group("camera_shake", "add_trauma", weapon.hit_shake)

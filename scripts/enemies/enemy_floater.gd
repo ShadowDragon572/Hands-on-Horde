@@ -93,6 +93,8 @@ func _update_chase(delta: float) -> Vector3:
 	if cooldown_left > 0.0: # Checks reload only after retreat
 		return Vector3.ZERO  # In range but reloading: hover in place.
 	
+	if status.is_blinded(): return Vector3.ZERO
+	
 	_start_windup()
 	return Vector3.ZERO
 

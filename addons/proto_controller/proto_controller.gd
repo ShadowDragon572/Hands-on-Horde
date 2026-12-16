@@ -96,9 +96,9 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 @export var input_freefly : String = "freefly"
 
 @export_group("Player-wide Weapon Bonuses")
-## Added to every weapon's damage. Upgrades raise this.
+## Added to every weapon's damage.
 @export var damage : int = 0
-## Added to every weapon's pierce. Upgrades raise this.
+## Added to every weapon's pierce.
 @export var pierce : int = 0
 ## Added to every gun's magazine size.
 @export var magazine_bonus : int = 0
@@ -127,7 +127,7 @@ const ENEMY_SPARK_COLOR := Color(1.0, 0.25, 0.2)
 
 @export_group("Currency")
 ## Soul Currency tracker
-@export var souls: int = 1000
+@export var souls: int = 0
 ## Played when an orb is collected (optional, any short blip).
 @export var pickup_sound : AudioStream
 ## Pickups within this many seconds chain into a rising pitch.
@@ -157,9 +157,6 @@ var is_exhausted : bool = false
 var _regen_wait : float = 0.0 # Counts down after sprinting stops. Regen starts at 0.
 
 
-var pending_upgrades : int = 0
-var upgrade_stacks : Dictionary = {}
-var current_choices : Array = []
 var pickup_chain : int = 0
 var last_pickup_time : float = -100.0
 
@@ -318,17 +315,16 @@ func _handle_weapon_input() -> void:
 
 ## A hand calls this when it fires a gun. The shot goes where the crosshair points,
 ## and the tracer starts at the gun's muzzle.
-func fire_hitscan(weapon: WeaponData, muzzle_position: Vector3) -> void:
-	var hit_point := _fire_hitscan(weapon.damage + damage, weapon.pierce + pierce)
+func fire_hitscan(weapon: WeaponData, muzzle_position: Vector3, hand: Hand) -> void:
+	var hit_point := _fire_hitscan(weapon.damage + damage, weapon.pierce + pierce, hand.element)
 	_spawn_tracer(muzzle_position, hit_point)
-
 
 ## A hand calls this partway through a melee swing.
 ## Hits everything that can take damage in a capsule that runs from the camera
 ## straight out to melee_range, melee_radius wide.
 ## (It used to be a single ball at the far end of the reach, which left a dead zone
 ## up close: with a 4 m axe, anything nearer than about 2.5 m couldn't be hit.)
-func melee_hit(weapon: WeaponData) -> int:
+func melee_hit(weapon: WeaponData, hand: Hand) -> int:
 	var shape := CapsuleShape3D.new()
 	shape.radius = weapon.melee_radius
 	# A capsule's height is end to end, round caps included, so this reaches exactly
@@ -353,13 +349,17 @@ func melee_hit(weapon: WeaponData) -> int:
 		if target in already_hit or not target.has_method("take_damage"):
 			continue
 		already_hit.append(target)
+		_apply_element(target, hand.element, forward)
 		target.take_damage(weapon.damage + damage)
 		enemy_hit.emit()
-		_spawn_impact(target.global_position + Vector3.UP, -forward, ENEMY_SPARK_COLOR)
+		var spark_color = ENEMY_SPARK_COLOR
+		if hand.element:
+			spark_color = hand.element.color
+		_spawn_impact(target.global_position + Vector3.UP, -forward, spark_color)
 	
 	return already_hit.size()
 
-func _fire_hitscan(shot_damage: int, shot_pierce: int) -> Vector3:
+func _fire_hitscan(shot_damage: int, shot_pierce: int, element: ElementData) -> Vector3:
 	var space := get_world_3d().direct_space_state
 	var origin := ray_cast_3d.global_position
 	var end := ray_cast_3d.to_global(ray_cast_3d.target_position)
@@ -382,9 +382,13 @@ func _fire_hitscan(shot_damage: int, shot_pierce: int) -> Vector3:
 		var collider = result["collider"]
 
 		if collider and collider.has_method("take_damage"):
+			_apply_element(collider, element, (end - origin).normalized())
 			collider.take_damage(shot_damage)
 			enemy_hit.emit()
-			_spawn_impact(point, normal, ENEMY_SPARK_COLOR)
+			var spark_color = ENEMY_SPARK_COLOR
+			if element:
+				spark_color = element.color
+			_spawn_impact(point, normal, spark_color)
 			enemies_hit += 1
 			if enemies_hit > shot_pierce:
 				return point
@@ -395,6 +399,12 @@ func _fire_hitscan(shot_damage: int, shot_pierce: int) -> Vector3:
 
 	return end
 
+## Puts the hand's element on whatever was hit. Runs before the damage, so even
+## the killing hit counts (zone charging will need that later).
+## Mines and walls don't have apply_element(), so they're skipped.
+func _apply_element(target: Object, element: ElementData, push_dir: Vector3) -> void:
+	if element and target.has_method("apply_element"):
+		target.apply_element(element, push_dir)
 
 func _spawn_impact(point: Vector3, normal: Vector3, tint: Color) -> void:
 	var sparks = IMPACT_SPARKS.instantiate()

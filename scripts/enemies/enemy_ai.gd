@@ -15,6 +15,10 @@ enum State { CHASE, WINDUP, LUNGE, RECOVER }
 @export_group("Rewards")
 @export var soul_value : int = 100
  
+@export_group("Elements")
+## How much Air knockback this enemy takes. 0 = can't be moved, 1 = full.
+@export_range(0.0, 1.0) var knockback_taken : float = 1.0
+
 @export_group("Attack")
 ## Start winding up once the player is this close (flat distance, ignoring height).
 @export var lunge_range : float = 4.0
@@ -128,6 +132,8 @@ var wedged_timer : float = 0.0
 ## Where we were when stuck_timer last reset. Progress is measured from here.
 var stuck_anchor : Vector3
 
+var status: StatusEffects
+
 var state : State = State.CHASE
 ## Counts down the time left in the current state (windup, lunge, recover).
 var state_timer : float = 0.0
@@ -159,6 +165,11 @@ func _ready() -> void:
 	target = get_tree().get_first_node_in_group("player")
 	navigation_agent_3d.link_reached.connect(_on_link_reached)
 	_setup_hit_flash()
+	
+	status = StatusEffects.new()
+	status.enemy = self  # Set before add_child, so its _ready() can use it.
+	add_child(status)
+	
 	sfx = AudioStreamPlayer3D.new()
 	sfx.max_polyphony = 2  # A beep can start before the previous one ends.
 	sfx.bus = &"SFX"  # Runs through the lo-fi filter. Falls back to Master if there's no SFX bus.
@@ -181,7 +192,15 @@ func _physics_process(delta: float) -> void:
  
 	if target.get("is_dead"):
 		return
- 
+ 	
+	# Shocked: frozen in place, but still falls and slides to a stop.
+	# The state timers don't tick, so a windup or lunge carries on after the stun.
+	if status.is_stunned():
+		_apply_gravity(delta)
+		_apply_movement(Vector3.ZERO, delta)
+		move_and_slide()
+		return
+	
 	jump_timer -= delta
 	shortcut_timer -= delta
 	state_timer -= delta
@@ -234,8 +253,9 @@ func _update_chase(delta: float) -> Vector3:
  
  
 func _can_start_windup() -> bool:
-	if not is_on_floor():
-		return false
+	if status.is_blinded(): return false
+	
+	if not is_on_floor(): return false
  
 	var to_player := target.global_position - global_position
 	if absf(to_player.y) > max_height_difference:
@@ -279,8 +299,8 @@ func _release_attack() -> void:
  
  
 func _update_lunge() -> void:
-	velocity.x = lunge_dir.x * lunge_speed
-	velocity.z = lunge_dir.z * lunge_speed
+	velocity.x = lunge_dir.x * lunge_speed * status.speed_multiplier()
+	velocity.z = lunge_dir.z * lunge_speed * status.speed_multiplier()
  
 	if not has_hit and global_position.distance_to(target.global_position) <= hit_range:
 		has_hit = true
@@ -429,7 +449,7 @@ func _apply_gravity(delta: float) -> void:
 		fall_time = 0.0
 		return
  
-	var gravity := get_gravity() * gravity_scale
+	var gravity := get_gravity() * gravity_scale * status.gravity_multiplier()
  
 	# Falling: gravity gets stronger the longer we've been falling.
 	if velocity.y < 0.0:
@@ -442,7 +462,7 @@ func _apply_gravity(delta: float) -> void:
  
  
 func _apply_movement(move_dir: Vector3, delta: float) -> void:
-	var target_velocity := move_dir * speed * speed_multiplier
+	var target_velocity := move_dir * speed * speed_multiplier * status.speed_multiplier()
  
 	var rate := ground_acceleration if move_dir else ground_deceleration
 	if not is_on_floor():
@@ -573,6 +593,11 @@ func take_damage(amount: int = 1, rewarded: bool = true) -> void:
 	else:
 		_play_hit_flash()
  
+## The player's hits call this before take_damage() when the hand has an element.
+func apply_element(element: ElementData, push_dir: Vector3) -> void:
+	if is_dead:
+		return
+	status.apply(element, push_dir)
  
 func _spawn_damage_number(amount: int) -> void:
 	var number = DAMAGE_NUMBER.instantiate()

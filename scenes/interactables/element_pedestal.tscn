@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dpconjjr5vxhd"]
+
+[ext_resource type="Script" uid="uid://bmg6lwah7y84t" path="res://scripts/interactables/element_pedestal.gd" id="1_eii23"]
+[ext_resource type="Texture2D" uid="uid://biy87qq15tae1" path="res://assets/icons/hand_left.png" id="2_eii23"]
+[ext_resource type="Texture2D" uid="uid://c8ti6escux45e" path="res://assets/icons/hand_right.png" id="3_lou43"]
+[ext_resource type="AudioStream" uid="uid://6dufb8uqenhh" path="res://assets/audio/weapon_buy/weapon_buy_1.mp3" id="4_14lh5"]
+[ext_resource type="AudioStream" uid="uid://dx5gpjpwg5oqh" path="res://assets/audio/weapon_buy/weapon_buy_2.mp3" id="5_mjdmq"]
+[ext_resource type="AudioStream" uid="uid://djxket4u6qpc" path="res://assets/audio/weapon_buy/Purchase_Fail.ogg" id="6_rg6n5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_candi"]
+size = Vector3(1.6, 1.1614258, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5ro2l"]
+height = 1.2
+radius = 0.4
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2x83l"]
+random_pitch = 1.0656005
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("4_14lh5")
+stream_1/stream = ExtResource("5_mjdmq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5ro2l"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("6_rg6n5")
+
+[node name="ElementPedestal" type="StaticBody3D" unique_id=719499576]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_eii23")
+left_icon = ExtResource("2_eii23")
+right_icon = ExtResource("3_lou43")
+icon_size = 70
+bob_height = 0.1
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1235269113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1807129, 0)
+shape = SubResource("BoxShape3D_candi")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1867592216]
+radius = 0.3
+height = 0.8
+sides = 16
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=178764109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+radius = 0.4
+height = 0.2
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="." unique_id=297238829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+radius = 0.4
+height = 0.2
+sides = 16
+
+[node name="SymbolHolder" type="Marker3D" parent="." unique_id=81446194]
+unique_name_in_owner = true
+transform = Transform3D(4.4703484e-08, 0.99999994, 0, -0.99999994, 4.4703484e-08, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2143842278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(0.7490196, 0.98039216, 0.6392157, 1)
+light_energy = 4.0
+shadow_enabled = true
+omni_range = 25.0
+omni_attenuation = 0.5
+
+[node name="PedestalBody" type="StaticBody3D" parent="." unique_id=1225661393]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PedestalBody" unique_id=1038987488]
+shape = SubResource("CylinderShape3D_5ro2l")
+
+[node name="BuySound" type="AudioStreamPlayer" parent="." unique_id=2116780988]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_2x83l")
+volume_db = -1.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="FailSound" type="AudioStreamPlayer" parent="." unique_id=384740612]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_5ro2l")
+max_polyphony = 4
+bus = &"SFX"

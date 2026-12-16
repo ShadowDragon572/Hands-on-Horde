@@ -33,14 +33,13 @@ func _ready() -> void:
 	super()
 	throw_timer = throw_interval * 0.5  # First throw comes early, so players learn what it does.
 
-
 func _physics_process(delta: float) -> void:
 	super(delta)
 	if is_dead or target.get("is_dead"):
 		return
 	throw_timer -= delta
 	# Only while chasing and on the ground: not mid-lunge, mid-jump or winding up.
-	if throw_timer <= 0.0 and state == State.CHASE and is_on_floor():
+	if throw_timer <= 0.0 and state == State.CHASE and is_on_floor() and not status.is_stunned() and not status.is_blinded():
 		_try_throw()
 
 

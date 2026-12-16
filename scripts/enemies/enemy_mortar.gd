@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 func _update_chase(delta: float) -> Vector3:
 	_face(_flat_direction_to(target.global_position), delta)
 	var dist := global_position.distance_to(target.global_position)
-	if cooldown_left <= 0.0 and dist <= fire_range and dist >= min_fire_range:
+	if cooldown_left <= 0.0 and dist <= fire_range and dist >= min_fire_range and not status.is_blinded():
 		_start_windup()  # Enemy's lean and color flash become the "loading" tell.
 	return Vector3.ZERO
 

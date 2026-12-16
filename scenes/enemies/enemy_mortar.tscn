@@ -50,6 +50,7 @@ fire_range = 80.0
 launch_sound = ExtResource("3_x84cr")
 max_health = 120
 soul_value = 300
+knockback_taken = 0.0
 windup_time = 0.8
 windup_sound = ExtResource("4_e7jha")
 
