@@ -36,6 +36,7 @@ enum Kind { FIRE, WATER, AIR, ELECTRO }
 @export var burn_interval : float = 0.5
 ## Optional. Plays on each burn tick. Keep it quiet: it repeats every burn_interval.
 @export var burn_tick_sound : AudioStream
+@export_range(-24.0, 24.0, 0.5, "suffix:dB") var burn_tick_volume_db : float = -8.0
 
 @export_group("Water: Soaked")
 ## Enemy speed is multiplied by this. 0.6 means 40% slower.

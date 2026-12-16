@@ -2,6 +2,19 @@
 
 [ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_o2gn0"]
 [ext_resource type="AudioStream" uid="uid://pd25f8kwhkye" path="res://assets/audio/elements/water_infuse.mp3" id="1_yocpe"]
+[ext_resource type="AudioStream" uid="uid://cjbyxs0rcl8uk" path="res://assets/audio/elements/water_status_1.ogg" id="3_652fv"]
+[ext_resource type="AudioStream" uid="uid://ci0v5jw4uf01n" path="res://assets/audio/elements/water_status_2.ogg" id="4_aeqdb"]
+[ext_resource type="AudioStream" uid="uid://kvtiy0xmmnyq" path="res://assets/audio/elements/water_status_3.ogg" id="5_o4qmu"]
+[ext_resource type="AudioStream" uid="uid://dsjledratuyet" path="res://assets/audio/elements/water_status_4.ogg" id="6_76fux"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f61k4"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("3_652fv")
+stream_1/stream = ExtResource("4_aeqdb")
+stream_2/stream = ExtResource("5_o4qmu")
+stream_3/stream = ExtResource("6_76fux")
 
 [resource]
 script = ExtResource("1_o2gn0")
@@ -11,4 +24,5 @@ status_name = "Soaked"
 color = Color(0.2784314, 0.7490196, 0.9411765, 1)
 infuse_sound = ExtResource("1_yocpe")
 duration = 4.0
+status_sound = SubResource("AudioStreamRandomizer_f61k4")
 metadata/_custom_type_script = "uid://nqwiw41cej77"

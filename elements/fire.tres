@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="ElementData" format=3 uid="uid://cowiwopaq1xpp"]
 
+[ext_resource type="AudioStream" uid="uid://b5wsnb2fxkayj" path="res://assets/audio/elements/burn_tick.mp3" id="1_7mrae"]
 [ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_68qct"]
 [ext_resource type="AudioStream" uid="uid://bxbnla2a0hxr4" path="res://assets/audio/elements/fire_infuse.mp3" id="1_pdp3f"]
 [ext_resource type="AudioStream" uid="uid://cwlthsyaryxdk" path="res://assets/audio/elements/fire_status_1.ogg" id="3_0ifnx"]
 [ext_resource type="AudioStream" uid="uid://e27favbg7wh7" path="res://assets/audio/elements/fire_status_2.ogg" id="4_7mrae"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qux4n"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
 streams_count = 2
 stream_0/stream = ExtResource("3_0ifnx")
 stream_1/stream = ExtResource("4_7mrae")
@@ -14,4 +17,7 @@ stream_1/stream = ExtResource("4_7mrae")
 script = ExtResource("1_68qct")
 infuse_sound = ExtResource("1_pdp3f")
 status_sound = SubResource("AudioStreamRandomizer_qux4n")
+status_volume_db = 16.0
+burn_tick_sound = ExtResource("1_7mrae")
+burn_tick_volume_db = -12.0
 metadata/_custom_type_script = "uid://nqwiw41cej77"

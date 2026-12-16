@@ -2,8 +2,71 @@
 
 [ext_resource type="Script" uid="uid://vbynj54nc8ht" path="res://elements/reaction_settings.gd" id="1_3guhy"]
 [ext_resource type="PackedScene" uid="uid://pu87ynaivlrq" path="res://scenes/enemies/explosion.tscn" id="1_38g6t"]
+[ext_resource type="AudioStream" uid="uid://cyu848gf8ry4r" path="res://assets/audio/elements/reactions/chill_crack.ogg" id="1_x5ab0"]
+[ext_resource type="AudioStream" uid="uid://ctsorlvlistu8" path="res://assets/audio/elements/reactions/conduct_lightning.mp3" id="2_8opxr"]
+[ext_resource type="AudioStream" uid="uid://dd5j3rjskutmk" path="res://assets/audio/elements/reactions/firestorm_flame.ogg" id="4_5vi1n"]
+[ext_resource type="AudioStream" uid="uid://v4lumt6kxte6" path="res://assets/audio/elements/reactions/overload_shock_1.ogg" id="5_cff8m"]
+[ext_resource type="AudioStream" uid="uid://bwsqm7sd5pphp" path="res://assets/audio/elements/reactions/overload_shock_2.ogg" id="6_0q6qg"]
+[ext_resource type="AudioStream" uid="uid://bepjepy1heqtx" path="res://assets/audio/elements/reactions/overload_shock_3.ogg" id="7_a1eyi"]
+[ext_resource type="AudioStream" uid="uid://b64dj2wweekkl" path="res://assets/audio/elements/reactions/overload_shock_4.ogg" id="8_hax7c"]
+[ext_resource type="AudioStream" uid="uid://c24pfw35e60vn" path="res://assets/audio/elements/reactions/steam_hiss.mp3" id="10_qcpqd"]
+[ext_resource type="AudioStream" uid="uid://dsap5smghsxcc" path="res://assets/audio/elements/reactions/storm_pull.ogg" id="11_5vi1n"]
+[ext_resource type="AudioStream" uid="uid://6cf4rfmvr7x5" path="res://assets/audio/elements/reactions/storm_strike.ogg" id="12_cff8m"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nfm16"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("1_x5ab0")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6f61s"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("2_8opxr")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i73g8"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("4_5vi1n")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_sfrr3"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 4
+stream_0/stream = ExtResource("5_cff8m")
+stream_1/stream = ExtResource("6_0q6qg")
+stream_2/stream = ExtResource("7_a1eyi")
+stream_3/stream = ExtResource("8_hax7c")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0fbc6"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("10_qcpqd")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ue3g7"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("11_5vi1n")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p6g7t"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("12_cff8m")
 
 [resource]
 script = ExtResource("1_3guhy")
+conduct_sound = SubResource("AudioStreamRandomizer_6f61s")
 explosion_scene = ExtResource("1_38g6t")
+overload_sound = SubResource("AudioStreamRandomizer_sfrr3")
+overload_volume_db = 2.0
+firestorm_sound = SubResource("AudioStreamRandomizer_i73g8")
+steam_sound = SubResource("AudioStreamRandomizer_0fbc6")
+chill_sound = SubResource("AudioStreamRandomizer_nfm16")
+storm_pull_sound = SubResource("AudioStreamRandomizer_ue3g7")
+storm_strike_sound = SubResource("AudioStreamRandomizer_p6g7t")
 metadata/_custom_type_script = "uid://vbynj54nc8ht"

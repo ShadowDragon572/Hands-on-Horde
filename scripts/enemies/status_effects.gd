@@ -15,6 +15,8 @@ var enemy : Enemy
 var _elements : Dictionary = {}
 ## ElementData.Kind -> seconds left.
 var _time_left : Dictionary = {}
+## ElementFX.Look -> its emitter on this enemy. Built the first time it's needed.
+var _fx : Dictionary = {}
 
 var _burn_wait : float = 0.0    # Seconds until the next burn tick.
 var _stun_left : float = 0.0    # Seconds of stun left.
@@ -23,6 +25,7 @@ var _knock_wait : float = 0.0   # Can't be pushed again until this runs out.
 var _react_wait : float = 0.0  # Can't react again until this runs out.
 var _chill_left : float = 0.0   # Seconds of Chill left (a heavy slow).
 var _steam_left : float = 0.0   # Seconds left inside Steam (slowed, can't attack).
+var _arc_wait : float = 0.0  # Seconds until the next little arc.
 var _tint : StandardMaterial3D
 
 
@@ -87,14 +90,15 @@ func _physics_process(delta: float) -> void:
 			_elements.erase(kind)
 
 	_update_tint()
-
+	_update_fx(delta)
+	
 	if _elements.has(ElementData.Kind.FIRE):
 		_burn_wait -= delta
 		if _burn_wait <= 0.0:
 			var fire : ElementData = _elements[ElementData.Kind.FIRE]
 			_burn_wait += fire.burn_interval
 			SoundFX.play_at(enemy.get_tree(), fire.burn_tick_sound,
-				enemy.global_position + Vector3.UP, fire.status_volume_db - 8.0)
+				enemy.global_position + Vector3.UP, fire.burn_tick_volume_db)
 			enemy.take_damage(fire.burn_damage)  # Rewarded: a burn kill still drops souls.
 
 
@@ -169,17 +173,61 @@ func _knock_back(element: ElementData, push_dir: Vector3) -> void:
 
 
 ## Tints the enemy with its newest status's colour, or clears the tint.
+## The tint pulses, so it reads as an effect, not as the enemy's own colour.
 func _update_tint() -> void:
+	var breathe := 0.75 + 0.25 * sin(Time.get_ticks_msec() * 0.008)
 	if _chill_left > 0.0:
-		_tint.albedo_color = Color(Reactions.SETTINGS.chill_color, TINT_ALPHA * 1.5)
+		_tint.albedo_color = Color(Reactions.SETTINGS.chill_color, TINT_ALPHA * 1.5 * breathe)
 		return
 	if _steam_left > 0.0:
-		_tint.albedo_color = Color(Reactions.SETTINGS.steam_color, TINT_ALPHA)
+		_tint.albedo_color = Color(Reactions.SETTINGS.steam_color, TINT_ALPHA * breathe)
 		return
-		
 	if _elements.is_empty():
 		_tint.albedo_color.a = 0.0
 		return
-	
 	var newest : ElementData = _elements.values().back()
-	_tint.albedo_color = Color(newest.color, TINT_ALPHA)
+	_tint.albedo_color = Color(newest.color, TINT_ALPHA * breathe)
+
+## Turns each status's particles on or off to match what the enemy has right now.
+func _update_fx(delta: float) -> void:
+	_show_status_fx(ElementFX.Look.EMBERS, ElementData.Kind.FIRE)
+	_show_status_fx(ElementFX.Look.DRIPS, ElementData.Kind.WATER)
+	_show_status_fx(ElementFX.Look.SPARKS, ElementData.Kind.ELECTRO)
+	_show_status_fx(ElementFX.Look.SWIRL, ElementData.Kind.AIR)
+	_show_fx(ElementFX.Look.FROST, _chill_left > 0.0, Reactions.SETTINGS.chill_color)
+	if _fx.has(ElementFX.Look.SWIRL):
+		_fx[ElementFX.Look.SWIRL].rotate_y(6.0 * delta)  # The wind spins around the body.
+	_update_arcs(delta)
+	
+## Little arcs jump around a Shocked or stunned enemy: slowly while Shocked,
+## fast while actually stunned, so you can see who's frozen.
+func _update_arcs(delta: float) -> void:
+	if not _elements.has(ElementData.Kind.ELECTRO) and not is_stunned():
+		return
+	_arc_wait -= delta
+	if _arc_wait > 0.0:
+		return
+	_arc_wait = 0.08 if is_stunned() else 0.3
+	var color : Color = Reactions.SETTINGS.conduct_color
+	if _elements.has(ElementData.Kind.ELECTRO):
+		color = _elements[ElementData.Kind.ELECTRO].color
+	var a := enemy.global_position + Vector3(randf_range(-0.4, 0.4), randf_range(0.3, 1.8),
+			randf_range(-0.4, 0.4))
+	var b := a + Vector3(randf_range(-0.6, 0.6), randf_range(-0.6, 0.6), randf_range(-0.6, 0.6))
+	Reactions.bolt(enemy.get_tree(), a, b, color, 0.12, 0.03)
+
+func _show_status_fx(look: ElementFX.Look, kind: ElementData.Kind) -> void:
+	var element : ElementData = _elements.get(kind)  # null if the enemy doesn't have it.
+	_show_fx(look, element != null, element.color if element else Color.WHITE)
+
+
+func _show_fx(look: ElementFX.Look, on: bool, color: Color) -> void:
+	if not _fx.has(look):
+		if not on:
+			return  # Never needed yet, so don't build it. Most enemies never get most statuses.
+		var emitter := ElementFX.status_emitter(look, color)
+		enemy.add_child(emitter)
+		_fx[look] = emitter
+	var emitter : CPUParticles3D = _fx[look]
+	if emitter.emitting != on:  # Only when it changes, or it would restart every frame.
+		emitter.emitting = on

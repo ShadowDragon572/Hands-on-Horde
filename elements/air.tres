@@ -2,6 +2,15 @@
 
 [ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_rdj4l"]
 [ext_resource type="AudioStream" uid="uid://bbcpgyolknkjy" path="res://assets/audio/elements/air_infuse.mp3" id="1_vihwh"]
+[ext_resource type="AudioStream" uid="uid://x5eeirlharyr" path="res://assets/audio/elements/air_status_1.ogg" id="3_jysei"]
+[ext_resource type="AudioStream" uid="uid://djyn8af61e1ka" path="res://assets/audio/elements/air_status_2.ogg" id="4_t4tuw"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xo7sy"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("3_jysei")
+stream_1/stream = ExtResource("4_t4tuw")
 
 [resource]
 script = ExtResource("1_rdj4l")
@@ -12,4 +21,6 @@ color = Color(0.7490196, 0.98039216, 0.6392157, 1)
 infuse_sound = ExtResource("1_vihwh")
 infuse_volume_db = -4.0
 duration = 2.0
+status_sound = SubResource("AudioStreamRandomizer_xo7sy")
+status_volume_db = 1.0
 metadata/_custom_type_script = "uid://nqwiw41cej77"

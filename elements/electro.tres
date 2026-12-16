@@ -2,6 +2,17 @@
 
 [ext_resource type="AudioStream" uid="uid://dc2p8uxxnnqsb" path="res://assets/audio/elements/electro_infuse.mp3" id="1_8r6uj"]
 [ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_quj3n"]
+[ext_resource type="AudioStream" uid="uid://dt1vao7yc8x28" path="res://assets/audio/elements/electro_status_1.ogg" id="3_0cuhe"]
+[ext_resource type="AudioStream" uid="uid://dbymwsvy2twdg" path="res://assets/audio/elements/electro_status_2.ogg" id="4_5ou3d"]
+[ext_resource type="AudioStream" uid="uid://csaokntdorcu8" path="res://assets/audio/elements/electro_status_3.ogg" id="5_2caxq"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_652fv"]
+random_pitch = 1.0905077
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("3_0cuhe")
+stream_1/stream = ExtResource("4_5ou3d")
+stream_2/stream = ExtResource("5_2caxq")
 
 [resource]
 script = ExtResource("1_quj3n")
@@ -10,4 +21,5 @@ display_name = "Electro"
 status_name = "Shocked"
 color = Color(0.92941177, 0.92941177, 0.50980395, 1)
 infuse_sound = ExtResource("1_8r6uj")
+status_sound = SubResource("AudioStreamRandomizer_652fv")
 metadata/_custom_type_script = "uid://nqwiw41cej77"

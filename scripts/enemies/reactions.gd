@@ -42,11 +42,17 @@ static func _conduct(target: Enemy) -> void:
 	var tree := target.get_tree()
 	var from := target.global_position + Vector3.UP
 	announce(tree, from + Vector3.UP, "CONDUCT", SETTINGS.conduct_color)
-
+	SoundFX.play_at(tree, SETTINGS.conduct_sound, from, SETTINGS.conduct_volume_db)
+	ElementFX.flash(tree, from, SETTINGS.conduct_color, 4.0, 10.0)
+	
 	var hits : Array[Enemy] = [target]
 	for enemy in enemies_near(tree, target.global_position, SETTINGS.conduct_radius):
 		if enemy != target and enemy.status.has_status(ElementData.Kind.WATER):
 			hits.append(enemy)
+			bolt(tree, from, enemy.global_position + Vector3.UP, SETTINGS.conduct_color, 0.4, 0.1)
+			enemy.status.clear(ElementData.Kind.WATER)
+			ElementFX.burst(tree, enemy.global_position + Vector3.UP, SETTINGS.conduct_color,
+				12, 4.0, -6.0, 0.05)
 
 	for enemy in hits:
 		if enemy != target:
@@ -59,6 +65,8 @@ static func _conduct(target: Enemy) -> void:
 static func _overload(target: Enemy) -> void:
 	var tree := target.get_tree()
 	announce(tree, target.global_position + Vector3.UP * 2.0, "OVERLOAD", SETTINGS.overload_color)
+	SoundFX.play_at(tree, SETTINGS.overload_sound, target.global_position, SETTINGS.overload_volume_db)
+	ElementFX.ring(tree, target.global_position, SETTINGS.overload_radius, SETTINGS.overload_color)
 	# 0 player damage. rewarded = true, so kills drop souls. No `ignore`, so the target is hit too.
 	Blast.detonate(tree, target.global_position, SETTINGS.overload_radius,
 			0, SETTINGS.overload_damage, SETTINGS.explosion_scene, true)
@@ -69,7 +77,10 @@ static func _firestorm(target: Enemy, fire: ElementData) -> void:
 	var tree := target.get_tree()
 	var center := target.global_position
 	announce(tree, center + Vector3.UP * 2.0, "FIRESTORM", SETTINGS.firestorm_color)
-	pulse(tree, center, SETTINGS.firestorm_radius, SETTINGS.firestorm_color)
+	SoundFX.play_at(tree, SETTINGS.firestorm_sound, center, SETTINGS.firestorm_volume_db)
+	ElementFX.ring(tree, center, SETTINGS.firestorm_radius, SETTINGS.firestorm_color)
+	ElementFX.flash(tree, center, SETTINGS.firestorm_color)
+	ElementFX.burst(tree, center + Vector3.UP, SETTINGS.firestorm_color, 40, 8.0, 2.0, 0.1)
 	for enemy in enemies_near(tree, center, SETTINGS.firestorm_radius):
 		enemy.status.apply(fire, Vector3.ZERO, false)  # false: spreading fire never chains.
 		enemy.take_damage(SETTINGS.firestorm_damage)
@@ -78,6 +89,7 @@ static func _firestorm(target: Enemy, fire: ElementData) -> void:
 static func _steam(target: Enemy) -> void:
 	var tree := target.get_tree()
 	announce(tree, target.global_position + Vector3.UP * 2.0, "STEAM", SETTINGS.steam_color)
+	SoundFX.play_at(tree, SETTINGS.steam_sound, target.global_position, SETTINGS.steam_volume_db)
 	var cloud := SteamCloud.new()
 	cloud.radius = SETTINGS.steam_radius
 	cloud.lifetime = SETTINGS.steam_lifetime
@@ -90,7 +102,10 @@ static func _chill(target: Enemy) -> void:
 	var tree := target.get_tree()
 	var center := target.global_position
 	announce(tree, center + Vector3.UP * 2.0, "CHILL", SETTINGS.chill_color)
-	pulse(tree, center, SETTINGS.chill_radius, SETTINGS.chill_color)
+	SoundFX.play_at(tree, SETTINGS.chill_sound, center, SETTINGS.chill_volume_db)
+	ElementFX.ring(tree, center, SETTINGS.chill_radius, SETTINGS.chill_color)
+	ElementFX.flash(tree, center, SETTINGS.chill_color, 3.0)
+	ElementFX.burst(tree, center + Vector3.UP, SETTINGS.chill_color, 30, 5.0, -9.8, 0.07)
 	for enemy in enemies_near(tree, center, SETTINGS.chill_radius):
 		enemy.status.chill_for(SETTINGS.chill_time)
 
@@ -99,7 +114,10 @@ static func _storm(target: Enemy) -> void:
 	var tree := target.get_tree()
 	var center := target.global_position
 	announce(tree, center + Vector3.UP * 2.0, "STORM", SETTINGS.storm_color)
-
+	SoundFX.play_at(tree, SETTINGS.storm_pull_sound, center, SETTINGS.storm_pull_volume_db)
+	ElementFX.vortex(tree, center, SETTINGS.storm_pull_radius, SETTINGS.storm_color,
+		SETTINGS.storm_delay)
+		
 	for enemy in enemies_near(tree, center, SETTINGS.storm_pull_radius):
 		if enemy == target or enemy.knockback_taken <= 0.0:
 			continue  # The mortar stays put, same as with Air knockback.
@@ -114,10 +132,14 @@ static func _storm(target: Enemy) -> void:
 
 
 static func _storm_strike(tree: SceneTree, center: Vector3) -> void:
-	pulse(tree, center, SETTINGS.storm_strike_radius, SETTINGS.storm_color)
+	SoundFX.play_at(tree, SETTINGS.storm_strike_sound, center, SETTINGS.storm_strike_volume_db)
+	ElementFX.ring(tree, center, SETTINGS.storm_strike_radius, SETTINGS.storm_color)
+	ElementFX.flash(tree, center, SETTINGS.storm_color, 10.0, 14.0, 0.4)
+	ElementFX.burst(tree, center + Vector3.UP * 0.5, SETTINGS.storm_color, 20, 6.0, -6.0, 0.05)
+	
 	var sky := center + Vector3.UP * 10.0
 	for enemy in enemies_near(tree, center, SETTINGS.storm_strike_radius):
-		bolt(tree, sky, enemy.global_position + Vector3.UP, SETTINGS.storm_color)
+		bolt(tree, sky, enemy.global_position + Vector3.UP, SETTINGS.storm_color, 0.8, 0.15)
 		enemy.status.stun_for(SETTINGS.storm_stun)
 		enemy.take_damage(SETTINGS.storm_damage)
 
@@ -139,38 +161,42 @@ static func announce(tree: SceneTree, pos: Vector3, text: String, color: Color) 
 	var label := Label3D.new()
 	label.text = text
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.font_size = 56
+	label.font_size = 72
 	label.outline_size = 14
 	label.pixel_size = 0.01
 	label.modulate = color
+	label.no_depth_test = true    # Drawn over enemies, so a crowd can't hide it.
+	label.scale = Vector3.ONE * 1.6
 	tree.current_scene.add_child(label)
 	label.global_position = pos
 
 	var tween := label.create_tween().set_parallel(true)
 	tween.tween_property(label, "global_position:y", pos.y + 1.0, 0.8).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, 0.4).set_delay(0.4)
+	tween.tween_property(label, "scale", Vector3.ONE, 0.15).set_trans(Tween.TRANS_BACK)
 	tween.chain().tween_callback(label.queue_free)
 
 
 ## A jagged lightning bolt from `from` to `to` that flickers out in a fifth of a second.
-static func bolt(tree: SceneTree, from: Vector3, to: Vector3, color: Color) -> void:
+static func bolt(tree: SceneTree, from: Vector3, to: Vector3, color: Color,
+		jitter: float = 0.3, thickness: float = 0.06) -> void:
 	const SEGMENTS := 4
 	var points : Array[Vector3] = [from]
 	for i in range(1, SEGMENTS):
 		var point := from.lerp(to, float(i) / SEGMENTS)
-		point += Vector3(randf_range(-0.3, 0.3), randf_range(-0.3, 0.3), randf_range(-0.3, 0.3))
+		point += Vector3(randf_range(-jitter, jitter), randf_range(-jitter, jitter), randf_range(-jitter, jitter))
 		points.append(point)
 	points.append(to)
 	for i in SEGMENTS:
-		_bolt_segment(tree, points[i], points[i + 1], color)
+		_bolt_segment(tree, points[i], points[i + 1], color, thickness)
 
 
-static func _bolt_segment(tree: SceneTree, a: Vector3, b: Vector3, color: Color) -> void:
+static func _bolt_segment(tree: SceneTree, a: Vector3, b: Vector3, color: Color, thickness: float) -> void:
 	var length := a.distance_to(b)
 	if length < 0.01:
 		return
 	var box := BoxMesh.new()
-	box.size = Vector3(0.06, 0.06, length)  # Long along Z, which look_at() points at b.
+	box.size = Vector3(thickness, thickness, length)  # Long along Z, which look_at() points at b.
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD  # Adds light, so it glows.

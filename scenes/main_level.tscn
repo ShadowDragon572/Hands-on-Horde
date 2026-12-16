@@ -4994,6 +4994,7 @@ omni_range = 19.733
 [node name="ElementPedestal4" parent="NavigationRegion3D/ElementPedstals" unique_id=278303033 instance=ExtResource("51_3s8qx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.51565, 22.577063, -74.07918)
 element = ExtResource("54_b4uax")
+beam_height = 5.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="NavigationRegion3D/ElementPedstals/ElementPedestal4" unique_id=1493270384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8194427, 0)
@@ -5015,42 +5016,42 @@ display_name = "Center Gate"
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.752331, 4.9517317, 20.179592)
 door_id = &"center_fire"
 connects = Array[StringName]([&"center", &"fire"])
-cost = 2000
+cost = 1500
 display_name = "Fire Wing Gate"
 
 [node name="Gate3" parent="Gates" unique_id=1027586179 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58.56234, 20.13365, 20.536524)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
-cost = 2000
+cost = 1250
 display_name = "Fire Bridge Gate"
 
 [node name="Gate4" parent="Gates" unique_id=846445737 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.797586, 20.13365, 57.673286)
 door_id = &"fire_bridge"
 connects = Array[StringName]([&"fire", &"bridge"])
-cost = 2000
+cost = 1250
 display_name = "Fire Bridge Gate"
 
 [node name="Gate5" parent="Gates" unique_id=1161897209 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 38.00349, 4.962596, -24.720146)
 door_id = &"center_water"
 connects = Array[StringName]([&"center", &"water"])
-cost = 2000
+cost = 1750
 display_name = "Water Wing Gate"
 
 [node name="Gate6" parent="Gates" unique_id=1838171581 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.29553, 4.962596, -2.7902904)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
-cost = 2000
+cost = 1250
 display_name = "Water Bridge Gate"
 
 [node name="Gate7" parent="Gates" unique_id=1483707073 instance=ExtResource("38_jlw8n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.531593, 10.559862, -8.6003)
 door_id = &"water_bridge"
 connects = Array[StringName]([&"water", &"bridge"])
-cost = 2000
+cost = 1250
 display_name = "Water Bridge Gate"
 size = Vector3(3.2, 3, 0.8)
 
@@ -5087,7 +5088,7 @@ size = Vector3(10, 6.55, 1)
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -52.61378, 21.459646, -18.66152)
 door_id = &"air_bridge"
 connects = Array[StringName]([&"bridge", &"air", &"balcony"])
-cost = 2000
+cost = 1250
 display_name = "Air Bridge Gate"
 size = Vector3(10, 6.55, 1)
 
@@ -5095,7 +5096,7 @@ size = Vector3(10, 6.55, 1)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47.119106, 34.133656, -78.32857)
 door_id = &"air_bridge"
 connects = Array[StringName]([&"bridge", &"air", &"balcony"])
-cost = 2000
+cost = 1250
 display_name = "Air Bridge Gate"
 size = Vector3(6, 6.55, 1)
 
@@ -5117,7 +5118,8 @@ wave_health_scaling = Dictionary[int, float]({
 1: 1.0,
 5: 1.33,
 10: 1.5,
-15: 2.0
+15: 2.0,
+20: 2.5
 })
 
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=373395309]
