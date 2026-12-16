@@ -8,7 +8,7 @@ extends Enemy
 @export var fire_range : float = 70.0
 ## Won't fire at a player this close. Reaching it is the reward for hunting it.
 @export var min_fire_range : float = 6.0
-@export var fire_cooldown : float = 6.0
+@export var fire_cooldown : float = 8.0
 ## Strikes land up to this far from the player, so every shot isn't perfectly centered.
 @export var aim_spread : float = 1.5
 

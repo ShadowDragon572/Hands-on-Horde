@@ -18,6 +18,8 @@ var _empty := false
 
 @onready var icon : TextureRect = %Icon
 @onready var name_label : Label = %NameLabel
+@onready var element_row: HBoxContainer = $MarginContainer/HBoxContainer/VBoxContainer/ElementRow
+@onready var element_icon: TextureRect = %ElementIcon
 @onready var element_label: Label = %ElementLabel
 @onready var ammo_label : Label = %AmmoLabel
 @onready var reload_bar : ProgressBar = %ReloadBar
@@ -29,6 +31,8 @@ func _ready() -> void:
 	if side == Hand.Slot.RIGHT:
 		for label in [name_label, element_label, ammo_label, keys_label]:
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		element_row.alignment = BoxContainer.ALIGNMENT_END
+		element_row.move_child(element_icon, -1)
 		icon.get_parent().move_child(icon, -1)
 		icon.flip_h = true
 
@@ -113,11 +117,13 @@ func _on_loadout_changed(two_handed: bool) -> void:
 
 ## "FIRE I" in the element's colour, or nothing for a hand with no element.
 func _on_element_changed(element: ElementData, tier: int) -> void:
-	element_label.visible = element != null
+	element_row.visible = element != null
 	if element == null:
 		return
 	element_label.text = "%s %s" % [element.display_name.to_upper(), TIER_NUMERALS[clampi(tier, 0, 3)]]
 	element_label.modulate = element.color
+	element_icon.texture = element.icon
+	element_icon.visible = element.icon != null
 
 ## "LMB  ·  reload Q". Melee weapons (and empty hands) can't reload, so they only show the attack key.
 func _update_keys() -> void:

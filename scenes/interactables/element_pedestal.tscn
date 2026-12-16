@@ -35,6 +35,8 @@ left_icon = ExtResource("2_eii23")
 right_icon = ExtResource("3_lou43")
 icon_size = 70
 bob_height = 0.1
+icon_height = null
+icon_billboard = null
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1235269113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1807129, 0)
@@ -59,7 +61,7 @@ sides = 16
 
 [node name="SymbolHolder" type="Marker3D" parent="." unique_id=81446194]
 unique_name_in_owner = true
-transform = Transform3D(4.4703484e-08, 0.99999994, 0, -0.99999994, 4.4703484e-08, 0, 0, 0, 1, 0, 1.2, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2143842278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

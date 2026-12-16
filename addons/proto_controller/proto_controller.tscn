@@ -21,13 +21,6 @@ height = 1.8
 radius = 0.4
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_5ro2l"]
-radius = 0.045
-height = 0.45
-
-[sub_resource type="BoxMesh" id="BoxMesh_5ro2l"]
-size = Vector3(0.08, 0.07, 0.1)
-
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xn734"]
 random_pitch = 1.0656005
 random_volume_offset_db = 2.0
@@ -77,6 +70,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.397, -0.504, -0.938)
 script = ExtResource("3_h60nn")
 side = 0
+fx_offset = Vector3(0, -0.3, 0)
 
 [node name="Pivot" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=1709886057]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -0.08801255, 0.0008409023, 0.34365183)
@@ -84,21 +78,7 @@ transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, 
 [node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=582954753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.340972, -0.08897275)
 
-[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=2119018798]
-transform = Transform3D(1, 1.48943e-09, 1.1313339e-08, 1.4894289e-09, 0.96592575, -0.25881904, -1.131334e-08, 0.25881904, 0.96592575, 0, -0.165972, -0.041986793)
-visible = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot/ArmModel" unique_id=1944824182]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05811155, 0)
-cast_shadow = 0
-mesh = SubResource("CapsuleMesh_5ro2l")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandLeft/Pivot/ArmModel" unique_id=123677123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17853957, 0)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_5ro2l")
-
-[node name="ArmModel2" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=372077025 instance=ExtResource("4_ths8c")]
+[node name="ArmModel" parent="Head/Camera3D/ViewModel/HandLeft/Pivot" unique_id=372077025 instance=ExtResource("4_ths8c")]
 transform = Transform3D(-4.2221963e-08, -0.9999999, 5.5024717e-08, 0.96592593, -5.5024714e-08, -0.258819, 0.25881904, 4.2221956e-08, 0.9659258, 1.2929657e-10, -0.3370476, -0.101651125)
 
 [node name="FireSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandLeft" unique_id=1796840961]
@@ -117,6 +97,7 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.397, -0.504, -0.938)
 script = ExtResource("3_h60nn")
+fx_offset = Vector3(0, -0.3, 0)
 
 [node name="Pivot" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight" unique_id=265907189]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, 0.088, 0.001, 0.344)
@@ -124,21 +105,7 @@ transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, 
 [node name="WeaponSocket" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=1609705678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34100002, 0.08899999)
 
-[node name="ArmModel" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=1364607890]
-transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, -0.16600001, 0.039180845)
-visible = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot/ArmModel" unique_id=1091867091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05811155, 0)
-cast_shadow = 0
-mesh = SubResource("CapsuleMesh_5ro2l")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Head/Camera3D/ViewModel/HandRight/Pivot/ArmModel" unique_id=28336808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17853957, 0)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_5ro2l")
-
-[node name="ArmModel2" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=479745388 instance=ExtResource("4_ths8c")]
+[node name="ArmModel" parent="Head/Camera3D/ViewModel/HandRight/Pivot" unique_id=479745388 instance=ExtResource("4_ths8c")]
 transform = Transform3D(-5.5476374e-08, -1, 5.5024728e-08, 0.96592593, -6.7827514e-08, -0.25881916, -0.25881916, -3.8791477e-08, -0.96592593, 0, -0.337, 0.102)
 
 [node name="FireSound" type="AudioStreamPlayer" parent="Head/Camera3D/ViewModel/HandRight" unique_id=765575260]

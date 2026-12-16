@@ -66,6 +66,36 @@ static func status_emitter(look: Look, color: Color) -> CPUParticles3D:
 	p.position.y = 1.0  # The middle of the body: an enemy's position is at its feet.
 	return p
 
+## Which status look belongs to which element.
+static func look_for(kind: ElementData.Kind) -> Look:
+	match kind:
+		ElementData.Kind.FIRE:
+			return Look.EMBERS
+		ElementData.Kind.WATER:
+			return Look.DRIPS
+		ElementData.Kind.AIR:
+			return Look.SWIRL
+	return Look.SPARKS
+
+
+## The same effect as on enemies, shrunk to fit a hand, and moving with it.
+static func hand_emitter(look: Look, color: Color) -> CPUParticles3D:
+	const SHRINK := 0.2
+	var p := status_emitter(look, color)
+	(p.mesh as BoxMesh).size *= 0.4
+	p.emission_box_extents *= SHRINK
+	p.emission_ring_radius *= SHRINK
+	p.emission_ring_inner_radius *= SHRINK
+	p.emission_ring_height *= SHRINK
+	p.initial_velocity_min *= SHRINK
+	p.initial_velocity_max *= SHRINK
+	p.gravity *= SHRINK
+	p.amount = maxi(p.amount / 2, 4)
+	p.local_coords = true  # Stays with the hand as you turn.
+	p.position = Vector3.ZERO
+	p.emitting = true
+	return p
+
 
 ## A one-off spray of particles from `pos` that frees itself. Like your impact sparks.
 ## Positive `gravity` makes them rise (flames), negative makes them fall (shards).

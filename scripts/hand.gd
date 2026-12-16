@@ -5,6 +5,8 @@
 class_name Hand
 extends Node3D
 
+const GLOW_SHADER = preload("res://materials/shaders/element_glow.gdshader")
+
 signal weapon_changed(weapon: WeaponData)
 signal ammo_changed(current: int, max_ammo: int, reserve: int)
 signal reload_started(duration: float)
@@ -22,6 +24,10 @@ enum Slot { LEFT, RIGHT }
 @export var element : ElementData
 ## 1 to 3. Only Tier I is sold for now.
 @export var element_tier : int = 1
+## How bright the hand and weapon glow when infused. 0 turns the glow off.
+@export_range(0.0, 2.0) var glow_strength : float = 1.0
+## Where the hand particles sit, relative to Pivot. Nudge it until they're on the fist.
+@export var fx_offset : Vector3 = Vector3.ZERO
 
 @export_group("Arm Animations (optional)")
 ## The AnimationPlayer that came with your arms model. Leave empty to use tweens only.
@@ -39,6 +45,8 @@ var _last_swing_ms : int = 0
 var player # The player script. Set by the player in _ready().
 var weapon : WeaponData
 var is_reloading : bool = false
+var _glow : ShaderMaterial  # Made once, then reused for every weapon this hand holds.
+var _hand_fx : CPUParticles3D
 
 var _view : Node3D        # The weapon model we spawned.
 var _muzzle : Node3D
@@ -64,7 +72,7 @@ func _ready() -> void:
 	_rest_rotation = rotation
 	_rest_scale = scale
 	visible = false
-
+	_update_glow()
 
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
@@ -75,7 +83,9 @@ func _process(delta: float) -> void:
 		if grip:
 			global_transform = grip.global_transform.orthonormalized() * pivot.transform.inverse()
 			scale = _rest_scale
-
+	
+	if _hand_fx and element and element.kind == ElementData.Kind.AIR:
+		_hand_fx.rotate_y(6.0 * delta)
 
 # Equipping
 
@@ -115,7 +125,9 @@ func equip(new_weapon: WeaponData) -> void:
 			if weapon.current_ammo < 0:
 				weapon.current_ammo = magazine_size()
 		_play_draw()
-
+	
+	_update_glow()
+	_update_hand_fx()
 	weapon_changed.emit(weapon)
 	emit_ammo()
 
@@ -131,8 +143,9 @@ func support(other: Hand) -> void:
 		rotation = _rest_rotation
 		scale = _rest_scale
 		visible = weapon != null
-
-
+	_update_glow()
+	_update_hand_fx()
+	
 ## The spot where the other hand should grab this hand's weapon, if it has one.
 func get_grip() -> Node3D:
 	if _view == null:
@@ -150,6 +163,41 @@ func infuse(new_element: ElementData, tier: int = 1) -> void:
 	element = new_element
 	element_tier = tier
 	element_changed.emit(element, element_tier)
+	_update_glow()
+	_update_hand_fx()
+	
+## The element this hand shows right now. A hand that's only supporting a two-handed
+## weapon shows nothing, because only the right hand's element counts then.
+func _shown_element() -> ElementData:
+	return null if _supporting else element
+
+## Puts the element glow on every mesh under Pivot: the arm and the current weapon.
+## Called after anything that changes the weapon, the element, or supporting.
+func _update_glow() -> void:
+	var shown := _shown_element()
+	var overlay : ShaderMaterial = null
+	if shown:
+		if _glow == null:
+			_glow = ShaderMaterial.new()
+			_glow.shader = GLOW_SHADER
+		_glow.set_shader_parameter("glow_color", shown.color)
+		_glow.set_shader_parameter("style", shown.kind)
+		_glow.set_shader_parameter("strength", glow_strength)
+		overlay = _glow
+	for mesh in pivot.find_children("*", "GeometryInstance3D", true, false):
+		mesh.material_overlay = overlay
+
+## Swaps the hand's particles to match the shown element (or removes them).
+func _update_hand_fx() -> void:
+	if _hand_fx:
+		_hand_fx.queue_free()
+		_hand_fx = null
+	var shown := _shown_element()
+	if shown == null:
+		return
+	_hand_fx = ElementFX.hand_emitter(ElementFX.look_for(shown.kind), shown.color)
+	pivot.add_child(_hand_fx)
+	_hand_fx.position = fx_offset
 
 # Firing
 

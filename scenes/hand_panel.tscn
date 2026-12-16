@@ -41,7 +41,17 @@ layout_mode = 2
 theme_type_variation = &"WeaponNameLabel"
 text = "Test Name"
 
-[node name="ElementLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=799866704]
+[node name="ElementRow" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1171011247]
+layout_mode = 2
+
+[node name="ElementIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/ElementRow" unique_id=1976704467]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ElementLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/ElementRow" unique_id=799866704]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"KeyHintLabel"

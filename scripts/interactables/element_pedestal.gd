@@ -14,6 +14,10 @@ extends Interactable
 @export var bob_height : float = 0.15
 @export var bob_speed : float = 2.0
 @export var spin_speed : float = 1.0
+## How tall the floating icon is, in metres.
+@export var icon_height : float = 0.6
+## On: the icon always faces you. Off: it spins with the holder, like a weapon on a weapon buy.
+@export var icon_billboard : bool = false
 
 @export_group("Attention")
 @export var beam_range : float = 25.0
@@ -72,17 +76,10 @@ func _show_symbol() -> void:
 	omni_light.light_color = element.color
 
 	_symbol = Node3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.25
-	mesh.height = 0.5
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED  # Glows, ignores lighting.
-	mat.albedo_color = element.color
-	mesh.material = mat
-	var orb := MeshInstance3D.new()
-	orb.mesh = mesh
-	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_symbol.add_child(orb)
+	if element.icon:
+		_symbol.add_child(_make_icon())
+	else:
+		_symbol.add_child(_make_orb())
 
 	var label := Label3D.new()
 	label.text = element.display_name.to_upper()
@@ -91,13 +88,41 @@ func _show_symbol() -> void:
 	label.outline_size = 12
 	label.pixel_size = 0.01
 	label.modulate = element.color
-	label.position.y = 0.6
 	label.alpha_cut = Label3D.ALPHA_CUT_DISCARD  # Drawn as solid, so the beam can't cut it.
-	label.position.y = 0.8                        # Was 0.6: clears the orb.
+	label.position.y = icon_height / 2.0 + 0.55
 	_symbol.add_child(label)
 
 	symbol_holder.add_child(_symbol)
 
+## The element's icon as a flat, glowing card.
+func _make_icon() -> Sprite3D:
+	var sprite := Sprite3D.new()
+	sprite.texture = element.icon
+	# pixel_size is metres per pixel, so this makes any icon exactly icon_height tall.
+	sprite.pixel_size = icon_height / element.icon.get_height()
+	sprite.shaded = false        # Glows, ignores lighting, like the orb did.
+	sprite.double_sided = true   # Still visible from behind while it spins.
+	# Drawn as solid, like the label, so the transparent beam can't cut through it.
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if icon_billboard:
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	return sprite
+
+
+## The glowing orb, for an element that doesn't have an icon yet.
+func _make_orb() -> MeshInstance3D:
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.25
+	mesh.height = 0.5
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = element.color
+	mesh.material = mat
+	var orb := MeshInstance3D.new()
+	orb.mesh = mesh
+	orb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return orb
 
 ## A tall, see-through cylinder standing on the pedestal.
 func _build_beam() -> void:
@@ -113,7 +138,7 @@ func _build_beam() -> void:
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD  # Adds light, so it glows.
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED    # Draw the inside too.
-	mat.albedo_color = Color(element.color, 0.35)
+	mat.albedo_color = Color(element.color, 0.15)
 	mesh.material = mat
 	beam.mesh = mesh
 	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -165,6 +190,8 @@ func get_prompt() -> String:
 		return ""
 	var title := "[color=#%s]%s[/color]  ·  %s" % [element.color.to_html(false),
 			element.display_name, element.status_name]
+	if element.icon:
+		title = "%s %s" % [UIKit.icon_tag(element.icon, icon_size), title]
 	var player : Player = get_tree().get_first_node_in_group("player")
 	if player == null:
 		return title

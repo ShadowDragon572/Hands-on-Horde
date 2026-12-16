@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://b5wsnb2fxkayj" path="res://assets/audio/elements/burn_tick.mp3" id="1_7mrae"]
 [ext_resource type="Script" uid="uid://nqwiw41cej77" path="res://elements/element_data.gd" id="1_68qct"]
 [ext_resource type="AudioStream" uid="uid://bxbnla2a0hxr4" path="res://assets/audio/elements/fire_infuse.mp3" id="1_pdp3f"]
+[ext_resource type="Texture2D" uid="uid://brpkd7pkhav8l" path="res://assets/icons/elements/Fire_Icon.png" id="2_mtyji"]
 [ext_resource type="AudioStream" uid="uid://cwlthsyaryxdk" path="res://assets/audio/elements/fire_status_1.ogg" id="3_0ifnx"]
 [ext_resource type="AudioStream" uid="uid://e27favbg7wh7" path="res://assets/audio/elements/fire_status_2.ogg" id="4_7mrae"]
 
@@ -15,6 +16,7 @@ stream_1/stream = ExtResource("4_7mrae")
 
 [resource]
 script = ExtResource("1_68qct")
+icon = ExtResource("2_mtyji")
 infuse_sound = ExtResource("1_pdp3f")
 status_sound = SubResource("AudioStreamRandomizer_qux4n")
 status_volume_db = 16.0
