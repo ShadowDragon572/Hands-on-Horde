@@ -21,7 +21,7 @@ theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1014677471]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 64)
+custom_minimum_size = Vector2(110, 64)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("2_my1cx")
@@ -46,7 +46,7 @@ layout_mode = 2
 
 [node name="ElementIcon" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/ElementRow" unique_id=1976704467]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5

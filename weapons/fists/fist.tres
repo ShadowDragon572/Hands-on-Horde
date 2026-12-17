@@ -26,6 +26,7 @@ script = ExtResource("1_kjdhr")
 display_name = "Fists"
 icon = ExtResource("5_xlxki")
 kind = 1
+automatic = true
 damage = 10
 melee_radius = 0.6
 swing_time = 0.3

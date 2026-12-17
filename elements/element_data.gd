@@ -41,6 +41,10 @@ enum Kind { FIRE, WATER, AIR, ELECTRO }
 @export_group("Water: Soaked")
 ## Enemy speed is multiplied by this. 0.6 means 40% slower.
 @export_range(0.1, 1.0) var slow_multiplier : float = 0.6
+## A direct Water hit also soaks every enemy within this distance. 0 turns the splash off.
+@export var splash_radius : float = 2.5
+## Seconds before the same enemy can splash again, so automatic guns don't spam it.
+@export var splash_cooldown : float = 0.3
 
 @export_group("Electro: Shocked")
 ## Seconds the enemy is frozen.

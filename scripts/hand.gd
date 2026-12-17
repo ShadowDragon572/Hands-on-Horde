@@ -171,7 +171,7 @@ func infuse(new_element: ElementData, tier: int = 1) -> void:
 func _shown_element() -> ElementData:
 	return null if _supporting else element
 
-## Puts the element glow on every mesh under Pivot: the arm and the current weapon.
+## Sets up every mesh under Pivot (the arm and the current weapon): the element glow, and no shadows.
 ## Called after anything that changes the weapon, the element, or supporting.
 func _update_glow() -> void:
 	var shown := _shown_element()
@@ -186,6 +186,8 @@ func _update_glow() -> void:
 		overlay = _glow
 	for mesh in pivot.find_children("*", "GeometryInstance3D", true, false):
 		mesh.material_overlay = overlay
+		# View model meshes never cast shadows: they're scaled for the camera, not the world.
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 ## Swaps the hand's particles to match the shown element (or removes them).
 func _update_hand_fx() -> void:

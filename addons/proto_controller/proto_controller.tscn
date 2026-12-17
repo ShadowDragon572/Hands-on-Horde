@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://drhnimvi6kced" path="res://scenes/arm_model.tscn" id="4_ths8c"]
 [ext_resource type="Script" uid="uid://us70p5km5brg" path="res://scripts/camera_shake.gd" id="4_ue3g7"]
 [ext_resource type="Script" uid="uid://bgslkivcg87ld" path="res://scripts/loadout.gd" id="5_1tksx"]
+[ext_resource type="Resource" uid="uid://cowiwopaq1xpp" path="res://elements/fire.tres" id="5_q1ipm"]
 [ext_resource type="Resource" uid="uid://dii3j05aunsf8" path="res://weapons/fists/fist.tres" id="6_1tksx"]
+[ext_resource type="Resource" uid="uid://bqsuc4vl30ojs" path="res://weapons/shotgun/shotgun.tres" id="7_x436g"]
 [ext_resource type="AudioStream" uid="uid://b51feee50wq2e" path="res://assets/audio/Hit1.mp3" id="10_q1ipm"]
 [ext_resource type="AudioStream" uid="uid://bj2sd1gyt8q73" path="res://assets/audio/Hit2.mp3" id="11_ue3g7"]
 
@@ -97,6 +99,7 @@ bus = &"SFX"
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.397, -0.504, -0.938)
 script = ExtResource("3_h60nn")
+element = ExtResource("5_q1ipm")
 fx_offset = Vector3(0, -0.3, 0)
 
 [node name="Pivot" type="Node3D" parent="Head/Camera3D/ViewModel/HandRight" unique_id=265907189]
@@ -132,6 +135,7 @@ script = ExtResource("4_ue3g7")
 [node name="Loadout" type="Node" parent="." unique_id=255853924]
 unique_name_in_owner = true
 script = ExtResource("5_1tksx")
+starting_right = ExtResource("7_x436g")
 fists = ExtResource("6_1tksx")
 
 [node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=495262943]

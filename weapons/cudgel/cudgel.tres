@@ -28,6 +28,7 @@ display_name = "Cudgel"
 icon = ExtResource("5_nlndk")
 viewmodel = ExtResource("3_kg16l")
 kind = 1
+automatic = true
 damage = 45
 melee_range = 3.0
 melee_radius = 1.0

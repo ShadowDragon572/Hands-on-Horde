@@ -313,11 +313,39 @@ func _handle_weapon_input() -> void:
 		hand_right.reload()
 
 
-## A hand calls this when it fires a gun. The shot goes where the crosshair points,
-## and the tracer starts at the gun's muzzle.
+## A hand calls this when it fires a gun. Each pellet goes toward the crosshair,
+## pushed off by a random amount inside the weapon's spread cone, and its tracer
+## starts at the gun's muzzle. Pellets that hit the same enemy are added up into
+## one hit, so a shotgun shows one damage number and applies the element once.
 func fire_hitscan(weapon: WeaponData, muzzle_position: Vector3, hand: Hand) -> void:
-	var hit_point := _fire_hitscan(weapon.damage + damage, weapon.pierce + pierce, hand.element)
-	_spawn_tracer(muzzle_position, hit_point)
+	var origin := ray_cast_3d.global_position
+	var aim := ray_cast_3d.to_global(ray_cast_3d.target_position) - origin
+	var shot_range := aim.length()
+	var forward := aim.normalized()
+	var aim_basis := ray_cast_3d.global_basis.orthonormalized()
+	var spread := tan(deg_to_rad(weapon.spread_degrees))
+
+	var hits := {} # enemy -> total damage from this trigger pull
+
+	for i in maxi(weapon.pellets, 1):
+		var direction := forward
+		if spread > 0.0:
+			# A random point inside a circle. sqrt() spreads pellets evenly
+			# instead of bunching them in the middle.
+			var angle := randf() * TAU
+			var radius := sqrt(randf()) * spread
+			direction += (aim_basis.x * cos(angle) + aim_basis.y * sin(angle)) * radius
+		var end := origin + direction.normalized() * shot_range
+		var hit_point := _fire_pellet(origin, end, weapon, hits, hand.element)
+		_spawn_tracer(muzzle_position, hit_point)
+
+	# Now hit each enemy once with everything that landed on it.
+	for target in hits:
+		if not is_instance_valid(target):
+			continue
+		_apply_element(target, hand.element, forward)
+		target.take_damage(hits[target])
+		enemy_hit.emit()
 
 ## A hand calls this partway through a melee swing.
 ## Hits everything that can take damage in a capsule that runs from the camera
@@ -359,10 +387,13 @@ func melee_hit(weapon: WeaponData, hand: Hand) -> int:
 	
 	return already_hit.size()
 
-func _fire_hitscan(shot_damage: int, shot_pierce: int, element: ElementData) -> Vector3:
+## One ray from origin to end. It can pierce enemies like before, but instead of
+## damaging them right away it adds its damage to `hits`, so fire_hitscan()
+## can deal it all at once. Returns where the ray stopped, for the tracer.
+func _fire_pellet(origin: Vector3, end: Vector3, weapon: WeaponData,
+		hits: Dictionary, element: ElementData) -> Vector3:
 	var space := get_world_3d().direct_space_state
-	var origin := ray_cast_3d.global_position
-	var end := ray_cast_3d.to_global(ray_cast_3d.target_position)
+	var shot_pierce := weapon.pierce + pierce
 
 	var excluded: Array[RID] = [get_rid()]
 	var query := PhysicsRayQueryParameters3D.create(origin, end, ray_cast_3d.collision_mask)
@@ -382,9 +413,8 @@ func _fire_hitscan(shot_damage: int, shot_pierce: int, element: ElementData) -> 
 		var collider = result["collider"]
 
 		if collider and collider.has_method("take_damage"):
-			_apply_element(collider, element, (end - origin).normalized())
-			collider.take_damage(shot_damage)
-			enemy_hit.emit()
+			var pellet_damage := weapon.damage_at(origin.distance_to(point)) + damage
+			hits[collider] = hits.get(collider, 0) + pellet_damage
 			var spark_color = ENEMY_SPARK_COLOR
 			if element:
 				spark_color = element.color
@@ -634,9 +664,10 @@ func disable_freefly() -> void:
 
 ## Base rotates around Y (left/right), head rotates around X (up/down).
 func rotate_look(rot_input: Vector2) -> void:
-	look_rotation.x -= rot_input.y * look_speed
+	var speed := look_speed * AudioSettings.sensitivity
+	look_rotation.x -= rot_input.y * speed
 	look_rotation.x = clamp(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
-	look_rotation.y -= rot_input.x * look_speed
+	look_rotation.y -= rot_input.x * speed
 
 	transform.basis = Basis()
 	rotate_y(look_rotation.y)

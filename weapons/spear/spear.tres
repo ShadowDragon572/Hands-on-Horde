@@ -24,6 +24,7 @@ display_name = "Spear"
 icon = ExtResource("3_chcad")
 viewmodel = ExtResource("3_icyn1")
 kind = 1
+automatic = true
 damage = 25
 melee_range = 4.5
 swing_time = 0.5

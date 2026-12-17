@@ -23,6 +23,7 @@ display_name = "Knife"
 icon = ExtResource("3_74bkl")
 viewmodel = ExtResource("3_l4wg4")
 kind = 1
+automatic = true
 damage = 20
 swing_time = 0.25
 melee_style = 1

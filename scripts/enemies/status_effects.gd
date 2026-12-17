@@ -19,6 +19,7 @@ var _time_left : Dictionary = {}
 var _fx : Dictionary = {}
 
 var _burn_wait : float = 0.0    # Seconds until the next burn tick.
+var _splash_wait : float = 0.0  # Can't splash again until this runs out.
 var _stun_left : float = 0.0    # Seconds of stun left.
 var _stun_immune : float = 0.0  # Can't be stunned again until this runs out.
 var _knock_wait : float = 0.0   # Can't be pushed again until this runs out.
@@ -74,8 +75,27 @@ func apply(element: ElementData, push_dir: Vector3, can_react: bool = true) -> v
 	if is_new:
 		SoundFX.play_at(enemy.get_tree(), element.status_sound,
 				enemy.global_position + Vector3.UP, element.status_volume_db)
+	
+	# A direct Water hit splashes onto neighbours. Splashed water (can_react = false)
+	# never splashes again, so it can't spread across the map.
+	if kind == ElementData.Kind.WATER and can_react:
+		_splash(element)
+
+## Soaks every enemy near this one and shows the splash.
+func _splash(water: ElementData) -> void:
+	if water.splash_radius <= 0.0 or _splash_wait > 0.0:
+		return
+	_splash_wait = water.splash_cooldown
+	var tree := enemy.get_tree()
+	var center := enemy.global_position
+	ElementFX.burst(tree, center + Vector3.UP, water.color, 20, 4.0, -9.8, 0.06)
+	ElementFX.ring(tree, center, water.splash_radius, water.color, 0.25)
+	for other in Reactions.enemies_near(tree, center, water.splash_radius):
+		if other != enemy:
+			other.status.apply(water, Vector3.ZERO, false)  # false: soaks, never reacts or splashes.
 
 func _physics_process(delta: float) -> void:
+	_splash_wait -= delta
 	_stun_left -= delta
 	_stun_immune -= delta
 	_knock_wait -= delta

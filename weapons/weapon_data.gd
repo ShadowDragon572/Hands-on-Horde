@@ -31,6 +31,19 @@ enum MeleeStyle { SWING, JAB, SLAM }
 @export var damage : int = 1
 ## Extra enemies a shot passes through.
 @export var pierce : int = 0
+## Rays per trigger pull. 1 for normal guns, 6 to 10 for a shotgun.
+@export var pellets : int = 1
+## How wide the cone is, in degrees from the center. 0 = perfectly accurate.
+@export_range(0.0, 30.0, 0.5, "suffix:°") var spread_degrees : float = 0.0
+
+@export_group("Damage Falloff")
+## Full damage up to this distance, in meters.
+@export var falloff_start : float = 0.0
+## At this distance and beyond, damage is down to min_damage_ratio.
+## Leave both at 0 for no falloff.
+@export var falloff_end : float = 0.0
+## How much damage is left at falloff_end. 0.3 = 30%.
+@export_range(0.0, 1.0, 0.05) var min_damage_ratio : float = 0.3
 
 @export_group("Melee")
 ## How far in front of the camera the hit reaches, in meters.
@@ -86,3 +99,10 @@ var source : WeaponData
 # Not exported: this changes while you play. -1 means "full, fill me up on first equip".
 var current_ammo : int = -1
 var reserve_ammo : int = -1
+
+## Damage one pellet does at this distance (before the player's bonus).
+func damage_at(distance: float) -> int:
+	if falloff_end <= falloff_start:
+		return damage # No falloff set up.
+	var t := clampf((distance - falloff_start) / (falloff_end - falloff_start), 0.0, 1.0)
+	return maxi(1, roundi(damage * lerpf(1.0, min_damage_ratio, t)))
